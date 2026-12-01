@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · App Entry Form — SLM TECHNOLOGY</title>
+    <meta name="description" content="Admin App Entry Form for SLM TECHNOLOGY app showcase catalog.">
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('slm_theme');
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-50 transition-colors duration-200">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center space-x-3 shrink-0">
+                <div class="w-9 h-9 bg-gradient-to-br from-indigo-600 to-blue-600 rounded-lg flex items-center justify-center shadow-md shadow-indigo-600/20 border border-indigo-400/30">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-bold text-base sm:text-lg tracking-wide text-slate-900 dark:text-white whitespace-nowrap">SLM TECHNOLOGY</span>
+                    <span class="hidden sm:inline-block ml-2 text-xs font-mono text-indigo-600 dark:text-indigo-400"
+                          data-bn="· অ্যাপ এন্ট্রি প্যানেল"
+                          data-en="· App Entry Admin">· অ্যাপ এন্ট্রি প্যানেল</span>
+                </div>
+            </a>
+
+            <div class="flex items-center space-x-2 shrink-0">
+                <a href="index.html"
+                   class="inline-flex items-center space-x-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 px-3 py-2 rounded-lg transition border border-slate-300 dark:border-slate-700 whitespace-nowrap">
+                    <i class="fa-solid fa-arrow-left text-indigo-600 dark:text-indigo-400"></i>
+                    <span class="hidden sm:inline" data-bn="হোমপেজ" data-en="Home">হোমপেজ</span>
+                </a>
+
+                <button type="button"
+                        id="lang-toggle"
+                        aria-label="Switch Language"
+                        class="inline-flex items-center space-x-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 px-3 py-2 rounded-lg transition border border-slate-300 dark:border-slate-700 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-language text-indigo-600 dark:text-indigo-400"></i>
+                    <span id="lang-en-label" class="opacity-60">EN</span>
+                    <span class="opacity-40">/</span>
+                    <span id="lang-bn-label" class="text-indigo-600 dark:text-indigo-400">বাংলা</span>
+                </button>
+
+                <button type="button"
+                        id="theme-toggle"
+                        aria-label="Toggle Dark or Light Mode"
+                        class="inline-flex items-center space-x-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 px-3 py-2 rounded-lg transition border border-slate-300 dark:border-slate-700 whitespace-nowrap cursor-pointer">
+                    <i id="theme-icon" class="fa-solid fa-sun text-amber-500"></i>
+                    <span id="theme-label" class="hidden sm:inline" data-bn="লাইট" data-en="Light">লাইট</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl w-full mx-auto px-4 py-10 space-y-8 flex-1">
+
+        <!-- Page Heading & Environment Info -->
+        <div class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-6 shadow-sm dark:shadow-none">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-900 dark:text-white"
+                        data-bn="নতুন অ্যাপ এন্ট্রি ফর্ম"
+                        data-en="New App Entry Form">নতুন অ্যাপ এন্ট্রি ফর্ম</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1"
+                       data-bn="এখান থেকে নতুন অ্যাপের তথ্য ও ছবি যুক্ত করে সরাসরি GitHub-এর apps.json ও Images ফোল্ডারে পাবলিশ করুন।"
+                       data-en="Add a new app with screenshots and publish directly to your GitHub repository's apps.json and Images folder.">
+                        এখান থেকে নতুন অ্যাপের তথ্য ও ছবি যুক্ত করে সরাসরি GitHub-এর apps.json ও Images ফোল্ডারে পাবলিশ করুন।
+                    </p>
+                </div>
+
+                <div id="mode-indicator" class="text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 self-start shrink-0">
+                    Checking connection...
+                </div>
+            </div>
+        </div>
+
+        <!-- Server Mode: First-Run Setup or Login Gate -->
+        <section id="auth-gate" class="hidden bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-6 md:p-8 shadow-sm dark:shadow-none max-w-lg mx-auto">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600/15 dark:bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h2 id="auth-title" class="text-lg font-bold text-slate-900 dark:text-white">Admin Sign In</h2>
+                        <p id="auth-subtitle" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                    </div>
+                </div>
+
+                <form id="auth-form" class="space-y-4">
+                    <div>
+                        <label for="admin-password" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                               data-bn="অ্যাডমিন পাসওয়ার্ড" data-en="Admin Password">অ্যাডমিন পাসওয়ার্ড</label>
+                        <input type="password" id="admin-password" autocomplete="current-password" required
+                               placeholder="••••••••"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div id="auth-confirm-wrap" class="hidden">
+                        <label for="admin-password-confirm" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                               data-bn="পাসওয়ার্ড নিশ্চিত করুন" data-en="Confirm Password">পাসওয়ার্ড নিশ্চিত করুন</label>
+                        <input type="password" id="admin-password-confirm" autocomplete="new-password"
+                               placeholder="••••••••"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <p id="auth-error" class="hidden text-xs text-rose-600 dark:text-rose-400"></p>
+
+                    <button type="submit"
+                            class="w-full inline-flex items-center justify-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-indigo-600/20 cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket text-xs"></i>
+                        <span id="auth-submit-label">Sign In</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Workspace (Shown after Auth in Server Mode, or directly in Static GitHub Pages Mode) -->
+        <div id="admin-workspace" class="hidden space-y-8">
+
+            <!-- Static GitHub Pages Token Box (Shown ONLY when running without Node backend) -->
+            <section id="static-github-panel" class="hidden bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700/60 rounded-2xl p-6 space-y-4">
+                <div class="flex items-start space-x-3">
+                    <i class="fa-brands fa-github text-xl text-amber-700 dark:text-amber-400 mt-0.5"></i>
+                    <div class="space-y-1">
+                        <h2 class="text-sm font-bold text-slate-900 dark:text-white"
+                            data-bn="GitHub Pages স্ট্যাটিক মোড · সেশন টোকেন"
+                            data-en="GitHub Pages Static Mode · Session Token">GitHub Pages স্ট্যাটিক মোড · সেশন টোকেন</h2>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
+                           data-bn="GitHub Pages-এ কোনো ব্যাকএন্ড সার্ভার না থাকায় সিক্রেট টোকেন কোডে সেভ রাখা নিরাপদ নয়। সরাসরি পাবলিশ করতে নিচে আপনার GitHub Token দিন (এটি কোথাও সেভ হবে না, শুধু এই ট্যাবে মেমোরিতে থাকবে)—অথবা টোকেন ছাড়াই apps.json ডাউনলোড করতে পারবেন।"
+                           data-en="GitHub Pages has no backend server to store secrets. Enter your GitHub Personal Access Token below to publish directly (kept in memory for this tab only, never saved)—or leave it blank to download apps.json.">
+                            GitHub Pages-এ কোনো ব্যাকএন্ড সার্ভার না থাকায় সিক্রেট টোকেন কোডে সেভ রাখা নিরাপদ নয়। সরাসরি পাবলিশ করতে নিচে আপনার GitHub Token দিন (এটি কোথাও সেভ হবে না, শুধু এই ট্যাবে মেমোরিতে থাকবে)—অথবা টোকেন ছাড়াই apps.json ডাউনলোড করতে পারবেন।
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label for="static-pat" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                               data-bn="GitHub Personal Access Token (ঐচ্ছিক)"
+                               data-en="GitHub Personal Access Token (Optional)">GitHub Personal Access Token (Optional)</label>
+                        <input type="password" id="static-pat" autocomplete="off"
+                               placeholder="github_pat_... / ghp_..."
+                               class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label for="static-repo" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                               data-bn="টার্গেট রেপো" data-en="Target Repo">Target Repo</label>
+                        <input type="text" id="static-repo" value="Salimbd71/SLM-TECHNOLOGY"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Server Secret Warning (Shown in Server Mode if GITHUB_TOKEN env is missing) -->
+            <section id="server-token-warning" class="hidden bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700/60 rounded-2xl p-4 text-xs text-amber-900 dark:text-amber-200 flex items-start space-x-3">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 dark:text-amber-400 mt-0.5"></i>
+                <div>
+                    <p class="font-semibold"
+                       data-bn="সার্ভারে GITHUB_TOKEN এখনো সেট করা হয়নি"
+                       data-en="GITHUB_TOKEN is not set in Server Secrets yet">সার্ভারে GITHUB_TOKEN এখনো সেট করা হয়নি</p>
+                    <p class="mt-0.5 opacity-90"
+                       data-bn="GitHub-এ অটোমেটিক পুশ করতে সার্ভারে GITHUB_TOKEN সিক্রেট সেট করুন। এখন সাবমিট করলে লোকাল apps.json ও Images ফোল্ডারে সেভ হবে।"
+                       data-en="Configure GITHUB_TOKEN in Settings -> Secrets to push directly to GitHub. Until then, submissions save locally to apps.json and Images/.">
+                        GitHub-এ অটোমেটিক পুশ করতে সার্ভারে GITHUB_TOKEN সিক্রেট সেট করুন। এখন সাবমিট করলে লোকাল apps.json ও Images ফোল্ডারে সেভ হবে।
+                    </p>
+                </div>
+            </section>
+
+            <!-- App Entry Form Card -->
+            <section class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-6 md:p-8 shadow-sm dark:shadow-none">
+                <form id="app-entry-form" class="space-y-6" novalidate>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="app-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="অ্যাপের নাম *" data-en="App Name *">অ্যাপের নাম *</label>
+                            <input type="text" id="app-name" required
+                                   placeholder="যেমন: Medi Alert"
+                                   data-placeholder-bn="যেমন: Medi Alert"
+                                   data-placeholder-en="e.g. Medi Alert"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div>
+                            <label for="app-subtitle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="সাবটাইটেল / ট্যাগলাইন (ঐচ্ছিক)" data-en="Subtitle / Tagline (Optional)">সাবটাইটেল / ট্যাগলাইন (ঐচ্ছিক)</label>
+                            <input type="text" id="app-subtitle"
+                                   placeholder="Smart Offline Tool · v1.0"
+                                   data-placeholder-bn="Smart Offline Tool · v1.0"
+                                   data-placeholder-en="Smart Offline Tool · v1.0"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div>
+                            <label for="app-apk-url" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="APK ডাউনলোড লিংক *" data-en="APK Download URL *">APK ডাউনলোড লিংক *</label>
+                            <input type="url" id="app-apk-url" required
+                                   placeholder="https://github.com/Salimbd71/.../app.apk"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="app-accent" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                       data-bn="কার্ড থিম কালার" data-en="Card Accent Color">কার্ড থিম কালার</label>
+                                <select id="app-accent"
+                                        class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="teal">Teal</option>
+                                    <option value="emerald">Emerald</option>
+                                    <option value="indigo" selected>Indigo</option>
+                                    <option value="blue">Blue</option>
+                                    <option value="amber">Amber</option>
+                                    <option value="rose">Rose</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="app-position" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                       data-bn="অবস্থান (Position)" data-en="Position">অবস্থান (Position)</label>
+                                <select id="app-position"
+                                        class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="top" data-bn="সবার উপরে (Top)" data-en="Top (First)">সবার উপরে (Top)</option>
+                                    <option value="bottom" data-bn="নিচে (Bottom)" data-en="Bottom">নিচে (Bottom)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional GitHub Release Version Auto-Check -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-200 dark:border-slate-700/60">
+                        <div>
+                            <label for="app-release-owner" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="GitHub রিলিজ Owner (ঐচ্ছিক)" data-en="GitHub Release Owner (Optional)">GitHub রিলিজ Owner (ঐচ্ছিক)</label>
+                            <input type="text" id="app-release-owner"
+                                   placeholder="Salimbd71 / Salimtech353"
+                                   class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="app-release-repo" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="GitHub রিলিজ Repo (ঐচ্ছিক)" data-en="GitHub Release Repo (Optional)">GitHub রিলিজ Repo (ঐচ্ছিক)</label>
+                            <input type="text" id="app-release-repo"
+                                   placeholder="যেমন: Medi_Alert"
+                                   data-placeholder-bn="যেমন: Medi_Alert"
+                                   data-placeholder-en="e.g. Medi_Alert"
+                                   class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Descriptions (BN & EN) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-200 dark:border-slate-700/60">
+                        <div>
+                            <label for="app-desc-bn" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="সংক্ষিপ্ত বিবরণ (বাংলা) *" data-en="Short Description (Bangla) *">সংক্ষিপ্ত বিবরণ (বাংলা) *</label>
+                            <textarea id="app-desc-bn" rows="3" required
+                                      placeholder="অ্যাপটি কী কাজ করে বাংলায় লিখুন..."
+                                      data-placeholder-bn="অ্যাপটি কী কাজ করে বাংলায় লিখুন..."
+                                      data-placeholder-en="Write app summary in Bangla..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="app-desc-en" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="সংক্ষিপ্ত বিবরণ (ইংরেজি) *" data-en="Short Description (English) *">সংক্ষিপ্ত বিবরণ (ইংরেজি) *</label>
+                            <textarea id="app-desc-en" rows="3" required
+                                      placeholder="Write app summary in English..."
+                                      data-placeholder-bn="ইংরেজিতে অ্যাপের বিবরণ লিখুন..."
+                                      data-placeholder-en="Write app summary in English..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Features (BN & EN, one per line) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="app-features-bn" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="মূল ফিচারসমূহ (বাংলা - প্রতি লাইনে ১টি) *" data-en="Key Features (Bangla - 1 per line) *">মূল ফিচারসমূহ (বাংলা - প্রতি লাইনে ১টি) *</label>
+                            <textarea id="app-features-bn" rows="5" required
+                                      placeholder="অফলাইন সাপোর্ট&#10;সহজ ও দ্রুত ইউজার ইন্টারফেস&#10;বাংলা ও ইংরেজি সাপোর্ট"
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="app-features-en" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                                   data-bn="মূল ফিচারসমূহ (ইংরেজি - প্রতি লাইনে ১টি) *" data-en="Key Features (English - 1 per line) *">মূল ফিচারসমূহ (ইংরেজি - প্রতি লাইনে ১টি) *</label>
+                            <textarea id="app-features-en" rows="5" required
+                                      placeholder="Full offline support&#10;Clean &amp; fast UI&#10;Bilingual Bangla &amp; English"
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- App Icon & Screenshots Upload -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-200 dark:border-slate-700/60">
+                        <div class="space-y-3">
+                            <label for="app-icon-file" class="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                                   data-bn="অ্যাপ আইকন ছবি (PNG/JPG)" data-en="App Icon Image (PNG/JPG)">অ্যাপ আইকন ছবি (PNG/JPG)</label>
+                            <input type="file" id="app-icon-file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                                   class="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer">
+                            <div id="icon-preview-wrap" class="hidden items-center space-x-3 pt-1">
+                                <img id="icon-preview-img" src="" alt="Icon Preview" class="w-12 h-12 rounded-xl border border-slate-300 dark:border-slate-700 object-cover bg-white">
+                                <span id="icon-preview-name" class="text-xs font-mono text-slate-500"></span>
+                            </div>
+
+                            <div>
+                                <label for="app-icon-class" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1"
+                                       data-bn="অথবা Font Awesome আইকন ক্লাস (ছবি না দিলে)"
+                                       data-en="Or Font Awesome Icon Class (if no image)">অথবা Font Awesome আইকন ক্লাস (ছবি না দিলে)</label>
+                                <input type="text" id="app-icon-class" value="fa-solid fa-mobile-screen-button"
+                                       class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label for="app-screenshots-files" class="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                                   data-bn="স্ক্রিনশটসমূহ (একাধিক JPG/PNG সিলেক্ট করা যাবে)"
+                                   data-en="Screenshots (Select multiple JPG/PNG)">স্ক্রিনশটসমূহ (একাধিক JPG/PNG সিলেক্ট করা যাবে)</label>
+                            <input type="file" id="app-screenshots-files" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                                   class="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-500 cursor-pointer">
+                            <div id="screenshots-preview" class="flex space-x-2 overflow-x-auto pt-1 pb-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="form-feedback" class="hidden rounded-xl p-4 text-xs sm:text-sm"></div>
+
+                    <!-- Submit Buttons -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <button type="submit" id="publish-btn"
+                                class="inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm px-6 py-3 rounded-xl transition shadow-lg shadow-indigo-600/20 cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="publish-btn-label"
+                                  data-bn="অ্যাপ যুক্ত ও পাবলিশ করুন"
+                                  data-en="Save &amp; Publish App">অ্যাপ যুক্ত ও পাবলিশ করুন</span>
+                        </button>
+
+                        <button type="button" id="download-json-btn"
+                                class="inline-flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-sm px-4 py-3 rounded-xl transition cursor-pointer">
+                            <i class="fa-solid fa-file-code text-teal-600 dark:text-teal-400"></i>
+                            <span data-bn="apps.json ডাউনলোড" data-en="Download apps.json">apps.json ডাউনলোড</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Existing Apps Manager -->
+            <section class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-6 md:p-8 shadow-sm dark:shadow-none space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white"
+                        data-bn="বর্তমান অ্যাপ তালিকা"
+                        data-en="Current Published Apps">বর্তমান অ্যাপ তালিকা</h2>
+                    <span id="apps-count-badge" class="text-xs font-mono text-slate-500 dark:text-slate-400">0 apps</span>
+                </div>
+                <div id="existing-apps-list" class="divide-y divide-slate-200 dark:divide-slate-700/60"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-xs text-center text-slate-500">
+        <span data-bn="SLM TECHNOLOGY · অ্যাডমিন অ্যাপ ম্যানেজার"
+              data-en="SLM TECHNOLOGY · Admin App Manager">SLM TECHNOLOGY · অ্যাডমিন অ্যাপ ম্যানেজার</span>
+    </footer>
+
+    <script>
+        let currentLang = 'bn';
+        try {
+            const savedLang = localStorage.getItem('slm_lang');
+            if (savedLang === 'en' || savedLang === 'bn') currentLang = savedLang;
+        } catch (e) {}
+
+        // In-memory state only (never written to localStorage/sessionStorage)
+        let runtimeMode = 'checking'; // 'server' | 'static'
+        let sessionToken = null;
+        let serverNeedsSetup = false;
+        let serverGithubConfigured = false;
+        let currentApps = [];
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            try {
+                localStorage.setItem('slm_lang', lang);
+            } catch (e) {}
+
+            document.querySelectorAll('[data-bn][data-en]').forEach((el) => {
+                el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-bn');
+            });
+
+            document.querySelectorAll('[data-placeholder-bn][data-placeholder-en]').forEach((el) => {
+                el.setAttribute('placeholder', el.getAttribute(lang === 'en' ? 'data-placeholder-en' : 'data-placeholder-bn'));
+            });
+
+            const enLabel = document.getElementById('lang-en-label');
+            const bnLabel = document.getElementById('lang-bn-label');
+            if (enLabel && bnLabel) {
+                if (lang === 'en') {
+                    enLabel.classList.add('text-indigo-600', 'dark:text-indigo-400');
+                    enLabel.classList.remove('opacity-60');
+                    bnLabel.classList.remove('text-indigo-600', 'dark:text-indigo-400');
+                    bnLabel.classList.add('opacity-60');
+                } else {
+                    bnLabel.classList.add('text-indigo-600', 'dark:text-indigo-400');
+                    bnLabel.classList.remove('opacity-60');
+                    enLabel.classList.remove('text-indigo-600', 'dark:text-indigo-400');
+                    enLabel.classList.add('opacity-60');
+                }
+            }
+
+            updateThemeButtonUI();
+            updateAuthUI();
+            renderExistingAppsList();
+        }
+
+        function updateThemeButtonUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+            if (!themeIcon || !themeLabel) return;
+
+            if (isDark) {
+                themeIcon.className = 'fa-solid fa-sun text-amber-400';
+                themeLabel.textContent = currentLang === 'en' ? 'Light' : 'লাইট';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-indigo-600';
+                themeLabel.textContent = currentLang === 'en' ? 'Dark' : 'ডার্ক';
+            }
+        }
+
+        function initToggles() {
+            document.getElementById('lang-toggle')?.addEventListener('click', () => {
+                applyLanguage(currentLang === 'bn' ? 'en' : 'bn');
+            });
+
+            document.getElementById('theme-toggle')?.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                const nextTheme = isDark ? 'light' : 'dark';
+                document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+                try {
+                    localStorage.setItem('slm_theme', nextTheme);
+                } catch (e) {}
+                updateThemeButtonUI();
+            });
+
+            applyLanguage(currentLang);
+        }
+
+        function updateAuthUI() {
+            const titleEl = document.getElementById('auth-title');
+            const subEl = document.getElementById('auth-subtitle');
+            const submitEl = document.getElementById('auth-submit-label');
+            const confirmWrap = document.getElementById('auth-confirm-wrap');
+            if (!titleEl || !subEl || !submitEl || !confirmWrap) return;
+
+            if (serverNeedsSetup) {
+                confirmWrap.classList.remove('hidden');
+                titleEl.textContent = currentLang === 'en' ? 'First-Run Admin Setup' : 'প্রথমবার অ্যাডমিন পাসওয়ার্ড সেট করুন';
+                subEl.textContent = currentLang === 'en'
+                    ? 'Set an admin password to protect your app entry panel (or set ADMIN_PASSWORD in Secrets).'
+                    : 'অ্যাপ এন্ট্রি প্যানেল সুরক্ষিত রাখতে একটি পাসওয়ার্ড সেট করুন (অথবা Secrets-এ ADMIN_PASSWORD দিন)।';
+                submitEl.textContent = currentLang === 'en' ? 'Set Password & Continue' : 'পাসওয়ার্ড সেট করে এগিয়ে যান';
+            } else {
+                confirmWrap.classList.add('hidden');
+                titleEl.textContent = currentLang === 'en' ? 'Admin Sign In' : 'অ্যাডমিন লগইন';
+                subEl.textContent = currentLang === 'en'
+                    ? 'Enter your admin password to unlock the app entry form.'
+                    : 'অ্যাপ এন্ট্রি ফর্ম আনলক করতে অ্যাডমিন পাসওয়ার্ড দিন।';
+                submitEl.textContent = currentLang === 'en' ? 'Sign In' : 'লগইন করুন';
+            }
+        }
+
+        function showFeedback(type, message, linkUrl, linkLabel) {
+            const box = document.getElementById('form-feedback');
+            if (!box) return;
+            box.textContent = '';
+            box.classList.remove('hidden', 'bg-emerald-50', 'dark:bg-emerald-950/40', 'border-emerald-400', 'text-emerald-800', 'dark:text-emerald-200', 'bg-rose-50', 'dark:bg-rose-950/40', 'border-rose-400', 'text-rose-800', 'dark:text-rose-200', 'bg-indigo-50', 'dark:bg-indigo-950/40', 'border-indigo-400', 'text-indigo-800', 'dark:text-indigo-200', 'border');
+            box.classList.add('border');
+
+            if (type === 'success') {
+                box.classList.add('bg-emerald-50', 'dark:bg-emerald-950/40', 'border-emerald-400', 'text-emerald-800', 'dark:text-emerald-200');
+            } else if (type === 'error') {
+                box.classList.add('bg-rose-50', 'dark:bg-rose-950/40', 'border-rose-400', 'text-rose-800', 'dark:text-rose-200');
+            } else {
+                box.classList.add('bg-indigo-50', 'dark:bg-indigo-950/40', 'border-indigo-400', 'text-indigo-800', 'dark:text-indigo-200');
+            }
+
+            const p = document.createElement('p');
+            p.textContent = message;
+            box.appendChild(p);
+
+            if (linkUrl && /^https?:\/\//i.test(linkUrl)) {
+                const a = document.createElement('a');
+                a.href = linkUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'inline-block mt-2 underline font-semibold';
+                a.textContent = linkLabel || linkUrl;
+                box.appendChild(a);
+            }
+        }
+
+        function sanitizeFilenameClient(raw) {
+            const clean = String(raw || '').trim().replace(/[^a-zA-Z0-9._-]/g, '_');
+            return clean || `img_${Date.now()}.png`;
+        }
+
+        function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const res = String(reader.result || '');
+                    const base64 = res.includes(',') ? res.split(',').pop() : res;
+                    resolve(base64);
+                };
+                reader.onerror = () => reject(new Error('Failed to read file'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderExistingAppsList() {
+            const listEl = document.getElementById('existing-apps-list');
+            const badgeEl = document.getElementById('apps-count-badge');
+            if (!listEl || !badgeEl) return;
+
+            badgeEl.textContent = `${currentApps.length} apps`;
+            listEl.textContent = '';
+
+            if (!currentApps.length) {
+                const empty = document.createElement('p');
+                empty.className = 'py-4 text-xs text-slate-500 text-center';
+                empty.textContent = currentLang === 'en' ? 'No apps found.' : 'কোনো অ্যাপ পাওয়া যায়নি।';
+                listEl.appendChild(empty);
+                return;
+            }
+
+            currentApps.forEach((app, idx) => {
+                const row = document.createElement('div');
+                row.className = 'py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+                const left = document.createElement('div');
+                left.className = 'flex items-center space-x-3';
+
+                const indexBadge = document.createElement('span');
+                indexBadge.className = 'w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0';
+                indexBadge.textContent = String(idx + 1);
+                left.appendChild(indexBadge);
+
+                const info = document.createElement('div');
+                const nameEl = document.createElement('p');
+                nameEl.className = 'text-sm font-bold text-slate-900 dark:text-white';
+                nameEl.textContent = app.name || app.id;
+                const metaEl = document.createElement('p');
+                metaEl.className = 'text-xs text-slate-500 dark:text-slate-400 font-mono truncate max-w-md';
+                const shotCount = Array.isArray(app.screenshots) ? app.screenshots.length : 0;
+                metaEl.textContent = `${app.accent || 'indigo'} · ${shotCount} screenshots`;
+                info.appendChild(nameEl);
+                info.appendChild(metaEl);
+                left.appendChild(info);
+
+                const right = document.createElement('div');
+                right.className = 'flex items-center space-x-2';
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'text-xs font-medium px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer';
+                delBtn.textContent = currentLang === 'en' ? 'Remove' : 'মুছুন';
+
+                let confirming = false;
+                delBtn.addEventListener('click', async () => {
+                    if (!confirming) {
+                        confirming = true;
+                        delBtn.textContent = currentLang === 'en' ? 'Confirm?' : 'নিশ্চিত?';
+                        setTimeout(() => {
+                            if (confirming) {
+                                confirming = false;
+                                delBtn.textContent = currentLang === 'en' ? 'Remove' : 'মুছুন';
+                            }
+                        }, 4000);
+                        return;
+                    }
+                    confirming = false;
+                    await handleRemoveApp(app.id, app.name);
+                });
+
+                right.appendChild(delBtn);
+                row.appendChild(left);
+                row.appendChild(right);
+                listEl.appendChild(row);
+            });
+        }
+
+        async function loadAppsCatalog() {
+            try {
+                if (runtimeMode === 'server' && sessionToken) {
+                    const res = await fetch('/api/admin/apps', {
+                        headers: { 'Authorization': `Bearer ${sessionToken}` }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        currentApps = Array.isArray(data.apps) ? data.apps : [];
+                        renderExistingAppsList();
+                        return;
+                    }
+                }
+                const res = await fetch(`./apps.json?t=${Date.now()}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    currentApps = Array.isArray(data) ? data : [];
+                }
+            } catch (e) {
+                currentApps = [];
+            }
+            renderExistingAppsList();
+        }
+
+        async function githubUpsertStatic({ token, owner, repo, branch, repoPath, base64Content, message }) {
+            const encodedPath = repoPath.split('/').map(encodeURIComponent).join('/');
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            };
+
+            let sha;
+            const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+            if (checkRes.ok) {
+                const existing = await checkRes.json();
+                sha = existing.sha;
+            } else if (checkRes.status !== 404) {
+                throw new Error(`GitHub lookup error (${checkRes.status})`);
+            }
+
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers,
+                body: JSON.stringify({
+                    message,
+                    content: base64Content,
+                    branch,
+                    ...(sha ? { sha } : {})
+                })
+            });
+            if (!putRes.ok) {
+                const err = await putRes.json().catch(() => ({}));
+                throw new Error(err.message || `GitHub upload error (${putRes.status})`);
+            }
+            const resData = await putRes.json();
+            return resData?.commit?.html_url || '';
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        async function handleRemoveApp(id, name) {
+            if (runtimeMode === 'server') {
+                try {
+                    const res = await fetch(`/api/admin/apps/${encodeURIComponent(id)}?syncGithub=${serverGithubConfigured ? 'true' : 'false'}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${sessionToken}` }
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Delete failed');
+                    currentApps = data.apps || [];
+                    renderExistingAppsList();
+                    showFeedback('success', currentLang === 'en' ? `${name} removed.` : `${name} তালিকা থেকে সরানো হয়েছে।`, data.commitUrl, 'View GitHub Commit');
+                } catch (err) {
+                    showFeedback('error', err.message || 'Delete failed');
+                }
+                return;
+            }
+
+            // Static mode
+            const updatedApps = currentApps.filter((a) => a.id !== id);
+            const pat = (document.getElementById('static-pat')?.value || '').trim();
+            const repoFull = (document.getElementById('static-repo')?.value || 'Salimbd71/SLM-TECHNOLOGY').trim();
+            const [owner, repo] = repoFull.split('/');
+
+            currentApps = updatedApps;
+            renderExistingAppsList();
+
+            if (pat && owner && repo) {
+                try {
+                    const commitUrl = await githubUpsertStatic({
+                        token: pat,
+                        owner,
+                        repo,
+                        branch: 'main',
+                        repoPath: 'apps.json',
+                        base64Content: utf8ToBase64(JSON.stringify(updatedApps, null, 2) + '\n'),
+                        message: `Remove ${name} from apps.json via Admin`
+                    });
+                    showFeedback('success', currentLang === 'en' ? `${name} removed & pushed to GitHub.` : `${name} সরিয়ে GitHub-এ আপডেট করা হয়েছে।`, commitUrl, 'View GitHub Commit');
+                } catch (err) {
+                    showFeedback('error', err.message || 'GitHub update failed');
+                }
+            } else {
+                showFeedback('info', currentLang === 'en' ? 'Removed from preview list. Click "Download apps.json" or enter GitHub Token to publish.' : 'লিস্ট থেকে সরানো হয়েছে। পাবলিশ করতে GitHub Token দিন বা apps.json ডাউনলোড করুন।');
+            }
+        }
+
+        function initPreviewHandlers() {
+            const iconInput = document.getElementById('app-icon-file');
+            const iconWrap = document.getElementById('icon-preview-wrap');
+            const iconImg = document.getElementById('icon-preview-img');
+            const iconName = document.getElementById('icon-preview-name');
+
+            iconInput?.addEventListener('change', () => {
+                const file = iconInput.files?.[0];
+                if (!file) {
+                    iconWrap?.classList.add('hidden');
+                    iconWrap?.classList.remove('flex');
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                if (iconImg) iconImg.src = url;
+                if (iconName) iconName.textContent = sanitizeFilenameClient(file.name);
+                iconWrap?.classList.remove('hidden');
+                iconWrap?.classList.add('flex');
+            });
+
+            const shotsInput = document.getElementById('app-screenshots-files');
+            const shotsPreview = document.getElementById('screenshots-preview');
+            shotsInput?.addEventListener('change', () => {
+                if (!shotsPreview) return;
+                shotsPreview.textContent = '';
+                Array.from(shotsInput.files || []).slice(0, 12).forEach((file) => {
+                    const img = document.createElement('img');
+                    img.src = URL.createObjectURL(file);
+                    img.alt = file.name;
+                    img.className = 'w-16 h-28 object-cover rounded-lg border border-slate-300 dark:border-slate-700 shrink-0';
+                    shotsPreview.appendChild(img);
+                });
+            });
+        }
+
+        async function detectMode() {
+            const indicator = document.getElementById('mode-indicator');
+            const authGate = document.getElementById('auth-gate');
+            const workspace = document.getElementById('admin-workspace');
+            const staticPanel = document.getElementById('static-github-panel');
+
+            try {
+                const res = await fetch('/api/admin/status');
+                const contentType = res.headers.get('content-type') || '';
+                if (!res.ok || !contentType.includes('application/json')) {
+                    throw new Error('Static mode');
+                }
+                const data = await res.json();
+                if (data.mode !== 'server') throw new Error('Static mode');
+
+                runtimeMode = 'server';
+                serverNeedsSetup = Boolean(data.needsSetup);
+                serverGithubConfigured = Boolean(data.githubConfigured);
+
+                if (indicator) {
+                    indicator.textContent = serverGithubConfigured
+                        ? `Server Secret Ready (${data.owner}/${data.repo})`
+                        : `Server Mode (GITHUB_TOKEN unset)`;
+                }
+
+                authGate?.classList.remove('hidden');
+                workspace?.classList.add('hidden');
+                updateAuthUI();
+            } catch {
+                runtimeMode = 'static';
+                if (indicator) {
+                    indicator.textContent = 'GitHub Pages Static Mode';
+                }
+                authGate?.classList.add('hidden');
+                workspace?.classList.remove('hidden');
+                staticPanel?.classList.remove('hidden');
+                await loadAppsCatalog();
+            }
+        }
+
+        function initAuthForm() {
+            const form = document.getElementById('auth-form');
+            const passInput = document.getElementById('admin-password');
+            const confirmInput = document.getElementById('admin-password-confirm');
+            const errEl = document.getElementById('auth-error');
+
+            form?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!errEl || !passInput) return;
+                errEl.classList.add('hidden');
+
+                const password = passInput.value;
+                if (serverNeedsSetup) {
+                    if (password.length < 6) {
+                        errEl.textContent = currentLang === 'en' ? 'Password must be at least 6 characters.' : 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                    if (password !== (confirmInput?.value || '')) {
+                        errEl.textContent = currentLang === 'en' ? 'Passwords do not match.' : 'দুটি পাসওয়ার্ড মিলছে না।';
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                }
+
+                try {
+                    const endpoint = serverNeedsSetup ? '/api/admin/bootstrap' : '/api/admin/login';
+                    const res = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        throw new Error(data.error || 'Authentication failed');
+                    }
+
+                    sessionToken = data.token;
+                    serverNeedsSetup = false;
+                    serverGithubConfigured = Boolean(data.githubConfigured);
+
+                    document.getElementById('auth-gate')?.classList.add('hidden');
+                    document.getElementById('admin-workspace')?.classList.remove('hidden');
+                    if (!serverGithubConfigured) {
+                        document.getElementById('server-token-warning')?.classList.remove('hidden');
+                    }
+                    passInput.value = '';
+                    if (confirmInput) confirmInput.value = '';
+                    await loadAppsCatalog();
+                } catch (err) {
+                    errEl.textContent = err.message || 'Sign in failed';
+                    errEl.classList.remove('hidden');
+                }
+            });
+        }
+
+        function initAppEntryForm() {
+            const form = document.getElementById('app-entry-form');
+            const publishBtn = document.getElementById('publish-btn');
+            const downloadBtn = document.getElementById('download-json-btn');
+
+            downloadBtn?.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(currentApps, null, 2) + '\n'], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'apps.json';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            });
+
+            form?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = (document.getElementById('app-name')?.value || '').trim();
+                const subtitle = (document.getElementById('app-subtitle')?.value || '').trim();
+                const apkUrl = (document.getElementById('app-apk-url')?.value || '').trim();
+                const accent = document.getElementById('app-accent')?.value || 'indigo';
+                const insertPosition = document.getElementById('app-position')?.value || 'top';
+                const releaseOwner = (document.getElementById('app-release-owner')?.value || '').trim();
+                const releaseRepo = (document.getElementById('app-release-repo')?.value || '').trim();
+                const descBn = (document.getElementById('app-desc-bn')?.value || '').trim();
+                const descEn = (document.getElementById('app-desc-en')?.value || '').trim();
+                const featBn = (document.getElementById('app-features-bn')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
+                const featEn = (document.getElementById('app-features-en')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
+                const iconClass = (document.getElementById('app-icon-class')?.value || 'fa-solid fa-mobile-screen-button').trim();
+
+                if (!name || !descBn || !descEn || !/^https?:\/\//i.test(apkUrl) || !featBn.length || !featEn.length) {
+                    showFeedback('error', currentLang === 'en'
+                        ? 'Please fill in Name, valid http/https APK URL, Bangla/English descriptions, and at least one feature in each language.'
+                        : 'অনুগ্রহ করে অ্যাপের নাম, সঠিক APK লিংক, বাংলা ও ইংরেজি বিবরণ এবং অন্তত একটি করে ফিচার লিখুন।');
+                    return;
+                }
+
+                const iconFileObj = document.getElementById('app-icon-file')?.files?.[0];
+                const shotFilesList = Array.from(document.getElementById('app-screenshots-files')?.files || []).slice(0, 12);
+
+                if (publishBtn) publishBtn.disabled = true;
+                showFeedback('info', currentLang === 'en' ? 'Uploading assets and updating apps.json...' : 'ছবি ও তথ্য আপলোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...');
+
+                try {
+                    const iconFile = iconFileObj
+                        ? { filename: sanitizeFilenameClient(iconFileObj.name), contentBase64: await readFileAsBase64(iconFileObj) }
+                        : null;
+
+                    const screenshotFiles = [];
+                    for (const f of shotFilesList) {
+                        screenshotFiles.push({
+                            filename: sanitizeFilenameClient(f.name),
+                            contentBase64: await readFileAsBase64(f)
+                        });
+                    }
+
+                    const appPayload = {
+                        name,
+                        accent,
+                        subtitle,
+                        iconType: iconFile ? 'image' : 'fa',
+                        iconImage: iconFile ? `Images/${iconFile.filename}` : '',
+                        iconClass,
+                        releaseOwner,
+                        releaseRepo,
+                        description: { bn: descBn, en: descEn },
+                        features: { bn: featBn, en: featEn },
+                        apkUrl,
+                        screenshots: screenshotFiles.map((s) => `Images/${s.filename}`)
+                    };
+
+                    if (runtimeMode === 'server') {
+                        const res = await fetch('/api/admin/apps', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${sessionToken}`
+                            },
+                            body: JSON.stringify({
+                                app: appPayload,
+                                iconFile,
+                                screenshotFiles,
+                                insertPosition,
+                                syncGithub: serverGithubConfigured
+                            })
+                        });
+                        const data = await res.json();
+                        if (!res.ok) throw new Error(data.error || 'Publish failed');
+
+                        currentApps = data.apps || [];
+                        renderExistingAppsList();
+                        form.reset();
+                        document.getElementById('icon-preview-wrap')?.classList.add('hidden');
+                        document.getElementById('screenshots-preview').textContent = '';
+
+                        const msg = data.githubSynced
+                            ? (currentLang === 'en' ? `${name} saved & pushed to GitHub!` : `${name} সফলভাবে সেভ ও GitHub-এ পাবলিশ হয়েছে!`)
+                            : (currentLang === 'en' ? `${name} saved locally! Set GITHUB_TOKEN in server Secrets to push to GitHub.` : `${name} লোকালি সেভ হয়েছে! GitHub-এ পুশ করতে সার্ভারে GITHUB_TOKEN সেট করুন।`);
+                        showFeedback('success', msg, data.commitUrl, 'View GitHub Commit');
+                    } else {
+                        // Static GitHub Pages Mode
+                        const slugBase = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'app';
+                        let newId = slugBase;
+                        let n = 2;
+                        while (currentApps.some(a => a.id === newId)) newId = `${slugBase}-${n++}`;
+
+                        const newApp = { id: newId, ...appPayload };
+                        const updatedApps = insertPosition === 'top' ? [newApp, ...currentApps] : [...currentApps, newApp];
+                        currentApps = updatedApps;
+                        renderExistingAppsList();
+
+                        const pat = (document.getElementById('static-pat')?.value || '').trim();
+                        const repoFull = (document.getElementById('static-repo')?.value || 'Salimbd71/SLM-TECHNOLOGY').trim();
+                        const [owner, repo] = repoFull.split('/');
+
+                        if (pat && owner && repo) {
+                            if (iconFile) {
+                                await githubUpsertStatic({
+                                    token: pat,
+                                    owner,
+                                    repo,
+                                    branch: 'main',
+                                    repoPath: `Images/${iconFile.filename}`,
+                                    base64Content: iconFile.contentBase64,
+                                    message: `Add ${name} icon`
+                                });
+                            }
+                            for (const sf of screenshotFiles) {
+                                await githubUpsertStatic({
+                                    token: pat,
+                                    owner,
+                                    repo,
+                                    branch: 'main',
+                                    repoPath: `Images/${sf.filename}`,
+                                    base64Content: sf.contentBase64,
+                                    message: `Add ${name} screenshot ${sf.filename}`
+                                });
+                            }
+                            const commitUrl = await githubUpsertStatic({
+                                token: pat,
+                                owner,
+                                repo,
+                                branch: 'main',
+                                repoPath: 'apps.json',
+                                base64Content: utf8ToBase64(JSON.stringify(updatedApps, null, 2) + '\n'),
+                                message: `Add ${name} to apps.json via Admin`
+                            });
+
+                            form.reset();
+                            document.getElementById('icon-preview-wrap')?.classList.add('hidden');
+                            document.getElementById('screenshots-preview').textContent = '';
+                            showFeedback('success', currentLang === 'en' ? `${name} published to GitHub!` : `${name} সরাসরি GitHub-এ পাবলিশ হয়েছে!`, commitUrl, 'View GitHub Commit');
+                        } else {
+                            showFeedback('info', currentLang === 'en'
+                                ? `${name} added to preview list. Click "Download apps.json" and commit it (along with selected images) to GitHub, or enter your GitHub Token above.`
+                                : `${name} যুক্ত হয়েছে। GitHub-এ সরাসরি পাবলিশ করতে উপরে টোকেন দিন অথবা "apps.json ডাউনলোড" বাটনে ক্লিক করে ফাইলটি রেপোতে রাখুন।`);
+                        }
+                    }
+                } catch (err) {
+                    showFeedback('error', err.message || 'Operation failed');
+                } finally {
+                    if (publishBtn) publishBtn.disabled = false;
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initToggles();
+            initPreviewHandlers();
+            initAuthForm();
+            initAppEntryForm();
+            detectMode();
+        });
+    </script>
+</body>
+</html>

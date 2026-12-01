@@ -129,467 +129,13 @@
         </div>
     </header>
 
-    <!-- Apps Container -->
+    <!-- Apps Container (Loaded dynamically from apps.json) -->
     <main id="apps" class="max-w-6xl mx-auto px-4 pb-20 space-y-10">
-
-        <!-- APP 0: Medi Alert (Top Featured App) -->
-        <article class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-none rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-colors">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="flex items-center space-x-4">
-                        <img src="Images/MediAlert_Icon.png" alt="Medi Alert Icon" class="w-16 h-16 rounded-2xl border border-teal-500/30 shadow-md object-cover">
-                        <div>
-                            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Medi Alert</h2>
-                            <p class="text-xs text-teal-700 dark:text-teal-400 font-mono mt-0.5">
-                                Smart Offline Pill Tracker · Bilingual (EN / বাংলা)
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Description -->
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"
-                       data-bn="সঠিক সময়ে ওষুধ খেতে ব্যবহার করুন Medi Alert — স্মার্ট অফলাইন পিল রিমাইন্ডার, একাধিক রোগীর প্রোফাইল ও স্টক অ্যালার্ট।"
-                       data-en="Stay on schedule with Medi Alert — a smart offline pill reminder featuring multi-patient profiles, voice alerts, and medicine stock tracking.">
-                        সঠিক সময়ে ওষুধ খেতে ব্যবহার করুন Medi Alert — স্মার্ট অফলাইন পিল রিমাইন্ডার, একাধিক রোগীর প্রোফাইল ও স্টক অ্যালার্ট।
-                    </p>
-
-                    <!-- Key Features -->
-                    <div>
-                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
-                            data-bn="মূল ফিচারসমূহ:"
-                            data-en="Key Features:">মূল ফিচারসমূহ:</h3>
-                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-teal-600 dark:text-teal-400 text-xs"></i>
-                                <span data-bn="পরবর্তী ডোজ কাউন্টডাউন ও অ্যাডহিয়ারেন্স ট্র্যাকার" data-en="Next dose countdown &amp; adherence tracker">পরবর্তী ডোজ কাউন্টডাউন ও অ্যাডহিয়ারেন্স ট্র্যাকার</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-teal-600 dark:text-teal-400 text-xs"></i>
-                                <span data-bn="একাধিক রোগীর প্রোফাইল ও ভয়েস রিমাইন্ডার" data-en="Multiple patient profiles &amp; voice reminders">একাধিক রোগীর প্রোফাইল ও ভয়েস রিমাইন্ডার</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-teal-600 dark:text-teal-400 text-xs"></i>
-                                <span data-bn="ওষুধের স্টক হিসাব ও রিফিল অ্যালার্ট" data-en="Medicine stock tracking &amp; refill alerts">ওষুধের স্টক হিসাব ও রিফিল অ্যালার্ট</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-teal-600 dark:text-teal-400 text-xs"></i>
-                                <span data-bn="দৈনিক, সাপ্তাহিক ও মাসিক PDF রিপোর্ট (Save ও Share)" data-en="Daily, weekly &amp; monthly PDF reports (Save &amp; Share)">দৈনিক, সাপ্তাহিক ও মাসিক PDF রিপোর্ট (Save ও Share)</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-teal-600 dark:text-teal-400 text-xs"></i>
-                                <span data-bn="৪-সংখ্যার পিন, ফিঙ্গারপ্রিন্ট লক ও JSON ব্যাকআপ" data-en="4-digit PIN, fingerprint lock &amp; JSON backup">৪-সংখ্যার পিন, ফিঙ্গারপ্রিন্ট লক ও JSON ব্যাকআপ</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-teal-600 dark:text-teal-400 text-xs"></i>
-                                <span data-bn="বাংলা ও ইংরেজি ভাষা এবং লাইট/ডার্ক থিম" data-en="Bangla &amp; English language with Light/Dark theme">বাংলা ও ইংরেজি ভাষা এবং লাইট/ডার্ক থিম</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-2 flex flex-wrap gap-4 items-center">
-                        <a href="https://github.com/Salimbd71/Medi_Alert/releases/latest/download/medi-alert-release.apk"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="inline-flex items-center space-x-2 bg-teal-600 hover:bg-teal-500 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-teal-600/20">
-                            <i class="fa-solid fa-download"></i>
-                            <span data-bn="APK ডাউনলোড করুন" data-en="Download APK">APK ডাউনলোড করুন</span>
-                        </a>
-                        <span class="text-xs text-slate-500 font-mono"
-                              data-bn="সর্বশেষ ভার্সন সরাসরি ডাউনলোড"
-                              data-en="Latest Version Direct Download">সর্বশেষ ভার্সন সরাসরি ডাউনলোড</span>
-                    </div>
-
-                </div>
-
-                <!-- Screenshots Section -->
-                <div class="lg:col-span-5">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3"
-                        data-bn="স্ক্রিনশট:"
-                        data-en="Screenshots:">স্ক্রিনশট:</h3>
-                    <div class="flex space-x-3 overflow-x-auto pb-2 scrollbar-thin">
-                        <img src="Images/MediAlert1.jpg" alt="Medi Alert Home Screen" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert2.jpg" alt="Medi Alert Medicines" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert3.jpg" alt="Medi Alert Reminder" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert4.jpg" alt="Medi Alert Patient Profiles" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert5.jpg" alt="Medi Alert History" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert6.jpg" alt="Medi Alert Bangla Home" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert7.jpg" alt="Medi Alert Bangla Medicines" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert8.jpg" alt="Medi Alert Bangla Reminder" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert9.jpg" alt="Medi Alert Bangla History" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="Images/MediAlert10.jpg" alt="Medi Alert Bangla Settings" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                    </div>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- APP 1: Prayer -->
-        <article class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-none rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-colors">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-16 h-16 bg-emerald-600/15 dark:bg-emerald-600/20 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-2xl shadow-md">
-                            <i class="fa-solid fa-mosque"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Prayer App</h2>
-                            <p class="text-xs text-emerald-700 dark:text-emerald-400 font-mono mt-0.5 app-version" data-owner="Salimtech353" data-repo="Prayer">
-                                Checking latest version...
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Description -->
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"
-                       data-bn="দৈনন্দিন সালাতের সঠিক সময়সূচী, কিবলা দিকনির্দেশনা, প্রয়োজনীয় দোয়া-আমল ছাড়াও এতে রয়েছে সম্পূর্ণ অডিও কুরআন ও বিশুদ্ধ হাদিস সংকলন।"
-                       data-en="Complete daily Islamic companion featuring accurate Salah timings, Qibla compass, essential duas, full audio Quran recitation, and authentic Hadith collections.">
-                        দৈনন্দিন সালাতের সঠিক সময়সূচী, কিবলা দিকনির্দেশনা, প্রয়োজনীয় দোয়া-আমল ছাড়াও এতে রয়েছে সম্পূর্ণ অডিও কুরআন ও বিশুদ্ধ হাদিস সংকলন।
-                    </p>
-
-                    <!-- Key Features -->
-                    <div>
-                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
-                            data-bn="মূল ফিচারসমূহ:"
-                            data-en="Key Features:">মূল ফিচারসমূহ:</h3>
-                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs"></i>
-                                <span data-bn="সঠিক নামাজের সময়সূচী ও কিবলা কম্পাস" data-en="Accurate Salah timetable &amp; Qibla compass">সঠিক নামাজের সময়সূচী ও কিবলা কম্পাস</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs"></i>
-                                <span data-bn="১০ জন বিখ্যাত ক্বারীর অডিও কুরআন তিলাওয়াত" data-en="Audio Quran recitation by 10 renowned Qaris">১০ জন বিখ্যাত ক্বারীর অডিও কুরআন তিলাওয়াত</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs"></i>
-                                <span data-bn="আরবি, বাংলা ও ইংরেজি অনুবাদসহ তিলাওয়াত" data-en="Recitation with Arabic, Bangla &amp; English translations">আরবি, বাংলা ও ইংরেজি অনুবাদসহ তিলাওয়াত</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs"></i>
-                                <span data-bn="সহীহ হাদিস (বুখারী, মুসলিম, আবু দাউদ, তিরমিযী, ইবনে মাজাহ)" data-en="Authentic Hadith (Bukhari, Muslim, Abu Dawud, Tirmidhi, Ibn Majah)">সহীহ হাদিস (বুখারী, মুসলিম, আবু দাউদ, তিরমিযী, ইবনে মাজাহ)</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs"></i>
-                                <span data-bn="আরবি মূল পাঠ্য ও বাংলা অনুবাদ" data-en="Original Arabic script with Bangla translation">আরবি মূল পাঠ্য ও বাংলা অনুবাদ</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 text-xs"></i>
-                                <span data-bn="অফলাইন সাপোর্ট ও সুন্দর ডার্ক UI" data-en="Offline support &amp; clean dark UI">অফলাইন সাপোর্ট ও সুন্দর ডার্ক UI</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-2 flex flex-wrap gap-4 items-center">
-                        <a href="https://github.com/Salimtech353/Prayer/releases/latest/download/Prayer.apk" 
-                           class="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-600/20">
-                            <i class="fa-solid fa-download"></i>
-                            <span data-bn="APK ডাউনলোড করুন" data-en="Download APK">APK ডাউনলোড করুন</span>
-                        </a>
-                        <span class="text-xs text-slate-500 font-mono"
-                              data-bn="সর্বশেষ ভার্সন সরাসরি ডাউনলোড"
-                              data-en="Latest Version Direct Download">সর্বশেষ ভার্সন সরাসরি ডাউনলোড</span>
-                    </div>
-
-                </div>
-
-                <!-- Screenshots Section -->
-                <div class="lg:col-span-5">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3"
-                        data-bn="স্ক্রিনশট:"
-                        data-en="Screenshots:">স্ক্রিনশট:</h3>
-                    <div class="flex space-x-3 overflow-x-auto pb-2 scrollbar-thin">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer1.jpg" alt="Prayer Screenshot 1" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer2.jpg" alt="Prayer Screenshot 2" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer3.jpg" alt="Prayer Screenshot 3" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer4.jpg" alt="Prayer Screenshot 4" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer5.jpg" alt="Prayer Screenshot 5" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer6.jpg" alt="Prayer Screenshot 6" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer7.jpg" alt="Prayer Screenshot 7" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer8.jpg" alt="Prayer Screenshot 8" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer9.jpg" alt="Prayer Screenshot 9" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Prayer10.jpg" alt="Prayer Screenshot 10" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                    </div>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- APP 2: LiveTV71 -->
-        <article class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-none rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-colors">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-16 h-16 bg-indigo-600/15 dark:bg-indigo-600/20 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-2xl shadow-md">
-                            <i class="fa-solid fa-tv"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">NetPlay IPTV</h2>
-                            <p class="text-xs text-indigo-700 dark:text-indigo-400 font-mono mt-0.5 app-version" data-owner="Salimtech353" data-repo="LiveTV71">
-                                Checking latest version...
-                            </p>
-                        </div>
-                    </div>
-
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"
-                       data-bn="সরাসরি মোবাইল থেকে টিভি চ্যানেল ও লাইভ স্ট্রিম উপভোগ করার জন্য একটি আধুনিক মিডিয়া প্লেয়ার অ্যাপ্লিকেশন।"
-                       data-en="A modern Android media player designed for watching live TV channels and custom streams smoothly from your mobile device.">
-                        সরাসরি মোবাইল থেকে টিভি চ্যানেল ও লাইভ স্ট্রিম উপভোগ করার জন্য একটি আধুনিক মিডিয়া প্লেয়ার অ্যাপ্লিকেশন।
-                    </p>
-
-                    <div>
-                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
-                            data-bn="মূল ফিচারসমূহ:"
-                            data-en="Key Features:">মূল ফিচারসমূহ:</h3>
-                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 dark:text-slate-300">
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 text-xs"></i>
-                                <span data-bn="স্মুথ ও ফাস্ট বাফারিং" data-en="Smooth &amp; fast stream buffering">স্মুথ ও ফাস্ট বাফারিং</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 text-xs"></i>
-                                <span data-bn="কাস্টম নেভিগেশন ড্রয়ার" data-en="Custom navigation drawer">কাস্টম নেভিগেশন ড্রয়ার</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 text-xs"></i>
-                                <span data-bn="সহজ ক্যাটাগরি ফিল্টার" data-en="Easy channel category filters">সহজ ক্যাটাগরি ফিল্টার</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 text-xs"></i>
-                                <span data-bn="স্বয়ংক্রিয় চ্যানেল আপডেট" data-en="Automatic channel list updates">স্বয়ংক্রিয় চ্যানেল আপডেট</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 text-xs"></i>
-                                <span data-bn="M3U লিংক ও কাস্টম প্লে-লিস্ট যুক্ত করার সুবিধা" data-en="Support for M3U links &amp; custom playlists">M3U লিংক ও কাস্টম প্লে-লিস্ট যুক্ত করার সুবিধা</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 text-xs"></i>
-                                <span data-bn="আকর্ষণীয় UI ও মাল্টি-থিম সাপোর্ট" data-en="Polished UI with multi-theme support">আকর্ষণীয় UI ও মাল্টি-থিম সাপোর্ট</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-2 flex flex-wrap gap-4 items-center">
-                        <a href="https://github.com/Salimtech353/NetPlay/releases/latest/download/NetPlayiptv.apk" 
-                           target="_blank" 
-                           rel="noopener noreferrer"
-                           class="inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-indigo-600/20">
-                            <i class="fa-solid fa-download"></i>
-                            <span data-bn="APK ডাউনলোড করুন" data-en="Download APK">APK ডাউনলোড করুন</span>
-                        </a>
-                        <span class="text-xs text-slate-500 font-mono"
-                              data-bn="সর্বশেষ ভার্সন সরাসরি ডাউনলোড"
-                              data-en="Latest Version Direct Download">সর্বশেষ ভার্সন সরাসরি ডাউনলোড</span>
-                    </div>
-
-                </div>
-
-                <!-- Screenshots Section -->
-                <div class="lg:col-span-5">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3"
-                        data-bn="স্ক্রিনশট:"
-                        data-en="Screenshots:">স্ক্রিনশট:</h3>
-                    <div class="flex space-x-3 overflow-x-auto pb-2 scrollbar-thin">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay1.jpg" alt="LiveTV Screenshot 1" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay2.jpg" alt="LiveTV Screenshot 2" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay3.jpg" alt="LiveTV Screenshot 3" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay4.jpg" alt="LiveTV Screenshot 4" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay5.jpg" alt="LiveTV Screenshot 5" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay6.jpg" alt="LiveTV Screenshot 6" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay7.jpg" alt="LiveTV Screenshot 7" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay8.jpg" alt="LiveTV Screenshot 8" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay9.jpg" alt="LiveTV Screenshot 9" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/NetPlay10.jpg" alt="LiveTV Screenshot 10" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                    </div>
-                </div>
-
-            </div>
-        </article>
-
-        <!-- APP 3: MultiCalendar -->
-        <article class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-none rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-colors">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-16 h-16 bg-amber-600/15 dark:bg-amber-600/20 border border-amber-500/30 rounded-2xl flex items-center justify-center text-amber-600 dark:text-amber-400 text-2xl shadow-md">
-                            <i class="fa-solid fa-calendar-days"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Multi Calendar</h2>
-                            <p class="text-xs text-amber-700 dark:text-amber-400 font-mono mt-0.5 app-version" data-owner="Salimbd71" data-repo="MultiCalendar">
-                                Checking latest version...
-                            </p>
-                        </div>
-                    </div>
-
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"
-                       data-bn="ইংরেজি, বাংলা এবং হিজরি ক্যালেন্ডার একত্রে দেখার একটি অল-ইন-ওয়ান মাল্টি-ফাংশনাল ক্যালেন্ডার অ্যাপ।"
-                       data-en="An all-in-one multi-system calendar app displaying English, Bangla, and Hijri dates side by side with holidays and reminders.">
-                        ইংরেজি, বাংলা এবং হিজরি ক্যালেন্ডার একত্রে দেখার একটি অল-ইন-ওয়ান মাল্টি-ফাংশনাল ক্যালেন্ডার অ্যাপ।
-                    </p>
-
-                    <div>
-                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
-                            data-bn="মূল ফিচারসমূহ:"
-                            data-en="Key Features:">মূল ফিচারসমূহ:</h3>
-                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 dark:text-slate-300">
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs"></i>
-                                <span data-bn="বাংলা, ইংরেজি ও হিজরি সেশন" data-en="Bangla, English &amp; Hijri dates">বাংলা, ইংরেজি ও হিজরি সেশন</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs"></i>
-                                <span data-bn="মাসভিত্তিক কাস্টম ব্যাকগ্রাউন্ড" data-en="Monthly custom backgrounds">মাসভিত্তিক কাস্টম ব্যাকগ্রাউন্ড</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs"></i>
-                                <span data-bn="সরকারি ছুটির তালিকা" data-en="Government public holiday list">সরকারি ছুটির তালিকা</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs"></i>
-                                <span data-bn="ডার্ক/লাইট মোড ও মাল্টি থিম" data-en="Dark/Light mode &amp; multiple themes">ডার্ক/লাইট মোড ও মাল্টি থিম</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs"></i>
-                                <span data-bn="নোট ও ইভেন্ট ম্যানেজমেন্ট" data-en="Notes &amp; event management">নোট ও ইভেন্ট ম্যানেজমেন্ট</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs"></i>
-                                <span data-bn="স্মার্ট নোটিফিকেশন সিস্টেম" data-en="Smart notification system">স্মার্ট নোটিফিকেশন সিস্টেম</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-2 flex flex-wrap gap-4 items-center">
-                        <a href="https://github.com/Salimtech353/MultiCalendar/releases/latest/download/MultiCalendar.apk" 
-                           class="inline-flex items-center space-x-2 bg-amber-600 hover:bg-amber-500 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-amber-600/20">
-                            <i class="fa-solid fa-download"></i>
-                            <span data-bn="APK ডাউনলোড করুন" data-en="Download APK">APK ডাউনলোড করুন</span>
-                        </a>
-                        <span class="text-xs text-slate-500 font-mono"
-                              data-bn="সর্বশেষ ভার্সন সরাসরি ডাউনলোড"
-                              data-en="Latest Version Direct Download">সর্বশেষ ভার্সন সরাসরি ডাউনলোড</span>
-                    </div>
-
-                </div>
-
-                <!-- Screenshots Section -->
-                <div class="lg:col-span-5">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3"
-                        data-bn="স্ক্রিনশট:"
-                        data-en="Screenshots:">স্ক্রিনশট:</h3>
-                    <div class="flex space-x-3 overflow-x-auto pb-2 scrollbar-thin">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar1.jpg" alt="MultiCalendar Screenshot 1" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar2.jpg" alt="MultiCalendar Screenshot 2" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar3.jpg" alt="MultiCalendar Screenshot 3" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar4.jpg" alt="MultiCalendar Screenshot 4" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar5.jpg" alt="MultiCalendar Screenshot 5" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar6.jpg" alt="MultiCalendar Screenshot 6" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar7.jpg" alt="MultiCalendar Screenshot 7" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar8.jpg" alt="MultiCalendar Screenshot 8" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar9.jpg" alt="MultiCalendar Screenshot 9" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/Multicalendar10.jpg" alt="MultiCalendar Screenshot 10" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                    </div>
-                </div>
-
-            </div>
-        </article>
-        
-        <!-- APP 4: JobsBD -->
-        <article class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-none rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-colors">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <div class="lg:col-span-7 space-y-5">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-16 h-16 bg-blue-600/15 dark:bg-blue-600/20 border border-blue-500/30 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 text-2xl shadow-md">
-                            <i class="fa-solid fa-briefcase"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">JobsBD</h2>
-                            <p class="text-xs text-blue-700 dark:text-blue-400 font-mono mt-0.5 app-version" data-owner="Salimtech353" data-repo="JobsBD">
-                                Checking latest version...
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Description -->
-                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"
-                       data-bn="বাংলাদেশের সরকারি ও বেসরকারি সকল চাকরির তাত্ক্ষণিক বিজ্ঞপ্তি, নিয়মিত আপডেট এবং পরীক্ষার প্রস্তুতি নেওয়ার জন্য একটি নির্ভরযোগ্য জব পোর্টাল প্ল্যাটফর্ম।"
-                       data-en="A dependable job portal app for instant notifications on government and private job circulars in Bangladesh, exam schedules, and preparation.">
-                        বাংলাদেশের সরকারি ও বেসরকারি সকল চাকরির তাত্ক্ষণিক বিজ্ঞপ্তি, নিয়মিত আপডেট এবং পরীক্ষার প্রস্তুতি নেওয়ার জন্য একটি নির্ভরযোগ্য জব পোর্টাল প্ল্যাটফর্ম।
-                    </p>
-
-                    <!-- Key Features -->
-                    <div>
-                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"
-                            data-bn="মূল ফিচারসমূহ:"
-                            data-en="Key Features:">মূল ফিচারসমূহ:</h3>
-                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-blue-600 dark:text-blue-400 text-xs"></i>
-                                <span data-bn="দৈনিক সরকারি ও বেসরকারি চাকরির নোটিফিকেশন" data-en="Daily govt &amp; private job alerts">দৈনিক সরকারি ও বেসরকারি চাকরির নোটিফিকেশন</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-blue-600 dark:text-blue-400 text-xs"></i>
-                                <span data-bn="পরীক্ষার সময়সূচী ও প্রবেশপত্র ডাউনলোডের লিংক" data-en="Exam schedules &amp; admit card download links">পরীক্ষার সময়সূচী ও প্রবেশপত্র ডাউনলোডের লিংক</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-blue-600 dark:text-blue-400 text-xs"></i>
-                                <span data-bn="সহজে সার্কুলার ইমেজ ও PDF ডাউনলোডের সুবিধা" data-en="Easy circular image &amp; PDF downloads">সহজে সার্কুলার ইমেজ ও PDF ডাউনলোডের সুবিধা</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-blue-600 dark:text-blue-400 text-xs"></i>
-                                <span data-bn="বিসিএস ও ব্যাংক জব প্রস্তুতির বিশেষ ক্যাটাগরি" data-en="Dedicated BCS &amp; Bank job prep categories">বিসিএস ও ব্যাংক জব প্রস্তুতির বিশেষ ক্যাটাগরি</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-blue-600 dark:text-blue-400 text-xs"></i>
-                                <span data-bn="পছন্দের চাকরি সেভ (Bookmark) করে রাখার অপশন" data-en="Bookmark option to save favorite circulars">পছন্দের চাকরি সেভ (Bookmark) করে রাখার অপশন</span>
-                            </li>
-                            <li class="flex items-center space-x-2">
-                                <i class="fa-solid fa-check text-blue-600 dark:text-blue-400 text-xs"></i>
-                                <span data-bn="দ্রুত সার্চ ও ইউজার ফ্রেন্ডলি ক্লিয়ার UI" data-en="Fast search &amp; clean user-friendly UI">দ্রুত সার্চ ও ইউজার ফ্রেন্ডলি ক্লিয়ার UI</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-2 flex flex-wrap gap-4 items-center">
-                        <a href="https://github.com/Salimtech353/JobsBD/releases/latest/download/jobsbd.apk" 
-                           class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/20">
-                            <i class="fa-solid fa-download"></i>
-                            <span data-bn="APK ডাউনলোড করুন" data-en="Download APK">APK ডাউনলোড করুন</span>
-                        </a>
-                        <span class="text-xs text-slate-500 font-mono"
-                              data-bn="সর্বশেষ ভার্সন সরাসরি ডাউনলোড"
-                              data-en="Latest Version Direct Download">সর্বশেষ ভার্সন সরাসরি ডাউনলোড</span>
-                    </div>
-
-                </div>
-
-                <!-- Screenshots Section -->
-                <div class="lg:col-span-5">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3"
-                        data-bn="স্ক্রিনশট:"
-                        data-en="Screenshots:">স্ক্রিনশট:</h3>
-                    <div class="flex space-x-3 overflow-x-auto pb-2 scrollbar-thin">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd1.jpg" alt="JobsBD Screenshot 1" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd2.jpg" alt="JobsBD Screenshot 2" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd3.jpg" alt="JobsBD Screenshot 3" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd4.jpg" alt="JobsBD Screenshot 4" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd5.jpg" alt="JobsBD Screenshot 5" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd6.jpg" alt="JobsBD Screenshot 6" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd7.jpg" alt="JobsBD Screenshot 7" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd8.jpg" alt="JobsBD Screenshot 8" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd9.jpg" alt="JobsBD Screenshot 9" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                        <img src="https://raw.githubusercontent.com/Salimtech353/SLM_Appstore/main/Images/jobsbd10.jpg" alt="JobsBD Screenshot 10" class="w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64">
-                    </div>
-                </div>
-
-            </div>
-        </article>
-
+        <div id="apps-loading" class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-slate-400"
+             data-bn="অ্যাপগুলো লোড হচ্ছে..."
+             data-en="Loading applications...">
+            অ্যাপগুলো লোড হচ্ছে...
+        </div>
     </main>
     
     
@@ -605,8 +151,8 @@
                              class="w-16 h-16 rounded-2xl border border-indigo-500/40 object-cover object-top shadow-md shrink-0 bg-white">
                         <div>
                             <h2 class="text-2xl font-bold text-slate-900 dark:text-white"
-                                data-bn="মোঃ সেলিম হোসাইন"
-                                data-en="Md. Salim Hossain">মোঃ সেলিম হোসাইন</h2>
+                                data-bn="মোঃ সেলিম হোসেন"
+                                data-en="Md. Salim Hossain">মোঃ সেলিম হোসেন</h2>
                             <p class="text-xs text-indigo-700 dark:text-indigo-400 font-medium mt-0.5"
                                data-bn="প্রতিষ্ঠাতা ও স্বত্বাধিকারী · SLM TECHNOLOGY"
                                data-en="Founder &amp; Proprietor · SLM TECHNOLOGY">
@@ -626,9 +172,9 @@
                 </div>
 
                 <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed max-w-4xl"
-                   data-bn="মোঃ সেলিম হোসাইন ঢাকায় অবস্থানরত একজন অ্যান্ড্রয়েড ও ওয়েব ডেভেলপার এবং UI/UX ডিজাইনার, যিনি বাস্তবসম্মত সফটওয়্যার, মোবাইল অ্যাপ্লিকেশন এবং ডিজিটাল মিডিয়া সলিউশন তৈরি করেন। SLM TECHNOLOGY-এর প্রতিটি টুলে পরিচ্ছন্ন ডিজাইন, অফলাইন নির্ভরযোগ্যতা এবং দৈনন্দিন ব্যবহারযোগ্যতাকে গুরুত্ব দেওয়া হয়।"
+                   data-bn="মোঃ সেলিম হোসেন ঢাকায় অবস্থানরত একজন অ্যান্ড্রয়েড ও ওয়েব ডেভেলপার এবং UI/UX ডিজাইনার, যিনি বাস্তবসম্মত সফটওয়্যার, মোবাইল অ্যাপ্লিকেশন এবং ডিজিটাল মিডিয়া সলিউশন তৈরি করেন। SLM TECHNOLOGY-এর প্রতিটি টুলে পরিচ্ছন্ন ডিজাইন, অফলাইন নির্ভরযোগ্যতা এবং দৈনন্দিন ব্যবহারযোগ্যতাকে গুরুত্ব দেওয়া হয়।"
                    data-en="Md. Salim Hossain is a hands-on Android &amp; web developer and UI/UX designer building practical software, mobile applications, and digital media solutions from Dhaka, Bangladesh. Every tool under SLM TECHNOLOGY focuses on clean design, offline reliability, and real-world everyday utility.">
-                    মোঃ সেলিম হোসাইন ঢাকায় অবস্থানরত একজন অ্যান্ড্রয়েড ও ওয়েব ডেভেলপার এবং UI/UX ডিজাইনার, যিনি বাস্তবসম্মত সফটওয়্যার, মোবাইল অ্যাপ্লিকেশন এবং ডিজিটাল মিডিয়া সলিউশন তৈরি করেন। SLM TECHNOLOGY-এর প্রতিটি টুলে পরিচ্ছন্ন ডিজাইন, অফলাইন নির্ভরযোগ্যতা এবং দৈনন্দিন ব্যবহারযোগ্যতাকে গুরুত্ব দেওয়া হয়।
+                    মোঃ সেলিম হোসেন ঢাকায় অবস্থানরত একজন অ্যান্ড্রয়েড ও ওয়েব ডেভেলপার এবং UI/UX ডিজাইনার, যিনি বাস্তবসম্মত সফটওয়্যার, মোবাইল অ্যাপ্লিকেশন এবং ডিজিটাল মিডিয়া সলিউশন তৈরি করেন। SLM TECHNOLOGY-এর প্রতিটি টুলে পরিচ্ছন্ন ডিজাইন, অফলাইন নির্ভরযোগ্যতা এবং দৈনন্দিন ব্যবহারযোগ্যতাকে গুরুত্ব দেওয়া হয়।
                 </p>
             </div>
 
@@ -827,10 +373,16 @@
             </li>
         </ul>
 
-        <!-- Copyright -->
-        <p class="text-center text-slate-500 pt-2"
-           data-bn="© ২০২৬ SLM TECHNOLOGY · মোঃ সেলিম হোসাইন। সর্বস্বত্ব সংরক্ষিত।"
-           data-en="© 2026 SLM TECHNOLOGY · Md. Salim Hossain. All rights reserved.">© ২০২৬ SLM TECHNOLOGY · মোঃ সেলিম হোসাইন। সর্বস্বত্ব সংরক্ষিত।</p>
+        <!-- Copyright & Admin Link -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2 text-center text-slate-500">
+            <p data-bn="© ২০২৬ SLM TECHNOLOGY · মোঃ সেলিম হোসেন। সর্বস্বত্ব সংরক্ষিত।"
+               data-en="© 2026 SLM TECHNOLOGY · Md. Salim Hossain. All rights reserved.">© ২০২৬ SLM TECHNOLOGY · মোঃ সেলিম হোসেন। সর্বস্বত্ব সংরক্ষিত।</p>
+            <span class="hidden sm:inline opacity-40">·</span>
+            <a href="admin.html" class="inline-flex items-center space-x-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                <i class="fa-solid fa-lock text-[10px]"></i>
+                <span data-bn="অ্যাপ এন্ট্রি (Admin)" data-en="App Entry (Admin)">অ্যাপ এন্ট্রি (Admin)</span>
+            </a>
+        </div>
     </div>
 </footer>
 
@@ -1058,9 +610,265 @@
             });
         }
 
+        const ACCENT_STYLES = {
+            teal: {
+                iconBox: 'bg-teal-600/15 dark:bg-teal-600/20 border-teal-500/30 text-teal-600 dark:text-teal-400',
+                imgBorder: 'border-teal-500/30',
+                subText: 'text-teal-700 dark:text-teal-400',
+                check: 'text-teal-600 dark:text-teal-400',
+                btn: 'bg-teal-600 hover:bg-teal-500 shadow-teal-600/20'
+            },
+            emerald: {
+                iconBox: 'bg-emerald-600/15 dark:bg-emerald-600/20 border-emerald-500/30 text-emerald-600 dark:text-emerald-400',
+                imgBorder: 'border-emerald-500/30',
+                subText: 'text-emerald-700 dark:text-emerald-400',
+                check: 'text-emerald-600 dark:text-emerald-400',
+                btn: 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-600/20'
+            },
+            indigo: {
+                iconBox: 'bg-indigo-600/15 dark:bg-indigo-600/20 border-indigo-500/30 text-indigo-600 dark:text-indigo-400',
+                imgBorder: 'border-indigo-500/30',
+                subText: 'text-indigo-700 dark:text-indigo-400',
+                check: 'text-indigo-600 dark:text-indigo-400',
+                btn: 'bg-indigo-600 hover:bg-indigo-500 shadow-indigo-600/20'
+            },
+            amber: {
+                iconBox: 'bg-amber-600/15 dark:bg-amber-600/20 border-amber-500/30 text-amber-600 dark:text-amber-400',
+                imgBorder: 'border-amber-500/30',
+                subText: 'text-amber-700 dark:text-amber-400',
+                check: 'text-amber-600 dark:text-amber-400',
+                btn: 'bg-amber-600 hover:bg-amber-500 shadow-amber-600/20'
+            },
+            blue: {
+                iconBox: 'bg-blue-600/15 dark:bg-blue-600/20 border-blue-500/30 text-blue-600 dark:text-blue-400',
+                imgBorder: 'border-blue-500/30',
+                subText: 'text-blue-700 dark:text-blue-400',
+                check: 'text-blue-600 dark:text-blue-400',
+                btn: 'bg-blue-600 hover:bg-blue-500 shadow-blue-600/20'
+            },
+            rose: {
+                iconBox: 'bg-rose-600/15 dark:bg-rose-600/20 border-rose-500/30 text-rose-600 dark:text-rose-400',
+                imgBorder: 'border-rose-500/30',
+                subText: 'text-rose-700 dark:text-rose-400',
+                check: 'text-rose-600 dark:text-rose-400',
+                btn: 'bg-rose-600 hover:bg-rose-500 shadow-rose-600/20'
+            }
+        };
+
+        function isSafeAssetOrHttpUrl(val) {
+            if (typeof val !== 'string') return false;
+            const trimmed = val.trim();
+            if (/^Images\/[a-zA-Z0-9._-]+$/.test(trimmed)) return true;
+            try {
+                const u = new URL(trimmed);
+                return u.protocol === 'https:' || u.protocol === 'http:';
+            } catch {
+                return false;
+            }
+        }
+
+        function createAppArticle(app) {
+            const theme = ACCENT_STYLES[app.accent] || ACCENT_STYLES.indigo;
+
+            const article = document.createElement('article');
+            article.className = 'bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-none rounded-2xl p-6 md:p-8 backdrop-blur-sm transition-colors';
+
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start';
+
+            const leftCol = document.createElement('div');
+            leftCol.className = 'lg:col-span-7 space-y-5';
+
+            // Header Row (Icon + Title + Subtitle/Version)
+            const headerRow = document.createElement('div');
+            headerRow.className = 'flex items-center space-x-4';
+
+            if (app.iconType === 'image' && isSafeAssetOrHttpUrl(app.iconImage)) {
+                const iconImg = document.createElement('img');
+                iconImg.src = app.iconImage;
+                iconImg.alt = `${app.name} Icon`;
+                iconImg.className = `w-16 h-16 rounded-2xl border ${theme.imgBorder} shadow-md object-cover bg-white shrink-0`;
+                headerRow.appendChild(iconImg);
+            } else {
+                const iconWrap = document.createElement('div');
+                iconWrap.className = `w-16 h-16 border rounded-2xl flex items-center justify-center text-2xl shadow-md shrink-0 ${theme.iconBox}`;
+                const iconEl = document.createElement('i');
+                iconEl.className = (app.iconClass || 'fa-solid fa-mobile-screen-button').replace(/[^a-zA-Z0-9 -]/g, '');
+                iconWrap.appendChild(iconEl);
+                headerRow.appendChild(iconWrap);
+            }
+
+            const titleWrap = document.createElement('div');
+            const titleEl = document.createElement('h2');
+            titleEl.className = 'text-2xl font-bold text-slate-900 dark:text-white';
+            titleEl.textContent = app.name || 'App';
+            titleWrap.appendChild(titleEl);
+
+            const subEl = document.createElement('p');
+            subEl.className = `text-xs font-mono mt-0.5 ${theme.subText}`;
+            if (app.releaseOwner && app.releaseRepo) {
+                subEl.classList.add('app-version');
+                subEl.setAttribute('data-owner', app.releaseOwner);
+                subEl.setAttribute('data-repo', app.releaseRepo);
+                subEl.textContent = 'Checking latest version...';
+            } else if (app.subtitle) {
+                subEl.textContent = app.subtitle;
+            } else {
+                subEl.textContent = 'Official Android Release';
+            }
+            titleWrap.appendChild(subEl);
+            headerRow.appendChild(titleWrap);
+            leftCol.appendChild(headerRow);
+
+            // Description
+            const descEl = document.createElement('p');
+            descEl.className = 'text-slate-600 dark:text-slate-300 text-sm leading-relaxed';
+            const descBn = app.description?.bn || app.description?.en || '';
+            const descEn = app.description?.en || app.description?.bn || '';
+            descEl.setAttribute('data-bn', descBn);
+            descEl.setAttribute('data-en', descEn);
+            descEl.textContent = currentLang === 'en' ? descEn : descBn;
+            leftCol.appendChild(descEl);
+
+            // Features
+            const featWrap = document.createElement('div');
+            const featHeading = document.createElement('h3');
+            featHeading.className = 'text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2';
+            featHeading.setAttribute('data-bn', 'মূল ফিচারসমূহ:');
+            featHeading.setAttribute('data-en', 'Key Features:');
+            featHeading.textContent = currentLang === 'en' ? 'Key Features:' : 'মূল ফিচারসমূহ:';
+            featWrap.appendChild(featHeading);
+
+            const featList = document.createElement('ul');
+            featList.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300';
+            const bnList = Array.isArray(app.features?.bn) ? app.features.bn : [];
+            const enList = Array.isArray(app.features?.en) ? app.features.en : [];
+            const featCount = Math.max(bnList.length, enList.length);
+
+            for (let i = 0; i < featCount; i++) {
+                const li = document.createElement('li');
+                li.className = 'flex items-center space-x-2';
+                const checkIcon = document.createElement('i');
+                checkIcon.className = `fa-solid fa-check text-xs ${theme.check}`;
+                const span = document.createElement('span');
+                const fBn = bnList[i] || enList[i] || '';
+                const fEn = enList[i] || bnList[i] || '';
+                span.setAttribute('data-bn', fBn);
+                span.setAttribute('data-en', fEn);
+                span.textContent = currentLang === 'en' ? fEn : fBn;
+                li.appendChild(checkIcon);
+                li.appendChild(span);
+                featList.appendChild(li);
+            }
+            featWrap.appendChild(featList);
+            leftCol.appendChild(featWrap);
+
+            // Download Action Row
+            const actionRow = document.createElement('div');
+            actionRow.className = 'pt-2 flex flex-wrap gap-4 items-center';
+
+            if (isSafeAssetOrHttpUrl(app.apkUrl)) {
+                const dlLink = document.createElement('a');
+                dlLink.href = app.apkUrl;
+                dlLink.target = '_blank';
+                dlLink.rel = 'noopener noreferrer';
+                dlLink.className = `inline-flex items-center space-x-2 text-white font-medium px-5 py-2.5 rounded-xl transition shadow-lg ${theme.btn}`;
+
+                const dlIcon = document.createElement('i');
+                dlIcon.className = 'fa-solid fa-download';
+                const dlText = document.createElement('span');
+                dlText.setAttribute('data-bn', 'APK ডাউনলোড করুন');
+                dlText.setAttribute('data-en', 'Download APK');
+                dlText.textContent = currentLang === 'en' ? 'Download APK' : 'APK ডাউনলোড করুন';
+                dlLink.appendChild(dlIcon);
+                dlLink.appendChild(dlText);
+                actionRow.appendChild(dlLink);
+            }
+
+            const noteSpan = document.createElement('span');
+            noteSpan.className = 'text-xs text-slate-500 font-mono';
+            noteSpan.setAttribute('data-bn', 'সর্বশেষ ভার্সন সরাসরি ডাউনলোড');
+            noteSpan.setAttribute('data-en', 'Latest Version Direct Download');
+            noteSpan.textContent = currentLang === 'en' ? 'Latest Version Direct Download' : 'সর্বশেষ ভার্সন সরাসরি ডাউনলোড';
+            actionRow.appendChild(noteSpan);
+            leftCol.appendChild(actionRow);
+
+            grid.appendChild(leftCol);
+
+            // Screenshots Column
+            const rightCol = document.createElement('div');
+            rightCol.className = 'lg:col-span-5';
+            const shotHeading = document.createElement('h3');
+            shotHeading.className = 'text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3';
+            shotHeading.setAttribute('data-bn', 'স্ক্রিনশট:');
+            shotHeading.setAttribute('data-en', 'Screenshots:');
+            shotHeading.textContent = currentLang === 'en' ? 'Screenshots:' : 'স্ক্রিনশট:';
+            rightCol.appendChild(shotHeading);
+
+            const shotStrip = document.createElement('div');
+            shotStrip.className = 'flex space-x-3 overflow-x-auto pb-2 scrollbar-thin';
+            const shots = Array.isArray(app.screenshots) ? app.screenshots.filter(isSafeAssetOrHttpUrl) : [];
+
+            if (shots.length > 0) {
+                shots.forEach((src, idx) => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `${app.name} Screenshot ${idx + 1}`;
+                    img.loading = 'lazy';
+                    img.className = 'w-32 rounded-xl border border-slate-200 dark:border-slate-700 flex-shrink-0 object-cover h-64';
+                    shotStrip.appendChild(img);
+                });
+            } else {
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400';
+                emptyBox.setAttribute('data-bn', 'স্ক্রিনশট শীঘ্রই যুক্ত করা হবে');
+                emptyBox.setAttribute('data-en', 'Screenshots coming soon');
+                emptyBox.textContent = currentLang === 'en' ? 'Screenshots coming soon' : 'স্ক্রিনশট শীঘ্রই যুক্ত করা হবে';
+                shotStrip.appendChild(emptyBox);
+            }
+
+            rightCol.appendChild(shotStrip);
+            grid.appendChild(rightCol);
+            article.appendChild(grid);
+            return article;
+        }
+
+        async function loadAndRenderApps() {
+            const container = document.getElementById('apps');
+            if (!container) return;
+
+            try {
+                const res = await fetch(`./apps.json?t=${Date.now()}`);
+                if (!res.ok) throw new Error('Failed to load apps.json');
+                const apps = await res.json();
+                container.textContent = '';
+
+                if (!Array.isArray(apps) || apps.length === 0) {
+                    const emptyMsg = document.createElement('div');
+                    emptyMsg.className = 'bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-slate-400';
+                    emptyMsg.textContent = currentLang === 'en' ? 'No applications listed yet.' : 'এখনো কোনো অ্যাপ যুক্ত করা হয়নি।';
+                    container.appendChild(emptyMsg);
+                    return;
+                }
+
+                apps.forEach((app) => {
+                    container.appendChild(createAppArticle(app));
+                });
+
+                applyLanguage(currentLang);
+                fetchGitHubReleases();
+            } catch (err) {
+                container.textContent = '';
+                const errBox = document.createElement('div');
+                errBox.className = 'bg-white dark:bg-slate-800/60 border border-rose-500/40 rounded-2xl p-6 text-center text-sm text-rose-600 dark:text-rose-400';
+                errBox.textContent = currentLang === 'en' ? 'Unable to load applications list.' : 'অ্যাপের তালিকা লোড করা যায়নি।';
+                container.appendChild(errBox);
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             initToggles();
-            fetchGitHubReleases();
+            loadAndRenderApps();
             initProfileCardToggle();
             initContactForm();
         });

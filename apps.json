@@ -1,0 +1,232 @@
+[
+  {
+    "id": "medi-alert",
+    "name": "Medi Alert",
+    "accent": "teal",
+    "subtitle": "Smart Offline Pill Tracker · Bilingual (EN / বাংলা)",
+    "iconType": "image",
+    "iconImage": "Images/MediAlert_Icon.png",
+    "iconClass": "fa-solid fa-pills",
+    "releaseOwner": "",
+    "releaseRepo": "",
+    "description": {
+      "bn": "সঠিক সময়ে ওষুধ খেতে ব্যবহার করুন Medi Alert — স্মার্ট অফলাইন পিল রিমাইন্ডার, একাধিক রোগীর প্রোফাইল ও স্টক অ্যালার্ট।",
+      "en": "Stay on schedule with Medi Alert — a smart offline pill reminder featuring multi-patient profiles, voice alerts, and medicine stock tracking."
+    },
+    "features": {
+      "bn": [
+        "পরবর্তী ডোজ কাউন্টডাউন ও অ্যাডহিয়ারেন্স ট্র্যাকার",
+        "একাধিক রোগীর প্রোফাইল ও ভয়েস রিমাইন্ডার",
+        "ওষুধের স্টক হিসাব ও রিফিল অ্যালার্ট",
+        "দৈনিক, সাপ্তাহিক ও মাসিক PDF রিপোর্ট (Save ও Share)",
+        "৪-সংখ্যার পিন, ফিঙ্গারপ্রিন্ট লক ও JSON ব্যাকআপ",
+        "বাংলা ও ইংরেজি ভাষা এবং লাইট/ডার্ক থিম"
+      ],
+      "en": [
+        "Next dose countdown & adherence tracker",
+        "Multiple patient profiles & voice reminders",
+        "Medicine stock tracking & refill alerts",
+        "Daily, weekly & monthly PDF reports (Save & Share)",
+        "4-digit PIN, fingerprint lock & JSON backup",
+        "Bangla & English language with Light/Dark theme"
+      ]
+    },
+    "apkUrl": "https://github.com/Salimbd71/Medi_Alert/releases/latest/download/medi-alert-release.apk",
+    "screenshots": [
+      "Images/MediAlert1.jpg",
+      "Images/MediAlert2.jpg",
+      "Images/MediAlert3.jpg",
+      "Images/MediAlert4.jpg",
+      "Images/MediAlert5.jpg",
+      "Images/MediAlert6.jpg",
+      "Images/MediAlert7.jpg",
+      "Images/MediAlert8.jpg",
+      "Images/MediAlert9.jpg",
+      "Images/MediAlert10.jpg"
+    ]
+  },
+  {
+    "id": "prayer-app",
+    "name": "Prayer App",
+    "accent": "emerald",
+    "subtitle": "",
+    "iconType": "fa",
+    "iconImage": "",
+    "iconClass": "fa-solid fa-mosque",
+    "releaseOwner": "Salimtech353",
+    "releaseRepo": "Prayer",
+    "description": {
+      "bn": "দৈনন্দিন সালাতের সঠিক সময়সূচী, কিবলা দিকনির্দেশনা, প্রয়োজনীয় দোয়া-আমল ছাড়াও এতে রয়েছে সম্পূর্ণ অডিও কুরআন ও বিশুদ্ধ হাদিস সংকলন।",
+      "en": "Complete daily Islamic companion featuring accurate Salah timings, Qibla compass, essential duas, full audio Quran recitation, and authentic Hadith collections."
+    },
+    "features": {
+      "bn": [
+        "সঠিক নামাজের সময়সূচী ও কিবলা কম্পাস",
+        "১০ জন বিখ্যাত ক্বারীর অডিও কুরআন তিলাওয়াত",
+        "আরবি, বাংলা ও ইংরেজি অনুবাদসহ তিলাওয়াত",
+        "সহীহ হাদিস (বুখারী, মুসলিম, আবু দাউদ, তিরমিযী, ইবনে মাজাহ)",
+        "আরবি মূল পাঠ্য ও বাংলা অনুবাদ",
+        "অফলাইন সাপোর্ট ও সুন্দর ডার্ক UI"
+      ],
+      "en": [
+        "Accurate Salah timetable & Qibla compass",
+        "Audio Quran recitation by 10 renowned Qaris",
+        "Recitation with Arabic, Bangla & English translations",
+        "Authentic Hadith (Bukhari, Muslim, Abu Dawud, Tirmidhi, Ibn Majah)",
+        "Original Arabic script with Bangla translation",
+        "Offline support & clean dark UI"
+      ]
+    },
+    "apkUrl": "https://github.com/Salimtech353/Prayer/releases/latest/download/Prayer.apk",
+    "screenshots": [
+      "Images/Prayer1.jpg",
+      "Images/Prayer2.jpg",
+      "Images/Prayer3.jpg",
+      "Images/Prayer4.jpg",
+      "Images/Prayer5.jpg",
+      "Images/Prayer6.jpg",
+      "Images/Prayer7.jpg",
+      "Images/Prayer8.jpg",
+      "Images/Prayer9.jpg",
+      "Images/Prayer10.jpg"
+    ]
+  },
+  {
+    "id": "netplay-iptv",
+    "name": "NetPlay IPTV",
+    "accent": "indigo",
+    "subtitle": "",
+    "iconType": "fa",
+    "iconImage": "",
+    "iconClass": "fa-solid fa-tv",
+    "releaseOwner": "Salimtech353",
+    "releaseRepo": "LiveTV71",
+    "description": {
+      "bn": "সরাসরি মোবাইল থেকে টিভি চ্যানেল ও লাইভ স্ট্রিম উপভোগ করার জন্য একটি আধুনিক মিডিয়া প্লেয়ার অ্যাপ্লিকেশন।",
+      "en": "A modern Android media player designed for watching live TV channels and custom streams smoothly from your mobile device."
+    },
+    "features": {
+      "bn": [
+        "স্মুথ ও ফাস্ট বাফারিং",
+        "কাস্টম নেভিগেশন ড্রয়ার",
+        "সহজ ক্যাটাগরি ফিল্টার",
+        "স্বয়ংক্রিয় চ্যানেল আপডেট",
+        "M3U লিংক ও কাস্টম প্লে-লিস্ট যুক্ত করার সুবিধা",
+        "আকর্ষণীয় UI ও মাল্টি-থিম সাপোর্ট"
+      ],
+      "en": [
+        "Smooth & fast stream buffering",
+        "Custom navigation drawer",
+        "Easy channel category filters",
+        "Automatic channel list updates",
+        "Support for M3U links & custom playlists",
+        "Polished UI with multi-theme support"
+      ]
+    },
+    "apkUrl": "https://github.com/Salimtech353/NetPlay/releases/latest/download/NetPlayiptv.apk",
+    "screenshots": [
+      "Images/NetPlay1.jpg",
+      "Images/NetPlay2.jpg",
+      "Images/NetPlay3.jpg",
+      "Images/NetPlay4.jpg",
+      "Images/NetPlay5.jpg",
+      "Images/NetPlay6.jpg",
+      "Images/NetPlay7.jpg",
+      "Images/NetPlay8.jpg",
+      "Images/NetPlay9.jpg",
+      "Images/NetPlay10.jpg"
+    ]
+  },
+  {
+    "id": "multi-calendar",
+    "name": "Multi Calendar",
+    "accent": "amber",
+    "subtitle": "",
+    "iconType": "fa",
+    "iconImage": "",
+    "iconClass": "fa-solid fa-calendar-days",
+    "releaseOwner": "Salimbd71",
+    "releaseRepo": "MultiCalendar",
+    "description": {
+      "bn": "ইংরেজি, বাংলা এবং হিজরি ক্যালেন্ডার একত্রে দেখার একটি অল-ইন-ওয়ান মাল্টি-ফাংশনাল ক্যালেন্ডার অ্যাপ।",
+      "en": "An all-in-one multi-system calendar app displaying English, Bangla, and Hijri dates side by side with holidays and reminders."
+    },
+    "features": {
+      "bn": [
+        "বাংলা, ইংরেজি ও হিজরি সেশন",
+        "মাসভিত্তিক কাস্টম ব্যাকগ্রাউন্ড",
+        "সরকারি ছুটির তালিকা",
+        "ডার্ক/লাইট মোড ও মাল্টি থিম",
+        "নোট ও ইভেন্ট ম্যানেজমেন্ট",
+        "স্মার্ট নোটিফিকেশন সিস্টেম"
+      ],
+      "en": [
+        "Bangla, English & Hijri dates",
+        "Monthly custom backgrounds",
+        "Government public holiday list",
+        "Dark/Light mode & multiple themes",
+        "Notes & event management",
+        "Smart notification system"
+      ]
+    },
+    "apkUrl": "https://github.com/Salimtech353/MultiCalendar/releases/latest/download/MultiCalendar.apk",
+    "screenshots": [
+      "Images/Multicalendar1.jpg",
+      "Images/Multicalendar2.jpg",
+      "Images/Multicalendar3.jpg",
+      "Images/Multicalendar4.jpg",
+      "Images/Multicalendar5.jpg",
+      "Images/Multicalendar6.jpg",
+      "Images/Multicalendar7.jpg",
+      "Images/Multicalendar8.jpg",
+      "Images/Multicalendar9.jpg",
+      "Images/Multicalendar10.jpg"
+    ]
+  },
+  {
+    "id": "jobsbd",
+    "name": "JobsBD",
+    "accent": "blue",
+    "subtitle": "",
+    "iconType": "fa",
+    "iconImage": "",
+    "iconClass": "fa-solid fa-briefcase",
+    "releaseOwner": "Salimtech353",
+    "releaseRepo": "JobsBD",
+    "description": {
+      "bn": "বাংলাদেশের সরকারি ও বেসরকারি সকল চাকরির তাত্ক্ষণিক বিজ্ঞপ্তি, নিয়মিত আপডেট এবং পরীক্ষার প্রস্তুতি নেওয়ার জন্য একটি নির্ভরযোগ্য জব পোর্টাল প্ল্যাটফর্ম।",
+      "en": "A dependable job portal app for instant notifications on government and private job circulars in Bangladesh, exam schedules, and preparation."
+    },
+    "features": {
+      "bn": [
+        "দৈনিক সরকারি ও বেসরকারি চাকরির নোটিফিকেশন",
+        "পরীক্ষার সময়সূচী ও প্রবেশপত্র ডাউনলোডের লিংক",
+        "সহজে সার্কুলার ইমেজ ও PDF ডাউনলোডের সুবিধা",
+        "বিসিএস ও ব্যাংক জব প্রস্তুতির বিশেষ ক্যাটাগরি",
+        "পছন্দের চাকরি সেভ (Bookmark) করে রাখার অপশন",
+        "দ্রুত সার্চ ও ইউজার ফ্রেন্ডলি ক্লিয়ার UI"
+      ],
+      "en": [
+        "Daily govt & private job alerts",
+        "Exam schedules & admit card download links",
+        "Easy circular image & PDF downloads",
+        "Dedicated BCS & Bank job prep categories",
+        "Bookmark option to save favorite circulars",
+        "Fast search & clean user-friendly UI"
+      ]
+    },
+    "apkUrl": "https://github.com/Salimtech353/JobsBD/releases/latest/download/jobsbd.apk",
+    "screenshots": [
+      "Images/jobsbd1.jpg",
+      "Images/jobsbd2.jpg",
+      "Images/jobsbd3.jpg",
+      "Images/jobsbd4.jpg",
+      "Images/jobsbd5.jpg",
+      "Images/jobsbd6.jpg",
+      "Images/jobsbd7.jpg",
+      "Images/jobsbd8.jpg",
+      "Images/jobsbd9.jpg",
+      "Images/jobsbd10.jpg"
+    ]
+  }
+]
