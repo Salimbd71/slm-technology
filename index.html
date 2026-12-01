@@ -456,14 +456,13 @@
     <!-- About & Contact Section -->
     <section id="contact" class="max-w-6xl mx-auto px-4 pb-20">
         <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-6 md:p-8 backdrop-blur-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <!-- About Story & Direct Info -->
-                <div id="about" class="lg:col-span-6 space-y-6">
+            <!-- Always Visible Header + Bio -->
+            <div id="about" class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center space-x-4">
-                        <div class="w-14 h-14 bg-indigo-600/20 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-indigo-400 text-xl shrink-0">
-                            <i class="fa-solid fa-user-tie"></i>
-                        </div>
+                        <img src="/public/assets/aistudio/MD._SALIM_HOSSAIN_FORMAL_PHOTO_f692104b.png"
+                             alt="Md. Salim Hossain"
+                             class="w-16 h-16 rounded-2xl border border-indigo-500/40 object-cover object-top shadow-md shrink-0 bg-white">
                         <div>
                             <h2 class="text-2xl font-bold text-white">Md. Salim Hossain</h2>
                             <p class="text-xs text-indigo-400 font-medium mt-0.5">
@@ -472,118 +471,136 @@
                         </div>
                     </div>
 
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Md. Salim Hossain is a hands-on Android &amp; web developer and UI/UX designer building practical software, mobile applications, and digital media solutions from Dhaka, Bangladesh. Every tool under SLM TECHNOLOGY focuses on clean design, offline reliability, and real-world everyday utility.
-                    </p>
-
-                    <!-- Direct Contact Details -->
-                    <div class="space-y-3 pt-2 border-t border-slate-700/60 text-sm text-slate-300">
-                        <div class="flex items-start space-x-3">
-                            <i class="fa-solid fa-location-dot text-indigo-400 mt-1 w-4 text-center"></i>
-                            <span>28/1 Katherpool, Banianagar, Dhaka-1100, Bangladesh</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i>
-                            <a href="tel:+8801737462871" class="hover:text-white transition font-mono">+8801737462871</a>
-                            <span class="text-slate-600">|</span>
-                            <a href="https://wa.me/8801737462871" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-400 hover:underline">WhatsApp</a>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <i class="fa-solid fa-envelope text-blue-400 w-4 text-center"></i>
-                            <a href="mailto:salimnaogaon@gmail.com" class="hover:text-white transition">salimnaogaon@gmail.com</a>
-                        </div>
-                    </div>
-
-                    <!-- Social & YouTube Channels -->
-                    <div class="space-y-3 pt-2 border-t border-slate-700/60">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Social &amp; YouTube Channels</p>
-                        <div class="flex flex-wrap gap-2.5 text-xs">
-                            <a href="https://www.facebook.com/salim.naogaon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 bg-slate-900/70 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition">
-                                <i class="fa-brands fa-facebook text-blue-400"></i>
-                                <span>salim.naogaon</span>
-                            </a>
-                            <a href="https://www.instagram.com/salim.naogaon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 bg-slate-900/70 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition">
-                                <i class="fa-brands fa-instagram text-pink-400"></i>
-                                <span>salim.naogaon</span>
-                            </a>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <a href="https://www.youtube.com/@timetrails71" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-3 bg-slate-900/60 hover:bg-slate-900 border border-slate-700/80 rounded-xl p-3 transition">
-                                <i class="fa-brands fa-youtube text-red-500 text-lg mt-0.5"></i>
-                                <div>
-                                    <p class="text-xs font-bold text-white">@timetrails71</p>
-                                    <p class="text-[11px] text-slate-400">Time Trails · Bangla Historical Documentaries</p>
-                                </div>
-                            </a>
-                            <a href="https://www.youtube.com/@TechZone_71" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-3 bg-slate-900/60 hover:bg-slate-900 border border-slate-700/80 rounded-xl p-3 transition">
-                                <i class="fa-brands fa-youtube text-red-500 text-lg mt-0.5"></i>
-                                <div>
-                                    <p class="text-xs font-bold text-white">@TechZone_71</p>
-                                    <p class="text-[11px] text-slate-400">TechZone_71 · App Demos &amp; Tech Guides</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
+                    <button type="button"
+                            id="toggle-profile-card"
+                            aria-expanded="false"
+                            aria-controls="profile-card-expanded"
+                            class="self-start sm:self-auto inline-flex items-center space-x-2 bg-slate-900/70 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0">
+                        <span id="toggle-profile-label">বিস্তারিত ও যোগাযোগ দেখুন</span>
+                        <i id="toggle-profile-icon" class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200"></i>
+                    </button>
                 </div>
 
-                <!-- Interactive Contact Form -->
-                <div class="lg:col-span-6 bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6">
-                    <h3 class="text-lg font-bold text-white mb-1">Send a Message</h3>
-                    <p class="text-xs text-slate-400 mb-5">Have a project idea or question? Send a message directly.</p>
+                <p class="text-slate-300 text-sm leading-relaxed max-w-4xl">
+                    Md. Salim Hossain is a hands-on Android &amp; web developer and UI/UX designer building practical software, mobile applications, and digital media solutions from Dhaka, Bangladesh. Every tool under SLM TECHNOLOGY focuses on clean design, offline reliability, and real-world everyday utility.
+                </p>
+            </div>
 
-                    <form id="contact-form" class="space-y-4" novalidate>
-                        <div>
-                            <label for="contact-name" class="block text-xs font-medium text-slate-300 mb-1.5">Name</label>
-                            <input type="text" id="contact-name" name="name" placeholder="Your full name"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <p id="error-name" class="hidden text-xs text-rose-400 mt-1"></p>
-                        </div>
-
-                        <div>
-                            <label for="contact-email" class="block text-xs font-medium text-slate-300 mb-1.5">Email</label>
-                            <input type="email" id="contact-email" name="email" placeholder="you@example.com"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <p id="error-email" class="hidden text-xs text-rose-400 mt-1"></p>
-                        </div>
-
-                        <div>
-                            <label for="contact-message" class="block text-xs font-medium text-slate-300 mb-1.5">Message</label>
-                            <textarea id="contact-message" name="message" rows="4" placeholder="Write your message or project details..."
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-                            <p id="error-message" class="hidden text-xs text-rose-400 mt-1"></p>
-                        </div>
-
-                        <button type="submit"
-                            class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-indigo-600/20 cursor-pointer">
-                            <i class="fa-solid fa-paper-plane text-xs"></i>
-                            <span>Send Message</span>
-                        </button>
-                    </form>
-
-                    <!-- Instant Submission Feedback -->
-                    <div id="contact-success" class="hidden mt-4 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-4 space-y-3">
-                        <div class="flex items-start space-x-2.5">
-                            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
-                            <div>
-                                <p class="text-sm font-semibold text-white">Message Sent Successfully!</p>
-                                <p class="text-xs text-slate-300 mt-0.5">Thank you for contacting SLM TECHNOLOGY. We will get back to you shortly.</p>
+            <!-- Collapsible Rest of Card (Collapsed by default) -->
+            <div id="profile-card-expanded" class="hidden mt-6 pt-6 border-t border-slate-700/60">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Direct Info, Social & YouTube -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <!-- Direct Contact Details -->
+                        <div class="space-y-3 text-sm text-slate-300">
+                            <div class="flex items-start space-x-3">
+                                <i class="fa-solid fa-location-dot text-indigo-400 mt-1 w-4 text-center"></i>
+                                <span>28/1 Katherpool, Banianagar, Dhaka-1100, Bangladesh</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i>
+                                <a href="tel:+8801737462871" class="hover:text-white transition font-mono">+8801737462871</a>
+                                <span class="text-slate-600">|</span>
+                                <a href="https://wa.me/8801737462871" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-400 hover:underline">WhatsApp</a>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fa-solid fa-envelope text-blue-400 w-4 text-center"></i>
+                                <a href="mailto:salimnaogaon@gmail.com" class="hover:text-white transition">salimnaogaon@gmail.com</a>
                             </div>
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                            <a id="contact-mailto-link" href="mailto:salimnaogaon@gmail.com"
-                                class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-3.5 py-2 rounded-lg transition">
-                                <i class="fa-solid fa-envelope"></i>
-                                <span>Open in Email App</span>
-                            </a>
-                            <button type="button" id="contact-reset-btn"
-                                class="text-xs font-medium text-slate-300 hover:text-white border border-slate-700 px-3.5 py-2 rounded-lg transition cursor-pointer">
-                                Send Another
-                            </button>
+
+                        <!-- Social & YouTube Channels -->
+                        <div class="space-y-3 pt-4 border-t border-slate-700/60">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Social &amp; YouTube Channels</p>
+                            <div class="flex flex-wrap gap-2.5 text-xs">
+                                <a href="https://www.facebook.com/salim.naogaon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 bg-slate-900/70 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition">
+                                    <i class="fa-brands fa-facebook text-blue-400"></i>
+                                    <span>salim.naogaon</span>
+                                </a>
+                                <a href="https://www.instagram.com/salim.naogaon" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 bg-slate-900/70 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg transition">
+                                    <i class="fa-brands fa-instagram text-pink-400"></i>
+                                    <span>salim.naogaon</span>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                <a href="https://www.youtube.com/@timetrails71" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-3 bg-slate-900/60 hover:bg-slate-900 border border-slate-700/80 rounded-xl p-3 transition">
+                                    <i class="fa-brands fa-youtube text-red-500 text-lg mt-0.5"></i>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">@timetrails71</p>
+                                        <p class="text-[11px] text-slate-400">Time Trails · Bangla Historical Documentaries</p>
+                                    </div>
+                                </a>
+                                <a href="https://www.youtube.com/@TechZone_71" target="_blank" rel="noopener noreferrer" class="flex items-start space-x-3 bg-slate-900/60 hover:bg-slate-900 border border-slate-700/80 rounded-xl p-3 transition">
+                                    <i class="fa-brands fa-youtube text-red-500 text-lg mt-0.5"></i>
+                                    <div>
+                                        <p class="text-xs font-bold text-white">@TechZone_71</p>
+                                        <p class="text-[11px] text-slate-400">TechZone_71 · App Demos &amp; Tech Guides</p>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
 
+                    <!-- Interactive Contact Form -->
+                    <div class="lg:col-span-6 bg-slate-900/60 border border-slate-700/60 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-white mb-1">Send a Message</h3>
+                        <p class="text-xs text-slate-400 mb-5">Have a project idea or question? Send a message directly.</p>
+
+                        <form id="contact-form" class="space-y-4" novalidate>
+                            <div>
+                                <label for="contact-name" class="block text-xs font-medium text-slate-300 mb-1.5">Name</label>
+                                <input type="text" id="contact-name" name="name" placeholder="Your full name"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="error-name" class="hidden text-xs text-rose-400 mt-1"></p>
+                            </div>
+
+                            <div>
+                                <label for="contact-email" class="block text-xs font-medium text-slate-300 mb-1.5">Email</label>
+                                <input type="email" id="contact-email" name="email" placeholder="you@example.com"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="error-email" class="hidden text-xs text-rose-400 mt-1"></p>
+                            </div>
+
+                            <div>
+                                <label for="contact-message" class="block text-xs font-medium text-slate-300 mb-1.5">Message</label>
+                                <textarea id="contact-message" name="message" rows="4" placeholder="Write your message or project details..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                <p id="error-message" class="hidden text-xs text-rose-400 mt-1"></p>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-indigo-600/20 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+
+                        <!-- Instant Submission Feedback -->
+                        <div id="contact-success" class="hidden mt-4 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-4 space-y-3">
+                            <div class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Message Sent Successfully!</p>
+                                    <p class="text-xs text-slate-300 mt-0.5">Thank you for contacting SLM TECHNOLOGY. We will get back to you shortly.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <a id="contact-mailto-link" href="mailto:salimnaogaon@gmail.com"
+                                    class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-3.5 py-2 rounded-lg transition">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <span>Open in Email App</span>
+                                </a>
+                                <button type="button" id="contact-reset-btn"
+                                    class="text-xs font-medium text-slate-300 hover:text-white border border-slate-700 px-3.5 py-2 rounded-lg transition cursor-pointer">
+                                    Send Another
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
     </section>
@@ -758,8 +775,34 @@ function initContactForm() {
     });
 }
 
+function initProfileCardToggle() {
+    const toggleBtn = document.getElementById('toggle-profile-card');
+    const panel = document.getElementById('profile-card-expanded');
+    const label = document.getElementById('toggle-profile-label');
+    const icon = document.getElementById('toggle-profile-icon');
+
+    if (!toggleBtn || !panel || !label || !icon) return;
+
+    function setExpanded(expanded) {
+        panel.classList.toggle('hidden', !expanded);
+        toggleBtn.setAttribute('aria-expanded', String(expanded));
+        label.textContent = expanded ? 'সংক্ষিপ্ত করুন' : 'বিস্তারিত ও যোগাযোগ দেখুন';
+        icon.classList.toggle('rotate-180', expanded);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        const isCurrentlyExpanded = !panel.classList.contains('hidden');
+        setExpanded(!isCurrentlyExpanded);
+    });
+
+    document.querySelectorAll('a[href="#contact"]').forEach((link) => {
+        link.addEventListener('click', () => setExpanded(true));
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     fetchGitHubReleases();
+    initProfileCardToggle();
     initContactForm();
 });
 
