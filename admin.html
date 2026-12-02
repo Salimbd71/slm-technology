@@ -149,24 +149,47 @@
                     <i class="fa-brands fa-github text-xl text-amber-700 dark:text-amber-400 mt-0.5"></i>
                     <div class="space-y-1">
                         <h2 class="text-sm font-bold text-slate-900 dark:text-white"
-                            data-bn="GitHub কনফিগারেশন · ব্রাউজার সেভ ও অটোফিল"
-                            data-en="GitHub Configuration · Browser Save &amp; Autofill">GitHub কনফিগারেশন · ব্রাউজার সেভ ও অটোফিল</h2>
+                            data-bn="GitHub কনফিগারেশন · এনক্রিপ্টেড ব্রাউজার সেভ"
+                            data-en="GitHub Configuration · Encrypted Browser Vault">GitHub কনফিগারেশন · এনক্রিপ্টেড ব্রাউজার সেভ</h2>
                         <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
-                           data-bn="রেপো নাম ব্রাউজারে সেভ থাকবে। নিচের ফর্মে টোকেন দিয়ে 'সেভ করুন' চাপলে ব্রাউজারের পাসওয়ার্ড ম্যানেজার নিরাপদে আপনার টোকেন সংরক্ষণ করবে এবং পরেরবার অটোফিল হবে।"
-                           data-en="Your repository name is saved in your browser. Click 'Save' after entering your GitHub Token so your browser password manager can securely store and autofill it on future visits.">
-                            রেপো নাম ব্রাউজারে সেভ থাকবে। নিচের ফর্মে টোকেন দিয়ে 'সেভ করুন' চাপলে ব্রাউজারের পাসওয়ার্ড ম্যানেজার নিরাপদে আপনার টোকেন সংরক্ষণ করবে এবং পরেরবার অটোফিল হবে।
+                           data-bn="রেপো নাম ব্রাউজারে সেভ থাকবে। নিচে টোকেন ও একটি ছোট পিন (৪+ অক্ষর) দিয়ে 'সেভ করুন' চাপলে টোকেনটি AES-GCM এনক্রিপ্টেড হয়ে ব্রাউজারে সেভ থাকবে—পেজ রিলোড করলেও হারিয়ে যাবে না (শুধু পিন দিয়ে আনলক করতে পারবেন)।"
+                           data-en="Your repo name stays saved in your browser. Enter your GitHub Token and a short Quick PIN (4+ chars) then click 'Save' to store it AES-GCM encrypted in your browser so it survives reloads.">
+                            রেপো নাম ব্রাউজারে সেভ থাকবে। নিচে টোকেন ও একটি ছোট পিন (৪+ অক্ষর) দিয়ে 'সেভ করুন' চাপলে টোকেনটি AES-GCM এনক্রিপ্টেড হয়ে ব্রাউজারে সেভ থাকবে—পেজ রিলোড করলেও হারিয়ে যাবে না (শুধু পিন দিয়ে আনলক করতে পারবেন)।
                         </p>
                     </div>
                 </div>
+
+                <!-- Quick PIN Unlock Box (Shown on reload when encrypted vault exists) -->
+                <form id="static-unlock-form" class="hidden rounded-xl border border-indigo-400/50 bg-white/80 dark:bg-slate-900/70 p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                    <div class="flex items-center space-x-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
+                        <i class="fa-solid fa-key"></i>
+                        <span data-bn="সেভ করা টোকেন আনলক:" data-en="Unlock Saved Token:">সেভ করা টোকেন আনলক:</span>
+                    </div>
+                    <input type="password" id="static-unlock-pin" autocomplete="off"
+                           placeholder="আপনার সেভ করা পিন দিন"
+                           data-placeholder-bn="আপনার সেভ করা পিন দিন"
+                           data-placeholder-en="Enter your Quick PIN"
+                           class="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div class="flex items-center space-x-2">
+                        <button type="submit"
+                                class="inline-flex items-center space-x-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+                            <i class="fa-solid fa-unlock text-[11px]"></i>
+                            <span data-bn="আনলক" data-en="Unlock">আনলক</span>
+                        </button>
+                        <button type="button" id="static-clear-vault-btn"
+                                class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer"
+                                data-bn="মুছুন" data-en="Clear">মুছুন</button>
+                    </div>
+                </form>
 
                 <form id="static-config-form" autocomplete="on" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                     <div class="sm:col-span-4">
                         <label for="static-repo" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
                                data-bn="টার্গেট রেপো (Username / Repo)" data-en="Target Repo (Username / Repo)">টার্গেট রেপো (Username / Repo)</label>
-                        <input type="text" id="static-repo" name="username" autocomplete="username" value="Salimbd71/SLM-TECHNOLOGY"
+                        <input type="text" id="static-repo" name="username" autocomplete="username" value="Salimbd71/slm-technology"
                                class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
-                    <div class="sm:col-span-6">
+                    <div class="sm:col-span-4">
                         <label for="static-pat" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
                                data-bn="GitHub Personal Access Token"
                                data-en="GitHub Personal Access Token">GitHub Personal Access Token</label>
@@ -175,14 +198,26 @@
                                class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                     <div class="sm:col-span-2">
+                        <label for="static-vault-pin" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                               data-bn="সেভ পিন (৪+ অক্ষর)" data-en="Quick PIN (4+ chars)">সেভ পিন (৪+ অক্ষর)</label>
+                        <input type="password" id="static-vault-pin" autocomplete="off"
+                               placeholder="1234"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="sm:col-span-2 flex gap-2">
                         <button type="submit"
-                                class="w-full inline-flex items-center justify-center space-x-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                                class="flex-1 inline-flex items-center justify-center space-x-1 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
                             <i class="fa-solid fa-bookmark text-[11px]"></i>
-                            <span data-bn="সেভ করুন" data-en="Save">সেভ করুন</span>
+                            <span data-bn="সেভ" data-en="Save">সেভ</span>
+                        </button>
+                        <button type="button" id="static-test-token-btn"
+                                title="Test GitHub Token"
+                                class="inline-flex items-center justify-center bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
+                            <i class="fa-solid fa-plug-circle-check"></i>
                         </button>
                     </div>
                 </form>
-                <p id="static-config-status" class="hidden text-xs text-emerald-700 dark:text-emerald-400 font-medium"></p>
+                <p id="static-config-status" class="hidden text-xs font-medium"></p>
             </section>
 
             <!-- Server Secret Warning (Shown in Server Mode if GITHUB_TOKEN env is missing) -->
@@ -694,7 +729,57 @@
             renderExistingAppsList();
         }
 
+        function parseOwnerRepo(raw) {
+            let cleaned = String(raw || '').trim()
+                .replace(/^https?:\/\/github\.com\//i, '')
+                .replace(/\.git$/i, '')
+                .replace(/^\/+|\/+$/g, '');
+            const parts = cleaned.split('/').filter(Boolean);
+            if (parts.length < 2) return null;
+            return { owner: parts[0], repo: parts[1] };
+        }
+
+        function formatGithubError(status, message) {
+            const msg = String(message || '');
+            if (status === 403 || msg.toLowerCase().includes('resource not accessible')) {
+                return currentLang === 'en'
+                    ? 'GitHub 403 (Resource not accessible by personal access token): Your token does not have write access to this repo. For a Fine-grained token, select this repository under "Repository access" and set Repository permissions -> Contents = "Read and write" (or use a Classic token with the "repo" scope).'
+                    : 'GitHub 403 (Resource not accessible by personal access token): আপনার টোকেনে এই রেপোতে লেখার অনুমতি নেই। Fine-grained Token হলে GitHub Settings -> Personal access tokens-এ গিয়ে Repository access-এ এই রেপো সিলেক্ট করুন এবং Repository permissions -> Contents = "Read and write" চালু করুন (অথবা Classic Token-এ "repo" স্কোপ দিন)।';
+            }
+            if (status === 401) {
+                return currentLang === 'en'
+                    ? 'GitHub 401: Invalid or expired Personal Access Token.'
+                    : 'GitHub 401: আপনার Personal Access Token সঠিক নয় বা মেয়াদ শেষ হয়ে গেছে।';
+            }
+            if (status === 404) {
+                return currentLang === 'en'
+                    ? 'GitHub 404: Repository or branch not found. Check the repo name or token access.'
+                    : 'GitHub 404: রেপো বা ব্রাঞ্চ খুঁজে পাওয়া যায়নি। রেপো নাম এবং টোকেনের অ্যাক্সেস চেক করুন।';
+            }
+            return msg || `GitHub error (${status})`;
+        }
+
+        async function resolveRepoDefaultBranch({ token, owner, repo }) {
+            const repoApi = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+            const res = await fetch(repoApi, {
+                headers: {
+                    'Accept': 'application/vnd.github+json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(formatGithubError(res.status, err.message));
+            }
+            const data = await res.json();
+            if (data.permissions && data.permissions.push === false) {
+                throw new Error(formatGithubError(403, 'Resource not accessible by personal access token'));
+            }
+            return data.default_branch || 'main';
+        }
+
         async function githubUpsertStatic({ token, owner, repo, branch, repoPath, base64Content, message }) {
+            const targetBranch = branch || await resolveRepoDefaultBranch({ token, owner, repo });
             const encodedPath = repoPath.split('/').map(encodeURIComponent).join('/');
             const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
             const headers = {
@@ -704,12 +789,13 @@
             };
 
             let sha;
-            const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+            const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(targetBranch)}`, { headers });
             if (checkRes.ok) {
                 const existing = await checkRes.json();
                 sha = existing.sha;
             } else if (checkRes.status !== 404) {
-                throw new Error(`GitHub lookup error (${checkRes.status})`);
+                const err = await checkRes.json().catch(() => ({}));
+                throw new Error(formatGithubError(checkRes.status, err.message));
             }
 
             const putRes = await fetch(apiUrl, {
@@ -718,13 +804,13 @@
                 body: JSON.stringify({
                     message,
                     content: base64Content,
-                    branch,
+                    branch: targetBranch,
                     ...(sha ? { sha } : {})
                 })
             });
             if (!putRes.ok) {
                 const err = await putRes.json().catch(() => ({}));
-                throw new Error(err.message || `GitHub upload error (${putRes.status})`);
+                throw new Error(formatGithubError(putRes.status, err.message));
             }
             const resData = await putRes.json();
             return resData?.commit?.html_url || '';
@@ -760,19 +846,19 @@
             // Static mode
             const updatedApps = currentApps.filter((a) => a.id !== id);
             const pat = (document.getElementById('static-pat')?.value || '').trim();
-            const repoFull = (document.getElementById('static-repo')?.value || 'Salimbd71/SLM-TECHNOLOGY').trim();
-            const [owner, repo] = repoFull.split('/');
+            const parsedRepo = parseOwnerRepo(document.getElementById('static-repo')?.value || 'Salimbd71/slm-technology');
 
             currentApps = updatedApps;
             renderExistingAppsList();
 
-            if (pat && owner && repo) {
+            if (pat && parsedRepo) {
                 try {
+                    const branch = await resolveRepoDefaultBranch({ token: pat, owner: parsedRepo.owner, repo: parsedRepo.repo });
                     const commitUrl = await githubUpsertStatic({
                         token: pat,
-                        owner,
-                        repo,
-                        branch: 'main',
+                        owner: parsedRepo.owner,
+                        repo: parsedRepo.repo,
+                        branch,
                         repoPath: 'apps.json',
                         base64Content: utf8ToBase64(JSON.stringify(updatedApps, null, 2) + '\n'),
                         message: `Remove ${name} from apps.json via Admin`
@@ -972,15 +1058,108 @@
             document.getElementById('cancel-edit-btn')?.addEventListener('click', cancelEditMode);
         }
 
-        function initStaticRepoPersistence() {
-            const repoInput = document.getElementById('static-repo');
-            const configForm = document.getElementById('static-config-form');
+        function bytesToBase64(uint8Arr) {
+            let bin = '';
+            for (let i = 0; i < uint8Arr.length; i++) bin += String.fromCharCode(uint8Arr[i]);
+            return btoa(bin);
+        }
+
+        function base64ToBytes(b64) {
+            const bin = atob(b64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr;
+        }
+
+        async function deriveAesKey(pin, saltBytes) {
+            const enc = new TextEncoder();
+            const keyMaterial = await window.crypto.subtle.importKey(
+                'raw',
+                enc.encode(pin),
+                'PBKDF2',
+                false,
+                ['deriveKey']
+            );
+            return window.crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+                keyMaterial,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+        }
+
+        async function encryptTokenToVault(token, pin) {
+            const salt = window.crypto.getRandomValues(new Uint8Array(16));
+            const iv = window.crypto.getRandomValues(new Uint8Array(12));
+            const key = await deriveAesKey(pin, salt);
+            const cipherBuf = await window.crypto.subtle.encrypt(
+                { name: 'AES-GCM', iv },
+                key,
+                new TextEncoder().encode(token)
+            );
+            return JSON.stringify({
+                salt: bytesToBase64(salt),
+                iv: bytesToBase64(iv),
+                data: bytesToBase64(new Uint8Array(cipherBuf))
+            });
+        }
+
+        async function decryptTokenFromVault(vaultJson, pin) {
+            const parsed = JSON.parse(vaultJson);
+            const salt = base64ToBytes(parsed.salt);
+            const iv = base64ToBytes(parsed.iv);
+            const data = base64ToBytes(parsed.data);
+            const key = await deriveAesKey(pin, salt);
+            const plainBuf = await window.crypto.subtle.decrypt(
+                { name: 'AES-GCM', iv },
+                key,
+                data
+            );
+            return new TextDecoder().decode(plainBuf);
+        }
+
+        function showStaticStatus(isError, msg) {
             const statusEl = document.getElementById('static-config-status');
+            if (!statusEl) return;
+            statusEl.textContent = msg;
+            statusEl.classList.remove('hidden', 'text-emerald-700', 'dark:text-emerald-400', 'text-rose-600', 'dark:text-rose-400');
+            if (isError) {
+                statusEl.classList.add('text-rose-600', 'dark:text-rose-400');
+            } else {
+                statusEl.classList.add('text-emerald-700', 'dark:text-emerald-400');
+            }
+        }
+
+        async function initStaticRepoPersistence() {
+            const repoInput = document.getElementById('static-repo');
+            const patInput = document.getElementById('static-pat');
+            const pinInput = document.getElementById('static-vault-pin');
+            const configForm = document.getElementById('static-config-form');
+            const unlockForm = document.getElementById('static-unlock-form');
+            const unlockPinInput = document.getElementById('static-unlock-pin');
+            const clearVaultBtn = document.getElementById('static-clear-vault-btn');
+            const testBtn = document.getElementById('static-test-token-btn');
 
             try {
                 const savedRepo = localStorage.getItem('slm_admin_repo');
                 if (savedRepo && repoInput) {
                     repoInput.value = savedRepo;
+                }
+                const savedVault = localStorage.getItem('slm_pat_vault');
+                if (savedVault && unlockForm) {
+                    unlockForm.classList.remove('hidden');
+                }
+            } catch (e) {}
+
+            // Try browser PasswordCredential autofill silently if available
+            try {
+                if (navigator.credentials && window.PasswordCredential && patInput && !patInput.value) {
+                    const cred = await navigator.credentials.get({ password: true, mediation: 'silent' });
+                    if (cred && cred.password) {
+                        patInput.value = cred.password;
+                        if (cred.id && repoInput) repoInput.value = cred.id;
+                    }
                 }
             } catch (e) {}
 
@@ -991,19 +1170,100 @@
                 } catch (e) {}
             });
 
-            configForm?.addEventListener('submit', (e) => {
+            unlockForm?.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                const pin = unlockPinInput?.value || '';
+                if (!pin) return;
                 try {
-                    const val = (repoInput?.value || '').trim();
-                    if (val) localStorage.setItem('slm_admin_repo', val);
+                    const vaultJson = localStorage.getItem('slm_pat_vault');
+                    if (!vaultJson) throw new Error('No saved token');
+                    const token = await decryptTokenFromVault(vaultJson, pin);
+                    if (patInput) patInput.value = token;
+                    if (unlockPinInput) unlockPinInput.value = '';
+                    showStaticStatus(false, currentLang === 'en'
+                        ? 'Token unlocked into session!'
+                        : 'টোকেন আনলক হয়েছে! এখন অ্যাপ যুক্ত বা এডিট করতে পারবেন।');
+                } catch {
+                    showStaticStatus(true, currentLang === 'en'
+                        ? 'Incorrect PIN. Unable to unlock saved token.'
+                        : 'ভুল পিন। সেভ করা টোকেন আনলক করা যায়নি।');
+                }
+            });
+
+            clearVaultBtn?.addEventListener('click', () => {
+                try {
+                    localStorage.removeItem('slm_pat_vault');
+                } catch (e) {}
+                unlockForm?.classList.add('hidden');
+                if (patInput) patInput.value = '';
+                showStaticStatus(false, currentLang === 'en'
+                    ? 'Saved encrypted token cleared from this browser.'
+                    : 'ব্রাউজার থেকে সেভ করা টোকেন মুছে ফেলা হয়েছে।');
+            });
+
+            configForm?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const repoVal = (repoInput?.value || '').trim();
+                const patVal = (patInput?.value || '').trim();
+                const pinVal = (pinInput?.value || '').trim();
+
+                try {
+                    if (repoVal) localStorage.setItem('slm_admin_repo', repoVal);
                 } catch (err) {}
 
-                if (statusEl) {
-                    statusEl.textContent = currentLang === 'en'
-                        ? 'Repository saved in browser. Your browser password manager can save your token for autofill.'
-                        : 'রেপো নাম ব্রাউজারে সেভ হয়েছে। ব্রাউজার পাসওয়ার্ড ম্যানেজার টোকেন অটোফিল সংরক্ষণ করবে।';
-                    statusEl.classList.remove('hidden');
-                    setTimeout(() => statusEl.classList.add('hidden'), 5000);
+                if (patVal && window.PasswordCredential && navigator.credentials) {
+                    try {
+                        const cred = new PasswordCredential({ id: repoVal || 'slm-github', password: patVal });
+                        await navigator.credentials.store(cred);
+                    } catch (err) {}
+                }
+
+                if (patVal) {
+                    if (pinVal.length >= 4 && window.crypto?.subtle) {
+                        try {
+                            const encrypted = await encryptTokenToVault(patVal, pinVal);
+                            localStorage.setItem('slm_pat_vault', encrypted);
+                            if (pinInput) pinInput.value = '';
+                            unlockForm?.classList.remove('hidden');
+                            showStaticStatus(false, currentLang === 'en'
+                                ? 'Repo & encrypted token saved! Next reload, just enter your Quick PIN to unlock.'
+                                : 'রেপো ও টোকেন এনক্রিপ্টেড অবস্থায় ব্রাউজারে সেভ হয়েছে! রিলোড করলে শুধু পিন দিয়ে আনলক করতে পারবেন।');
+                            return;
+                        } catch (err) {}
+                    } else if (pinVal.length > 0 && pinVal.length < 4) {
+                        showStaticStatus(true, currentLang === 'en'
+                            ? 'Quick PIN must be at least 4 characters to save encrypted token.'
+                            : 'টোকেন সেভ করতে কমপক্ষে ৪ অক্ষরের একটি পিন দিন।');
+                        return;
+                    }
+                }
+
+                showStaticStatus(false, currentLang === 'en'
+                    ? 'Repository saved. Enter a 4+ char Quick PIN along with your token to save it encrypted across reloads.'
+                    : 'রেপো নাম সেভ হয়েছে। পেজ রিলোডের পরও টোকেন ধরে রাখতে টোকেনের সাথে ৪+ অক্ষরের একটি সেভ পিন দিয়ে সেভ করুন।');
+            });
+
+            testBtn?.addEventListener('click', async () => {
+                const pat = (patInput?.value || '').trim();
+                const parsedRepo = parseOwnerRepo(repoInput?.value || '');
+                if (!pat || !parsedRepo) {
+                    showStaticStatus(true, currentLang === 'en'
+                        ? 'Enter both Target Repo and GitHub Token first.'
+                        : 'আগে টার্গেট রেপো ও GitHub Token লিখুন।');
+                    return;
+                }
+                showStaticStatus(false, currentLang === 'en' ? 'Testing GitHub connection...' : 'GitHub কানেকশন যাচাই করা হচ্ছে...');
+                try {
+                    const defaultBranch = await resolveRepoDefaultBranch({
+                        token: pat,
+                        owner: parsedRepo.owner,
+                        repo: parsedRepo.repo
+                    });
+                    showStaticStatus(false, currentLang === 'en'
+                        ? `Connected! Repo: ${parsedRepo.owner}/${parsedRepo.repo} (branch: ${defaultBranch}, push access verified).`
+                        : `কানেকশন সফল! রেপো: ${parsedRepo.owner}/${parsedRepo.repo} (ব্রাঞ্চ: ${defaultBranch}, রাইট পারমিশন ঠিক আছে)।`);
+                } catch (err) {
+                    showStaticStatus(true, err.message);
                 }
             });
         }
@@ -1250,19 +1510,24 @@
                         renderExistingAppsList();
 
                         const pat = (document.getElementById('static-pat')?.value || '').trim();
-                        const repoFull = (document.getElementById('static-repo')?.value || 'Salimbd71/SLM-TECHNOLOGY').trim();
+                        const repoRaw = (document.getElementById('static-repo')?.value || 'Salimbd71/slm-technology').trim();
                         try {
-                            if (repoFull) localStorage.setItem('slm_admin_repo', repoFull);
+                            if (repoRaw) localStorage.setItem('slm_admin_repo', repoRaw);
                         } catch (err) {}
-                        const [owner, repo] = repoFull.split('/');
+                        const parsedRepo = parseOwnerRepo(repoRaw);
 
-                        if (pat && owner && repo) {
+                        if (pat && parsedRepo) {
+                            const branch = await resolveRepoDefaultBranch({
+                                token: pat,
+                                owner: parsedRepo.owner,
+                                repo: parsedRepo.repo
+                            });
                             if (iconFile) {
                                 await githubUpsertStatic({
                                     token: pat,
-                                    owner,
-                                    repo,
-                                    branch: 'main',
+                                    owner: parsedRepo.owner,
+                                    repo: parsedRepo.repo,
+                                    branch,
                                     repoPath: `Images/${iconFile.filename}`,
                                     base64Content: iconFile.contentBase64,
                                     message: `${isEditing ? 'Update' : 'Add'} ${name} icon`
@@ -1271,9 +1536,9 @@
                             for (const sf of screenshotFiles) {
                                 await githubUpsertStatic({
                                     token: pat,
-                                    owner,
-                                    repo,
-                                    branch: 'main',
+                                    owner: parsedRepo.owner,
+                                    repo: parsedRepo.repo,
+                                    branch,
                                     repoPath: `Images/${sf.filename}`,
                                     base64Content: sf.contentBase64,
                                     message: `${isEditing ? 'Update' : 'Add'} ${name} screenshot ${sf.filename}`
@@ -1281,9 +1546,9 @@
                             }
                             const commitUrl = await githubUpsertStatic({
                                 token: pat,
-                                owner,
-                                repo,
-                                branch: 'main',
+                                owner: parsedRepo.owner,
+                                repo: parsedRepo.repo,
+                                branch,
                                 repoPath: 'apps.json',
                                 base64Content: utf8ToBase64(JSON.stringify(updatedApps, null, 2) + '\n'),
                                 message: `${isEditing ? 'Update' : 'Add'} ${name} in apps.json via Admin`

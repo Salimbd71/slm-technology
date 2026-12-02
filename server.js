@@ -176,7 +176,8 @@ async function upsertGithubFile({ token, owner, repo, branch, repoPath, contentB
   }
 
   const encodedPath = repoPath.split('/').map(encodeURIComponent).join('/');
-  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+  const repoApiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const apiUrl = `${repoApiUrl}/contents/${encodedPath}`;
   const headers = {
     'Accept': 'application/vnd.github+json',
     'Authorization': `Bearer ${token}`,
@@ -184,8 +185,19 @@ async function upsertGithubFile({ token, owner, repo, branch, repoPath, contentB
     'Content-Type': 'application/json'
   };
 
+  let targetBranch = branch;
+  if (!process.env.GITHUB_BRANCH) {
+    const repoRes = await fetch(repoApiUrl, { headers });
+    if (repoRes.ok) {
+      const repoInfo = await repoRes.json();
+      if (repoInfo?.default_branch) {
+        targetBranch = repoInfo.default_branch;
+      }
+    }
+  }
+
   let existingSha;
-  const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+  const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(targetBranch)}`, { headers });
   if (checkRes.ok) {
     const existingData = await checkRes.json();
     if (existingData && typeof existingData.sha === 'string') {
@@ -193,6 +205,9 @@ async function upsertGithubFile({ token, owner, repo, branch, repoPath, contentB
     }
   } else if (checkRes.status !== 404) {
     const errText = await checkRes.text();
+    if (checkRes.status === 403 || errText.includes('Resource not accessible')) {
+      throw new Error('GitHub 403 (Resource not accessible by personal access token): Ensure the token has "Contents: Read and write" access to this repository (or classic "repo" scope).');
+    }
     throw new Error(`GitHub lookup failed (${checkRes.status}): ${errText}`);
   }
 
@@ -202,13 +217,16 @@ async function upsertGithubFile({ token, owner, repo, branch, repoPath, contentB
     body: JSON.stringify({
       message,
       content: contentBuffer.toString('base64'),
-      branch,
+      branch: targetBranch,
       ...(existingSha ? { sha: existingSha } : {})
     })
   });
 
   if (!putRes.ok) {
     const errText = await putRes.text();
+    if (putRes.status === 403 || errText.includes('Resource not accessible')) {
+      throw new Error('GitHub 403 (Resource not accessible by personal access token): Ensure the token has "Contents: Read and write" access to this repository (or classic "repo" scope).');
+    }
     throw new Error(`GitHub upload failed for ${repoPath} (${putRes.status}): ${errText}`);
   }
 
