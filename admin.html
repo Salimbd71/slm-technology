@@ -140,22 +140,49 @@
             </div>
         </section>
 
-        <!-- Admin Workspace (Shown after Auth in Server Mode, or directly in Static GitHub Pages Mode) -->
+        <!-- Admin Workspace (Shown after Auth in Server Mode, or with Token Gate in Static GitHub Pages Mode) -->
         <div id="admin-workspace" class="hidden space-y-8">
 
-            <!-- Static GitHub Pages Token & Repo Config (Shown ONLY when running without Node backend) -->
+            <!-- Server Mode Session Bar -->
+            <div id="server-session-bar" class="hidden bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl px-5 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center space-x-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    <i class="fa-solid fa-lock-open"></i>
+                    <span data-bn="অ্যাডমিন সেশন আনলক করা হয়েছে" data-en="Admin session unlocked">অ্যাডমিন সেশন আনলক করা হয়েছে</span>
+                </div>
+                <button type="button" id="server-logout-btn"
+                        class="inline-flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                    <i class="fa-solid fa-lock text-[11px]"></i>
+                    <span data-bn="লক করুন" data-en="Lock">লক করুন</span>
+                </button>
+            </div>
+
+            <!-- Static GitHub Pages Token & Repo Gate (Shown ONLY when running without Node backend) -->
             <section id="static-github-panel" class="hidden bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700/60 rounded-2xl p-6 space-y-4">
-                <div class="flex items-start space-x-3">
-                    <i class="fa-brands fa-github text-xl text-amber-700 dark:text-amber-400 mt-0.5"></i>
-                    <div class="space-y-1">
-                        <h2 class="text-sm font-bold text-slate-900 dark:text-white"
-                            data-bn="GitHub কনফিগারেশন · এনক্রিপ্টেড ব্রাউজার সেভ"
-                            data-en="GitHub Configuration · Encrypted Browser Vault">GitHub কনফিগারেশন · এনক্রিপ্টেড ব্রাউজার সেভ</h2>
-                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
-                           data-bn="রেপো নাম ব্রাউজারে সেভ থাকবে। নিচে টোকেন ও একটি ছোট পিন (৪+ অক্ষর) দিয়ে 'সেভ করুন' চাপলে টোকেনটি AES-GCM এনক্রিপ্টেড হয়ে ব্রাউজারে সেভ থাকবে—পেজ রিলোড করলেও হারিয়ে যাবে না (শুধু পিন দিয়ে আনলক করতে পারবেন)।"
-                           data-en="Your repo name stays saved in your browser. Enter your GitHub Token and a short Quick PIN (4+ chars) then click 'Save' to store it AES-GCM encrypted in your browser so it survives reloads.">
-                            রেপো নাম ব্রাউজারে সেভ থাকবে। নিচে টোকেন ও একটি ছোট পিন (৪+ অক্ষর) দিয়ে 'সেভ করুন' চাপলে টোকেনটি AES-GCM এনক্রিপ্টেড হয়ে ব্রাউজারে সেভ থাকবে—পেজ রিলোড করলেও হারিয়ে যাবে না (শুধু পিন দিয়ে আনলক করতে পারবেন)।
-                        </p>
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="flex items-start space-x-3">
+                        <i class="fa-brands fa-github text-xl text-amber-700 dark:text-amber-400 mt-0.5"></i>
+                        <div class="space-y-1">
+                            <h2 class="text-sm font-bold text-slate-900 dark:text-white"
+                                data-bn="অ্যাডমিন অ্যাক্সেস · GitHub টোকেন ভেরিফিকেশন"
+                                data-en="Admin Access · GitHub Token Verification">অ্যাডমিন অ্যাক্সেস · GitHub টোকেন ভেরিফিকেশন</h2>
+                            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
+                               data-bn="টোকেন সেভ বা আনলক না করা পর্যন্ত অ্যাডমিন ফর্ম ও রিসেন্ট পাবলিশড অ্যাপ তালিকা দেখা যাবে না। আপনার টোকেন ও ৪+ অক্ষরের একটি পিন দিয়ে 'যাচাই ও সেভ' চাপলে টোকেনটি AES-GCM এনক্রিপ্টেড হয়ে ব্রাউজারে সেভ থাকবে।"
+                               data-en="The admin form and Recent Published Apps list stay hidden until your GitHub write token is verified or unlocked. Enter your token and a 4+ char Quick PIN to save it AES-GCM encrypted in your browser.">
+                                টোকেন সেভ বা আনলক না করা পর্যন্ত অ্যাডমিন ফর্ম ও রিসেন্ট পাবলিশড অ্যাপ তালিকা দেখা যাবে না। আপনার টোকেন ও ৪+ অক্ষরের একটি পিন দিয়ে 'যাচাই ও সেভ' চাপলে টোকেনটি AES-GCM এনক্রিপ্টেড হয়ে ব্রাউজারে সেভ থাকবে।
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="static-unlocked-bar" class="hidden items-center space-x-2 shrink-0">
+                        <span class="inline-flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                            <i class="fa-solid fa-lock-open text-[11px]"></i>
+                            <span data-bn="আনলকড" data-en="Unlocked">আনলকড</span>
+                        </span>
+                        <button type="button" id="static-lock-btn"
+                                class="inline-flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                            <i class="fa-solid fa-lock text-[11px]"></i>
+                            <span data-bn="লক করুন" data-en="Lock">লক করুন</span>
+                        </button>
                     </div>
                 </div>
 
@@ -205,10 +232,10 @@
                                class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                     <div class="sm:col-span-2 flex gap-2">
-                        <button type="submit"
+                        <button type="submit" id="static-save-unlock-btn"
                                 class="flex-1 inline-flex items-center justify-center space-x-1 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
-                            <i class="fa-solid fa-bookmark text-[11px]"></i>
-                            <span data-bn="সেভ" data-en="Save">সেভ</span>
+                            <i class="fa-solid fa-shield-check text-[11px]"></i>
+                            <span data-bn="যাচাই ও আনলক" data-en="Verify &amp; Unlock">যাচাই ও আনলক</span>
                         </button>
                         <button type="button" id="static-test-token-btn"
                                 title="Test GitHub Token"
@@ -218,7 +245,18 @@
                     </div>
                 </form>
                 <p id="static-config-status" class="hidden text-xs font-medium"></p>
+
+                <div id="static-locked-notice" class="rounded-xl border border-amber-300/80 dark:border-amber-700/50 bg-white/70 dark:bg-slate-900/60 px-4 py-3 text-xs text-slate-700 dark:text-slate-300 flex items-center space-x-2.5">
+                    <i class="fa-solid fa-lock text-amber-600 dark:text-amber-400"></i>
+                    <span data-bn="নিরাপত্তার জন্য টোকেন ভেরিফাই বা পিন দিয়ে আনলক না করা পর্যন্ত অ্যাপ এন্ট্রি ফর্ম ও রিসেন্ট পাবলিশড অ্যাপ তালিকা লুকানো আছে।"
+                          data-en="For security, the App Entry Form and Recent Published Apps list remain hidden until you verify a write-capable token or unlock with your PIN.">
+                        নিরাপত্তার জন্য টোকেন ভেরিফাই বা পিন দিয়ে আনলক না করা পর্যন্ত অ্যাপ এন্ট্রি ফর্ম ও রিসেন্ট পাবলিশড অ্যাপ তালিকা লুকানো আছে।
+                    </span>
+                </div>
             </section>
+
+            <!-- Protected Admin Content (Hidden until authenticated in Server Mode OR token verified/unlocked in Static Mode) -->
+            <div id="admin-protected-content" class="hidden space-y-8">
 
             <!-- Server Secret Warning (Shown in Server Mode if GITHUB_TOKEN env is missing) -->
             <section id="server-token-warning" class="hidden bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700/60 rounded-2xl p-4 text-xs text-amber-900 dark:text-amber-200 flex items-start space-x-3">
@@ -432,7 +470,7 @@
             </section>
 
             <!-- Existing Apps Manager -->
-            <section class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-6 md:p-8 shadow-sm dark:shadow-none space-y-4">
+            <section id="existing-apps-section" class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-6 md:p-8 shadow-sm dark:shadow-none space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-bold text-slate-900 dark:text-white"
                         data-bn="বর্তমান অ্যাপ তালিকা"
@@ -441,6 +479,8 @@
                 </div>
                 <div id="existing-apps-list" class="divide-y divide-slate-200 dark:divide-slate-700/60"></div>
             </section>
+
+            </div> <!-- /#admin-protected-content -->
 
         </div>
     </main>
@@ -460,6 +500,7 @@
         // In-memory state only (never written to localStorage/sessionStorage)
         let runtimeMode = 'checking'; // 'server' | 'static'
         let sessionToken = null;
+        let staticTokenVerified = false;
         let serverNeedsSetup = false;
         let serverGithubConfigured = false;
         let currentApps = [];
@@ -706,6 +747,16 @@
         }
 
         async function loadAppsCatalog() {
+            if (runtimeMode === 'server' && !sessionToken) {
+                currentApps = [];
+                renderExistingAppsList();
+                return;
+            }
+            if (runtimeMode !== 'server' && !staticTokenVerified) {
+                currentApps = [];
+                renderExistingAppsList();
+                return;
+            }
             try {
                 if (runtimeMode === 'server' && sessionToken) {
                     const res = await fetch('/api/admin/apps', {
@@ -772,8 +823,24 @@
                 throw new Error(formatGithubError(res.status, err.message));
             }
             const data = await res.json();
-            if (data.permissions && data.permissions.push === false) {
-                throw new Error(formatGithubError(403, 'Resource not accessible by personal access token'));
+            if (data.permissions) {
+                if (data.permissions.push !== true) {
+                    throw new Error(formatGithubError(403, 'Resource not accessible by personal access token'));
+                }
+            } else {
+                const userRes = await fetch('https://api.github.com/user', {
+                    headers: {
+                        'Accept': 'application/vnd.github+json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                if (!userRes.ok) {
+                    throw new Error(formatGithubError(403, 'Resource not accessible by personal access token'));
+                }
+                const userData = await userRes.json();
+                if (!userData.login || userData.login.toLowerCase() !== owner.toLowerCase()) {
+                    throw new Error(formatGithubError(403, 'Resource not accessible by personal access token'));
+                }
             }
             return data.default_branch || 'main';
         }
@@ -826,6 +893,9 @@
         }
 
         async function handleRemoveApp(id, name) {
+            if (runtimeMode !== 'server' && !staticTokenVerified) {
+                return;
+            }
             if (runtimeMode === 'server') {
                 try {
                     const res = await fetch(`/api/admin/apps/${encodeURIComponent(id)}?syncGithub=${serverGithubConfigured ? 'true' : 'false'}`, {
@@ -1131,6 +1201,34 @@
             }
         }
 
+        async function unlockStaticWorkspace() {
+            staticTokenVerified = true;
+            document.getElementById('admin-protected-content')?.classList.remove('hidden');
+            document.getElementById('static-locked-notice')?.classList.add('hidden');
+            const unlockedBar = document.getElementById('static-unlocked-bar');
+            unlockedBar?.classList.remove('hidden');
+            unlockedBar?.classList.add('flex');
+            await loadAppsCatalog();
+        }
+
+        function lockStaticWorkspace(statusMsg) {
+            staticTokenVerified = false;
+            currentApps = [];
+            cancelEditMode();
+            const patInput = document.getElementById('static-pat');
+            if (patInput) patInput.value = '';
+            const listEl = document.getElementById('existing-apps-list');
+            if (listEl) listEl.textContent = '';
+            document.getElementById('admin-protected-content')?.classList.add('hidden');
+            document.getElementById('static-locked-notice')?.classList.remove('hidden');
+            const unlockedBar = document.getElementById('static-unlocked-bar');
+            unlockedBar?.classList.add('hidden');
+            unlockedBar?.classList.remove('flex');
+            if (statusMsg) {
+                showStaticStatus(false, statusMsg);
+            }
+        }
+
         async function initStaticRepoPersistence() {
             const repoInput = document.getElementById('static-repo');
             const patInput = document.getElementById('static-pat');
@@ -1140,6 +1238,7 @@
             const unlockPinInput = document.getElementById('static-unlock-pin');
             const clearVaultBtn = document.getElementById('static-clear-vault-btn');
             const testBtn = document.getElementById('static-test-token-btn');
+            const lockBtn = document.getElementById('static-lock-btn');
 
             try {
                 const savedRepo = localStorage.getItem('slm_admin_repo');
@@ -1159,6 +1258,21 @@
                     if (cred && cred.password) {
                         patInput.value = cred.password;
                         if (cred.id && repoInput) repoInput.value = cred.id;
+                        const parsedRepo = parseOwnerRepo(repoInput?.value || '');
+                        if (parsedRepo) {
+                            try {
+                                await resolveRepoDefaultBranch({
+                                    token: cred.password,
+                                    owner: parsedRepo.owner,
+                                    repo: parsedRepo.repo
+                                });
+                                if (runtimeMode === 'static') {
+                                    await unlockStaticWorkspace();
+                                }
+                            } catch (err) {
+                                patInput.value = '';
+                            }
+                        }
                     }
                 }
             } catch (e) {}
@@ -1170,23 +1284,41 @@
                 } catch (e) {}
             });
 
+            lockBtn?.addEventListener('click', () => {
+                lockStaticWorkspace(currentLang === 'en'
+                    ? 'Admin panel locked. Unlock with your PIN or token to continue.'
+                    : 'অ্যাডমিন প্যানেল লক করা হয়েছে। আবার দেখতে পিন বা টোকেন দিয়ে আনলক করুন।');
+            });
+
             unlockForm?.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const pin = unlockPinInput?.value || '';
                 if (!pin) return;
+                showStaticStatus(false, currentLang === 'en' ? 'Unlocking and verifying token...' : 'টোকেন আনলক ও যাচাই করা হচ্ছে...');
                 try {
                     const vaultJson = localStorage.getItem('slm_pat_vault');
                     if (!vaultJson) throw new Error('No saved token');
                     const token = await decryptTokenFromVault(vaultJson, pin);
+                    const parsedRepo = parseOwnerRepo(repoInput?.value || 'Salimbd71/slm-technology');
+                    if (!parsedRepo) {
+                        throw new Error(currentLang === 'en' ? 'Invalid repository name.' : 'সঠিক রেপো নাম দিন।');
+                    }
+                    const branch = await resolveRepoDefaultBranch({
+                        token,
+                        owner: parsedRepo.owner,
+                        repo: parsedRepo.repo
+                    });
                     if (patInput) patInput.value = token;
                     if (unlockPinInput) unlockPinInput.value = '';
+                    await unlockStaticWorkspace();
                     showStaticStatus(false, currentLang === 'en'
-                        ? 'Token unlocked into session!'
-                        : 'টোকেন আনলক হয়েছে! এখন অ্যাপ যুক্ত বা এডিট করতে পারবেন।');
-                } catch {
-                    showStaticStatus(true, currentLang === 'en'
-                        ? 'Incorrect PIN. Unable to unlock saved token.'
-                        : 'ভুল পিন। সেভ করা টোকেন আনলক করা যায়নি।');
+                        ? `Unlocked! Connected to ${parsedRepo.owner}/${parsedRepo.repo} (${branch}).`
+                        : `আনলক সফল! ${parsedRepo.owner}/${parsedRepo.repo} (${branch})-এ কানেক্ট হয়েছে।`);
+                } catch (err) {
+                    const isWrongPin = err?.name === 'OperationError' || err?.message === 'No saved token';
+                    showStaticStatus(true, isWrongPin
+                        ? (currentLang === 'en' ? 'Incorrect PIN. Unable to unlock saved token.' : 'ভুল পিন। সেভ করা টোকেন আনলক করা যায়নি।')
+                        : (err?.message || 'Verification failed.'));
                 }
             });
 
@@ -1195,10 +1327,9 @@
                     localStorage.removeItem('slm_pat_vault');
                 } catch (e) {}
                 unlockForm?.classList.add('hidden');
-                if (patInput) patInput.value = '';
-                showStaticStatus(false, currentLang === 'en'
-                    ? 'Saved encrypted token cleared from this browser.'
-                    : 'ব্রাউজার থেকে সেভ করা টোকেন মুছে ফেলা হয়েছে।');
+                lockStaticWorkspace(currentLang === 'en'
+                    ? 'Saved encrypted token cleared and admin panel locked.'
+                    : 'ব্রাউজার থেকে সেভ করা টোকেন মুছে ফেলা হয়েছে এবং অ্যাডমিন প্যানেল লক করা হয়েছে।');
             });
 
             configForm?.addEventListener('submit', async (e) => {
@@ -1207,40 +1338,69 @@
                 const patVal = (patInput?.value || '').trim();
                 const pinVal = (pinInput?.value || '').trim();
 
-                try {
-                    if (repoVal) localStorage.setItem('slm_admin_repo', repoVal);
-                } catch (err) {}
-
-                if (patVal && window.PasswordCredential && navigator.credentials) {
-                    try {
-                        const cred = new PasswordCredential({ id: repoVal || 'slm-github', password: patVal });
-                        await navigator.credentials.store(cred);
-                    } catch (err) {}
+                const parsedRepo = parseOwnerRepo(repoVal);
+                if (!parsedRepo) {
+                    showStaticStatus(true, currentLang === 'en'
+                        ? 'Enter a valid Target Repo (e.g. Salimbd71/slm-technology).'
+                        : 'সঠিক টার্গেট রেপো নাম লিখুন (যেমন: Salimbd71/slm-technology)।');
+                    return;
                 }
 
-                if (patVal) {
+                try {
+                    localStorage.setItem('slm_admin_repo', repoVal);
+                } catch (err) {}
+
+                if (!patVal) {
+                    showStaticStatus(true, currentLang === 'en'
+                        ? 'Enter your GitHub Personal Access Token to verify and unlock.'
+                        : 'আনলক করতে আপনার GitHub Personal Access Token লিখুন।');
+                    return;
+                }
+
+                if (pinVal.length > 0 && pinVal.length < 4) {
+                    showStaticStatus(true, currentLang === 'en'
+                        ? 'Quick PIN must be at least 4 characters to save encrypted token.'
+                        : 'টোকেন সেভ করতে কমপক্ষে ৪ অক্ষরের একটি পিন দিন।');
+                    return;
+                }
+
+                showStaticStatus(false, currentLang === 'en' ? 'Verifying GitHub token...' : 'GitHub টোকেন যাচাই করা হচ্ছে...');
+                try {
+                    const branch = await resolveRepoDefaultBranch({
+                        token: patVal,
+                        owner: parsedRepo.owner,
+                        repo: parsedRepo.repo
+                    });
+
+                    if (window.PasswordCredential && navigator.credentials) {
+                        try {
+                            const cred = new PasswordCredential({ id: repoVal, password: patVal });
+                            await navigator.credentials.store(cred);
+                        } catch (err) {}
+                    }
+
+                    let vaultSaved = false;
                     if (pinVal.length >= 4 && window.crypto?.subtle) {
                         try {
                             const encrypted = await encryptTokenToVault(patVal, pinVal);
                             localStorage.setItem('slm_pat_vault', encrypted);
                             if (pinInput) pinInput.value = '';
                             unlockForm?.classList.remove('hidden');
-                            showStaticStatus(false, currentLang === 'en'
-                                ? 'Repo & encrypted token saved! Next reload, just enter your Quick PIN to unlock.'
-                                : 'রেপো ও টোকেন এনক্রিপ্টেড অবস্থায় ব্রাউজারে সেভ হয়েছে! রিলোড করলে শুধু পিন দিয়ে আনলক করতে পারবেন।');
-                            return;
+                            vaultSaved = true;
                         } catch (err) {}
-                    } else if (pinVal.length > 0 && pinVal.length < 4) {
-                        showStaticStatus(true, currentLang === 'en'
-                            ? 'Quick PIN must be at least 4 characters to save encrypted token.'
-                            : 'টোকেন সেভ করতে কমপক্ষে ৪ অক্ষরের একটি পিন দিন।');
-                        return;
                     }
-                }
 
-                showStaticStatus(false, currentLang === 'en'
-                    ? 'Repository saved. Enter a 4+ char Quick PIN along with your token to save it encrypted across reloads.'
-                    : 'রেপো নাম সেভ হয়েছে। পেজ রিলোডের পরও টোকেন ধরে রাখতে টোকেনের সাথে ৪+ অক্ষরের একটি সেভ পিন দিয়ে সেভ করুন।');
+                    await unlockStaticWorkspace();
+                    showStaticStatus(false, vaultSaved
+                        ? (currentLang === 'en'
+                            ? `Verified & encrypted token saved (${parsedRepo.owner}/${parsedRepo.repo}, branch: ${branch})! Next reload, unlock with your Quick PIN.`
+                            : `টোকেন যাচাই ও এনক্রিপ্টেড অবস্থায় সেভ হয়েছে (${parsedRepo.owner}/${parsedRepo.repo}, ব্রাঞ্চ: ${branch})! রিলোড করলে শুধু পিন দিয়ে আনলক করতে পারবেন।`)
+                        : (currentLang === 'en'
+                            ? `Verified & unlocked (${parsedRepo.owner}/${parsedRepo.repo}, branch: ${branch}). Add a 4+ char Quick PIN to save across reloads.`
+                            : `টোকেন যাচাই ও আনলক হয়েছে (${parsedRepo.owner}/${parsedRepo.repo}, ব্রাঞ্চ: ${branch})। রিলোডের পরও ধরে রাখতে ৪+ অক্ষরের পিন দিয়ে সেভ করুন।`));
+                } catch (err) {
+                    showStaticStatus(true, err.message);
+                }
             });
 
             testBtn?.addEventListener('click', async () => {
@@ -1259,9 +1419,10 @@
                         owner: parsedRepo.owner,
                         repo: parsedRepo.repo
                     });
+                    await unlockStaticWorkspace();
                     showStaticStatus(false, currentLang === 'en'
-                        ? `Connected! Repo: ${parsedRepo.owner}/${parsedRepo.repo} (branch: ${defaultBranch}, push access verified).`
-                        : `কানেকশন সফল! রেপো: ${parsedRepo.owner}/${parsedRepo.repo} (ব্রাঞ্চ: ${defaultBranch}, রাইট পারমিশন ঠিক আছে)।`);
+                        ? `Connected & Unlocked! Repo: ${parsedRepo.owner}/${parsedRepo.repo} (branch: ${defaultBranch}, push access verified).`
+                        : `কানেকশন সফল ও আনলক হয়েছে! রেপো: ${parsedRepo.owner}/${parsedRepo.repo} (ব্রাঞ্চ: ${defaultBranch}, রাইট পারমিশন ঠিক আছে)।`);
                 } catch (err) {
                     showStaticStatus(true, err.message);
                 }
@@ -1304,7 +1465,24 @@
                 authGate?.classList.add('hidden');
                 workspace?.classList.remove('hidden');
                 staticPanel?.classList.remove('hidden');
-                await loadAppsCatalog();
+
+                // Keep protected admin content locked until token is verified or unlocked
+                const patInput = document.getElementById('static-pat');
+                const parsedRepo = parseOwnerRepo(document.getElementById('static-repo')?.value || '');
+                if (patInput?.value && parsedRepo) {
+                    try {
+                        await resolveRepoDefaultBranch({
+                            token: patInput.value.trim(),
+                            owner: parsedRepo.owner,
+                            repo: parsedRepo.repo
+                        });
+                        await unlockStaticWorkspace();
+                        return;
+                    } catch (err) {
+                        patInput.value = '';
+                    }
+                }
+                lockStaticWorkspace();
             }
         }
 
@@ -1313,6 +1491,19 @@
             const passInput = document.getElementById('admin-password');
             const confirmInput = document.getElementById('admin-password-confirm');
             const errEl = document.getElementById('auth-error');
+            const serverLogoutBtn = document.getElementById('server-logout-btn');
+
+            serverLogoutBtn?.addEventListener('click', () => {
+                sessionToken = null;
+                currentApps = [];
+                cancelEditMode();
+                const listEl = document.getElementById('existing-apps-list');
+                if (listEl) listEl.textContent = '';
+                document.getElementById('admin-protected-content')?.classList.add('hidden');
+                document.getElementById('server-session-bar')?.classList.add('hidden');
+                document.getElementById('admin-workspace')?.classList.add('hidden');
+                document.getElementById('auth-gate')?.classList.remove('hidden');
+            });
 
             form?.addEventListener('submit', async (e) => {
                 e.preventDefault();
@@ -1351,6 +1542,8 @@
 
                     document.getElementById('auth-gate')?.classList.add('hidden');
                     document.getElementById('admin-workspace')?.classList.remove('hidden');
+                    document.getElementById('server-session-bar')?.classList.remove('hidden');
+                    document.getElementById('admin-protected-content')?.classList.remove('hidden');
                     if (!serverGithubConfigured) {
                         document.getElementById('server-token-warning')?.classList.remove('hidden');
                     }
@@ -1383,6 +1576,12 @@
 
             form?.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                if (runtimeMode !== 'server' && !staticTokenVerified) {
+                    showStaticStatus(true, currentLang === 'en'
+                        ? 'Unlock or verify your GitHub Token first.'
+                        : 'আগে আপনার GitHub টোকেন ভেরিফাই বা আনলক করুন।');
+                    return;
+                }
 
                 const name = (document.getElementById('app-name')?.value || '').trim();
                 const subtitle = (document.getElementById('app-subtitle')?.value || '').trim();
@@ -1573,13 +1772,13 @@
             });
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             initToggles();
-            initStaticRepoPersistence();
             initPreviewHandlers();
             initAuthForm();
             initAppEntryForm();
-            detectMode();
+            await detectMode();
+            await initStaticRepoPersistence();
         });
     </script>
 </body>
