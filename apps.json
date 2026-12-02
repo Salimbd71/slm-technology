@@ -1,5 +1,68 @@
 [
   {
+    "id": "inex-tracker",
+    "name": "InEx Tracker",
+    "accent": "indigo",
+    "subtitle": "Smart Offline Finance Manager · Bilingual (EN / বাংলা)",
+    "iconType": "image",
+    "iconImage": "Images/396041.png",
+    "iconClass": "fa-solid fa-mobile-screen-button",
+    "releaseOwner": "Salimbd71",
+    "releaseRepo": "",
+    "description": {
+      "bn": "আপনার দৈনন্দিন আয়, ব্যয় ও দেনা-পাওনা সহজে পরিচালনা করুন InEx Tracker দিয়ে — স্মার্ট অফলাইন ফাইন্যান্স ম্যানেজার, ডিজিটাল দেনা-পাওনা খাতা ও অটোমেটিক ক্লাউড সিঙ্ক।",
+      "en": "Manage your daily income, expenses, debts, and receivables effortlessly with InEx Tracker — a smart offline-first personal finance manager featuring digital debt tracking, automated cloud sync, and intelligent financial tools."
+    },
+    "features": {
+      "bn": [
+        "আয়, ব্যয় ও নিট ব্যালেন্সের স্মার্ট ড্যাশবোর্ড",
+        "দ্রুত আয়, ব্যয়, দেনা ও পাওনা এন্ট্রি",
+        "একাধিক ক্যাটাগরি ও পেমেন্ট মেথড",
+        "ব্যক্তিভিত্তিক দেনা-পাওনা খাতা ও আংশিক পরিশোধ",
+        "দৈনিক, সাপ্তাহিক, মাসিক ও বাৎসরিক রিকারিং হিসাব",
+        "মাসিক বাজেট ও ওভারস্পেন্ড অ্যালার্ট",
+        "অ্যানিমেটেড চার্ট ও আর্থিক বিশ্লেষণ",
+        "PDF রিপোর্ট (Save ও Share)",
+        "অফলাইন ডেটাবেজ ও Firebase অটো ক্লাউড সিঙ্ক",
+        "Google Sign-In ও Guest Mode",
+        "হোম স্ক্রিন উইজেট ও স্মার্ট রিমাইন্ডার",
+        "৪-ডিজিট PIN লক ও মাল্টি-কারেন্সি সাপোর্ট",
+        "বাংলা ও ইংরেজি ভাষা এবং লাইট/ডার্ক থিম"
+      ],
+      "en": [
+        "Smart Dashboard with Income, Expenses & Net Balance",
+        "Quick Add for Income, Expenses, Debts & Receivables",
+        "Custom Categories & Multiple Payment Methods",
+        "Person-Wise Digital Debt & Receivables Ledger",
+        "Partial Payments & Payment Status Tracking",
+        "Daily, Weekly, Monthly & Yearly Recurring Transactions",
+        "Monthly Budget Management & Overspending Alerts",
+        "Animated Charts & Financial Analytics",
+        "Professional PDF Reports (Save & Share)",
+        "Offline-First Storage & Automatic Firebase Cloud Sync",
+        "Google Sign-In & Guest Mode",
+        "Home Screen Widget with Quick Entry & Balance Overview",
+        "Smart Daily Reminders & Debt Payment Alerts",
+        "Secure 4-Digit PIN Lock",
+        "Multi-Currency Support",
+        "Bangla & English Language Support",
+        "Light & Dark Themes"
+      ]
+    },
+    "apkUrl": "https://github.com/Salimbd71/InExTracker/releases/latest/download/InExTracker-release.apk",
+    "screenshots": [
+      "Images/396032.jpg",
+      "Images/396033.jpg",
+      "Images/396034.jpg",
+      "Images/396035.jpg",
+      "Images/396036.jpg",
+      "Images/396037.jpg",
+      "Images/396038.jpg",
+      "Images/396039.jpg",
+      "Images/396040.jpg"
+    ]
+  },
+  {
     "id": "medi-alert",
     "name": "Medi Alert",
     "accent": "teal",
