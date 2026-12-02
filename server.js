@@ -438,6 +438,168 @@ app.post('/api/admin/apps', requireAuth, async (req, res) => {
   }
 });
 
+app.put('/api/admin/apps/:id', requireAuth, async (req, res) => {
+  try {
+    const id = String(req.params.id || '').trim();
+    const existingApps = readAppsList();
+    const currentIndex = existingApps.findIndex((item) => item.id === id);
+    if (currentIndex === -1) {
+      return res.status(404).json({ error: 'App not found.' });
+    }
+
+    const currentApp = existingApps[currentIndex];
+    const body = req.body || {};
+    const appInput = body.app || {};
+    const insertPosition = body.insertPosition === 'top' || body.insertPosition === 'bottom' ? body.insertPosition : 'keep';
+    const syncGithub = Boolean(body.syncGithub);
+
+    const name = String(appInput.name || '').trim();
+    const subtitle = String(appInput.subtitle || '').trim();
+    const accent = ALLOWED_ACCENTS.has(appInput.accent) ? appInput.accent : (currentApp.accent || 'indigo');
+    const apkUrl = String(appInput.apkUrl || '').trim();
+    const descBn = String(appInput.description?.bn || '').trim();
+    const descEn = String(appInput.description?.en || '').trim();
+    const featuresBn = Array.isArray(appInput.features?.bn)
+      ? appInput.features.bn.map((s) => String(s).trim()).filter(Boolean)
+      : [];
+    const featuresEn = Array.isArray(appInput.features?.en)
+      ? appInput.features.en.map((s) => String(s).trim()).filter(Boolean)
+      : [];
+    const releaseOwner = String(appInput.releaseOwner || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
+    const releaseRepo = String(appInput.releaseRepo || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
+
+    if (!name || !descBn || !descEn || !isValidHttpUrl(apkUrl)) {
+      return res.status(400).json({ error: 'Name, Bangla/English descriptions, and a valid http/https APK URL are required.' });
+    }
+    if (!featuresBn.length || !featuresEn.length) {
+      return res.status(400).json({ error: 'At least one feature in both Bangla and English is required.' });
+    }
+
+    fs.mkdirSync(IMAGES_DIR, { recursive: true });
+    const filesToPush = [];
+
+    let iconType = 'fa';
+    let iconImage = '';
+    const iconClass = String(appInput.iconClass || currentApp.iconClass || 'fa-solid fa-mobile-screen-button').trim().replace(/[^a-zA-Z0-9 -]/g, '');
+
+    if (body.iconFile && body.iconFile.filename && body.iconFile.contentBase64) {
+      const target = sanitizeImageFilename(body.iconFile.filename);
+      const buffer = decodeBase64Image(body.iconFile.contentBase64);
+      if (!target || !buffer) {
+        return res.status(400).json({ error: 'Invalid icon image file (allowed: png, jpg, jpeg, webp up to 5MB).' });
+      }
+      fs.writeFileSync(target.resolvedPath, buffer);
+      iconType = 'image';
+      iconImage = `Images/${target.filename}`;
+      filesToPush.push({ repoPath: iconImage, buffer });
+    } else if (appInput.iconType === 'image' && isValidImageRef(appInput.iconImage)) {
+      iconType = 'image';
+      iconImage = appInput.iconImage.trim();
+    }
+
+    const screenshots = [];
+    if (Array.isArray(appInput.screenshots)) {
+      for (const ref of appInput.screenshots) {
+        if (isValidImageRef(ref) && !screenshots.includes(ref.trim())) {
+          screenshots.push(ref.trim());
+        }
+      }
+    }
+
+    if (Array.isArray(body.screenshotFiles)) {
+      for (const fileItem of body.screenshotFiles.slice(0, 15)) {
+        if (!fileItem || !fileItem.filename || !fileItem.contentBase64) continue;
+        const target = sanitizeImageFilename(fileItem.filename);
+        const buffer = decodeBase64Image(fileItem.contentBase64);
+        if (!target || !buffer) {
+          return res.status(400).json({ error: `Invalid screenshot file: ${fileItem.filename || 'unknown'}` });
+        }
+        fs.writeFileSync(target.resolvedPath, buffer);
+        const relPath = `Images/${target.filename}`;
+        if (!screenshots.includes(relPath)) {
+          screenshots.push(relPath);
+        }
+        filesToPush.push({ repoPath: relPath, buffer });
+      }
+    }
+
+    const updatedApp = {
+      id,
+      name,
+      accent,
+      subtitle,
+      iconType,
+      iconImage,
+      iconClass,
+      releaseOwner,
+      releaseRepo,
+      description: { bn: descBn, en: descEn },
+      features: { bn: featuresBn, en: featuresEn },
+      apkUrl,
+      screenshots
+    };
+
+    let updatedApps;
+    if (insertPosition === 'top') {
+      updatedApps = [updatedApp, ...existingApps.filter((item) => item.id !== id)];
+    } else if (insertPosition === 'bottom') {
+      updatedApps = [...existingApps.filter((item) => item.id !== id), updatedApp];
+    } else {
+      updatedApps = existingApps.map((item) => (item.id === id ? updatedApp : item));
+    }
+
+    writeAppsList(updatedApps);
+
+    const { owner, repo, branch, token } = getGithubConfig();
+    let githubSynced = false;
+    let commitUrl = '';
+
+    if (syncGithub) {
+      if (!token) {
+        return res.status(400).json({
+          error: 'GITHUB_TOKEN is not configured in server Secrets/environment.',
+          localSaved: true,
+          apps: updatedApps
+        });
+      }
+
+      for (const f of filesToPush) {
+        await upsertGithubFile({
+          token,
+          owner,
+          repo,
+          branch,
+          repoPath: f.repoPath,
+          contentBuffer: f.buffer,
+          message: `Update ${name} asset (${f.repoPath})`
+        });
+      }
+
+      const appsBuffer = Buffer.from(JSON.stringify(updatedApps, null, 2) + '\n', 'utf8');
+      commitUrl = await upsertGithubFile({
+        token,
+        owner,
+        repo,
+        branch,
+        repoPath: 'apps.json',
+        contentBuffer: appsBuffer,
+        message: `Update ${name} in apps.json via Admin`
+      });
+      githubSynced = true;
+    }
+
+    return res.json({
+      ok: true,
+      app: updatedApp,
+      apps: updatedApps,
+      githubSynced,
+      commitUrl
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err?.message || 'Failed to update app.' });
+  }
+});
+
 app.delete('/api/admin/apps/:id', requireAuth, async (req, res) => {
   try {
     const id = String(req.params.id || '').trim();
