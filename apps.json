@@ -113,8 +113,8 @@
     "name": "Prayer App",
     "accent": "emerald",
     "subtitle": "",
-    "iconType": "fa",
-    "iconImage": "",
+    "iconType": "image",
+    "iconImage": "Images/397878.png",
     "iconClass": "fa-solid fa-mosque",
     "releaseOwner": "Salimtech353",
     "releaseRepo": "Prayer",
@@ -124,34 +124,35 @@
     },
     "features": {
       "bn": [
-        "সঠিক নামাজের সময়সূচী ও কিবলা কম্পাস",
-        "১০ জন বিখ্যাত ক্বারীর অডিও কুরআন তিলাওয়াত",
-        "আরবি, বাংলা ও ইংরেজি অনুবাদসহ তিলাওয়াত",
-        "সহীহ হাদিস (বুখারী, মুসলিম, আবু দাউদ, তিরমিযী, ইবনে মাজাহ)",
-        "আরবি মূল পাঠ্য ও বাংলা অনুবাদ",
-        "অফলাইন সাপোর্ট ও সুন্দর ডার্ক UI"
+        "সঠিক নামাজের সময়সূচী ও কিবলা কম্পাস।",
+        "১০ জন বিখ্যাত ক্বারীর অডিও কুরআন তিলাওয়াত।",
+        "আরবি, বাংলা ও ইংরেজি অনুবাদসহ তিলাওয়াত।",
+        "সহীহ হাদিস (বুখারী, মুসলিম, আবু দাউদ, তিরমিযী, ইবনে মাজাহ)।",
+        "আরবি মূল পাঠ্য ও বাংলা অনুবাদ।",
+        "অফলাইন/অনলাইন সাপোর্ট ও সুন্দর ডার্ক/লাইট animated UI."
       ],
       "en": [
-        "Accurate Salah timetable & Qibla compass",
-        "Audio Quran recitation by 10 renowned Qaris",
-        "Recitation with Arabic, Bangla & English translations",
-        "Authentic Hadith (Bukhari, Muslim, Abu Dawud, Tirmidhi, Ibn Majah)",
-        "Original Arabic script with Bangla translation",
-        "Offline support & clean dark UI"
+        "Accurate Salah timetable & Qibla compass.",
+        "Audio Quran recitation by 10 renowned Qaris.",
+        "Recitation with Arabic, Bangla & English translations.",
+        "Authentic Hadith (Bukhari, Muslim, Abu Dawud, Tirmidhi, Ibn Majah).",
+        "Original Arabic script with Bangla translation.",
+        "Offline/Online support & clean Dark/Light UI."
       ]
     },
-    "apkUrl": "https://github.com/Salimtech353/Prayer/releases/latest/download/Prayer.apk",
+    "apkUrl": "https://github.com/Salimbd71/Prayer_AI/releases/latest/download/Prayer-release.apk",
     "screenshots": [
-      "Images/Prayer1.jpg",
-      "Images/Prayer2.jpg",
-      "Images/Prayer3.jpg",
-      "Images/Prayer4.jpg",
-      "Images/Prayer5.jpg",
-      "Images/Prayer6.jpg",
-      "Images/Prayer7.jpg",
-      "Images/Prayer8.jpg",
-      "Images/Prayer9.jpg",
-      "Images/Prayer10.jpg"
+      "Images/397868.jpg",
+      "Images/397869.jpg",
+      "Images/397870.jpg",
+      "Images/397871.jpg",
+      "Images/397873.jpg",
+      "Images/397874.jpg",
+      "Images/397875.jpg",
+      "Images/397876.jpg",
+      "Images/397877.jpg",
+      "Images/397882.jpg",
+      "Images/397883.jpg"
     ]
   },
   {
