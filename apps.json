@@ -1,5 +1,103 @@
 [
   {
+    "id": "bioherbs-agrovet-erp",
+    "type": "website",
+    "name": "Bioherbs Agrovet ERP",
+    "accent": "indigo",
+    "subtitle": "ভেটেরিনারি ও অ্যানিমেল হেলথ ব্যবসার জন্য পূর্ণাঙ্গ ডুয়াল-মোড ERP, SR অর্ডার বুকিং এবং মাল্টি-ডিপো ইনভেন্টরি ম্যানেজমেন্ট সিস্টেম",
+    "category": "",
+    "iconType": "image",
+    "iconImage": "Images/416650.jpg",
+    "iconClass": "fa-solid fa-globe",
+    "releaseOwner": "",
+    "releaseRepo": "",
+    "description": {
+      "bn": "Bioherbs Agrovet ERP হলো একটি আধুনিক ওয়েব ও PWA ভিত্তিক পূর্ণাঙ্গ বিজনেস ম্যানেজমেন্ট অ্যাপ্লিকেশন, যা বিশেষভাবে ভেটেরিনারি ও অ্যানিমেল হেলথ ফার্মাসিউটিক্যালস কোম্পানির দৈনন্দিন কার্যক্রম পরিচালনার জন্য তৈরি। একই কোডবেস থেকে এটি দুটি আলাদা পোর্টাল—ফিল্ড সেলস রিপ্রেজেন্টেটিভদের (SR) জন্য অর্ডার বুকিং পোর্টাল এবং অফিস/ম্যানেজমেন্টের জন্য অ্যাডমিন প্যানেল—পরিচালনা করে। এতে মাল্টি-ডিপো ও ব্যাচ/এক্সপায়ারিভিত্তিক স্টক নিয়ন্ত্রণ, ক্যাটাগরি অনুযায়ী বাল্ক ডিসকাউন্ট ও ফ্রি অফার (যেমন ১০+১, ২০+৩), কাস্টমার লেজার, পেমেন্ট কালেকশন, রিটার্ন ম্যানেজমেন্ট, সেলস টার্গেট ট্র্যাকিং এবং এক ক্লিকে PDF ইনভয়েস ও এক্সেল রিপোর্ট তৈরির সুবিধা রয়েছে। অফলাইন-ফার্স্ট স্টোরেজের সাথে Firebase রিয়েলটাইম সিঙ্ক থাকায় দুর্বল ইন্টারনেট সংযোগেও মাঠ পর্যায়ে নিরবচ্ছিন্নভাবে কাজ করা যায়।",
+      "en": "Bioherbs Agrovet ERP is a modern web and PWA-based Enterprise Resource Planning system built for veterinary pharmaceuticals and animal health distribution businesses. Powered by a single dual-mode codebase, it serves both a dedicated SR (Sales Representative) portal for field order booking and a full-featured Admin portal for back-office operations. Key capabilities include multi-depot inventory with batch and expiry tracking, tier-based free offers and percentage discounts (ADP calculation), customer ledger management, payment collection tracking, sales returns, target analytics, Excel bulk import/export, and instant client-side PDF invoice generation. Built with an offline-first architecture synced with Firebase Realtime Database, it ensures smooth performance across mobile and desktop devices—even in low-connectivity field environments."
+    },
+    "features": {
+      "bn": [
+        "একই কোডবেস থেকে আলাদা SR পোর্টাল ও অ্যাডমিন প্যানেল (ডুয়াল-মোড আর্কিটেকচার)",
+        "ফিল্ড SR-দের জন্য দ্রুত ও সহজ অর্ডার বুকিং এবং অ্যাডমিন অ্যাপ্রুভাল/কনফার্মেশন সিস্টেম",
+        "মাল্টি-ডিপো ইনভেন্টরি ও ব্যাচ/এক্সপায়ারি তারিখভিত্তিক স্টক ম্যানেজমেন্ট",
+        "স্বল্প স্টক (Low Stock) সতর্কতা ও দ্রুত স্টক আপডেট সুবিধা",
+        "স্বয়ংক্রিয় ছাড় (%) থেকে ADP হিসাব এবং টিয়ারভিত্তিক ফ্রি অফার (যেমন: 10+1, 20+3)",
+        "Price & Discounts পেজে ক্যাটাগরি ধরে বাল্ক ছাড়/ফ্রি অফার ও লাইভ ইনলাইন প্রাইস এডিটিং",
+        "এক্সেল (XLSX/CSV) টেমপ্লেট ডাউনলোড ও বাল্ক প্রোডাক্ট/ব্যাচ আপলোড সুবিধা",
+        "প্রোডাক্টের নাম, বাংলা নাম, কোড (SKU), ক্যাটাগরি, প্যাক সাইজ ও ডোজ এডিট করার ডেডিকেটেড পপআপ",
+        "কাস্টমার ম্যানেজমেন্ট, কাস্টমার লেজার ও এক ক্লিকে PDF লেজার ডাউনলোড",
+        "পেমেন্ট কালেকশন ট্র্যাকিং ও বকেয়া হিসাব ব্যবস্থাপনা",
+        "সেলস রিটার্ন ও অর্ডার অ্যাডজাস্টমেন্ট ম্যানেজমেন্ট",
+        "SR ভিত্তিক সেলস টার্গেট নির্ধারণ ও অগ্রগতি (Sales Analytics) রিপোর্ট",
+        "হাই-কোয়ালিটি বাংলা ও ইংরেজি সাপোর্টেড PDF ইনভয়েস জেনারেটর এবং অর্ডার প্রিভিউ",
+        "Firebase Realtime Database রিয়েলটাইম সিঙ্ক ও অফলাইন-ফার্স্ট LocalStorage সাপোর্ট",
+        "ডেটা ব্যাকআপ ও রিস্টোর সুবিধা",
+        "সম্পূর্ণ দ্বিভাষিক ইন্টারফেস (বাংলা ও ইংরেজি) এবং ডার্ক/লাইট মোড",
+        "PWA সাপোর্ট (মোবাইল ও ডেস্কটপে সরাসরি অ্যাপ হিসেবে ইনস্টলযোগ্য, আলাদা SR ও Admin আইকনসহ)",
+        "মোবাইল অ্যাপের মতো রেসপনসিভ UI, স্মুথ পেজ ফেড অ্যানিমেশন ও স্লাইড নেভিগেশন ড্রয়ার।"
+      ],
+      "en": [
+        "Dual-Mode Architecture with Separate SR Portal and Admin Panel from a Single Codebase.",
+        "Fast and Easy Order Booking for Field SRs with Admin Approval and Confirmation System.",
+        "Multi-Depot Inventory Management with Batch and Expiry Date Tracking.",
+        "Low Stock Alerts and Quick Stock Update Functionality.",
+        "Automatic ADP Calculation Based on Discount Percentage (%) and Tier-Based Free Offers (e.g., 10+1, 20+3).",
+        "Category-Wise Bulk Discounts and Free Offers with Live Inline Price Editing on the Price & Discounts Page.",
+        "Excel (XLSX/CSV) Template Download and Bulk Product/Batch Upload Functionality.",
+        "Dedicated Popup for Editing Product Name, Bengali Name, SKU Code, Category, Pack Size, and Dosage.",
+        "Customer Management, Customer Ledger, and One-Click PDF Ledger Download."
+      ]
+    },
+    "apkUrl": "",
+    "liveUrl": "https://bhagrosr.pages.dev",
+    "techStack": [
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Firebase Realtime Database",
+      "Firebase Auth",
+      "PWA",
+      "SheetJS (XLSX)",
+      "html2pdf.js",
+      "Lucide Icons",
+      "HTML5",
+      "CSS3"
+    ],
+    "screenshots": [
+      "Images/418190.png",
+      "Images/418191.png",
+      "Images/418193.png",
+      "Images/418192.png",
+      "Images/418194.png",
+      "Images/418196.png",
+      "Images/418195.png",
+      "Images/418198.png",
+      "Images/418197.png"
+    ],
+    "desktopScreenshots": [
+      "Images/418190.png",
+      "Images/418191.png",
+      "Images/418193.png",
+      "Images/418192.png",
+      "Images/418194.png",
+      "Images/418196.png",
+      "Images/418195.png",
+      "Images/418198.png",
+      "Images/418197.png"
+    ],
+    "mobileScreenshots": [
+      "Images/418208.png",
+      "Images/418205.png",
+      "Images/418206.png",
+      "Images/418207.png",
+      "Images/418204.png",
+      "Images/418202.png",
+      "Images/418203.png",
+      "Images/418201.png",
+      "Images/418200.png"
+    ]
+  },
+  {
     "id": "inex-tracker",
     "name": "InEx Tracker",
     "accent": "indigo",
