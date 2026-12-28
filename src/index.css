@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Balanced headlines without orphan trailing words */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Scroll reveal animation (compositor-only: transform & opacity) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle horizontal marquee divider */
+@keyframes slm-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: slm-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Gentle floating stage drift for hero mockup */
+@keyframes slm-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes slm-float-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.hero-float-main {
+  animation: slm-float-slow 6.5s ease-in-out infinite;
+}
+
+.hero-float-side {
+  animation: slm-float-alt 5.2s ease-in-out infinite;
+}
+
+/* Soft slide fade for interactive gallery/view switchers */
+@keyframes slm-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-panel-in {
+  animation: slm-panel-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D perspective stage for phone & laptop mockups */
+.device-stage {
+  perspective: 1400px;
+}
+
+.device-tilt-left {
+  transform: rotateY(4deg) rotateX(1deg);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.device-stage:hover .device-tilt-left {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-3px);
+}
+
+.device-tilt-right {
+  transform: rotateY(-4deg) rotateX(1deg);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.device-stage:hover .device-tilt-right {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-3px);
+}
+
+/* Subtle dot-grid surface texture */
+.bg-subtle-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(100, 116, 139, 0.16) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+html.dark .bg-subtle-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.11) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Hide scrollbars cleanly for thumbnail filmstrips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-track,
+  .hero-float-main,
+  .hero-float-side,
+  .animate-panel-in {
+    animation: none !important;
+  }
+  .device-tilt-left,
+  .device-tilt-right {
+    transform: none !important;
+    transition: none !important;
+  }
+}

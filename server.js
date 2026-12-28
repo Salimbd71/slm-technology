@@ -11,6 +11,7 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 const IMAGES_DIR = path.resolve(__dirname, 'Images');
+const DIST_DIR = path.resolve(__dirname, 'dist');
 const APPS_FILE = path.resolve(__dirname, 'apps.json');
 const DATA_DIR = path.resolve(__dirname, '.data');
 const ADMIN_AUTH_FILE = path.resolve(DATA_DIR, 'admin-auth.json');
@@ -19,11 +20,36 @@ const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toSt
 const ALLOWED_IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 const ALLOWED_ACCENTS = new Set(['teal', 'emerald', 'indigo', 'amber', 'blue', 'rose']);
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const PROTECTED_CORE_IMAGES = new Set(['Images/hero_bg.jpg', 'Images/Salim_Hossain.png']);
+const PROTECTED_REPO_FILES = new Set([
+  'index.html',
+  'admin.html',
+  'apps.json',
+  'package.json',
+  'server.js',
+  'vite.config.ts',
+  'tsconfig.json',
+  'metadata.json',
+  '.gitignore',
+  '.env.example',
+  'bun.lock'
+]);
 
 app.use(express.json({ limit: '25mb' }));
 
-// Block direct HTTP access to server/config/runtime files
-const BLOCKED_PREFIXES = ['/.env', '/.data', '/.git', '/server.js', '/package.json', '/bun.lock', '/.gitignore'];
+// Block direct HTTP access to server/source/config/runtime files
+const BLOCKED_PREFIXES = [
+  '/.env',
+  '/.data',
+  '/.git',
+  '/server.js',
+  '/package.json',
+  '/bun.lock',
+  '/.gitignore',
+  '/src',
+  '/vite.config.ts',
+  '/tsconfig.json'
+];
 app.use((req, res, next) => {
   const reqPath = req.path.toLowerCase();
   if (BLOCKED_PREFIXES.some((prefix) => reqPath === prefix || reqPath.startsWith(prefix + '/'))) {
@@ -141,7 +167,7 @@ function decodeBase64Image(contentBase64) {
 }
 
 function isValidHttpUrl(value) {
-  if (typeof value !== 'string') return false;
+  if (typeof value !== 'string' || !value.trim()) return false;
   try {
     const u = new URL(value.trim());
     return u.protocol === 'https:' || u.protocol === 'http:';
@@ -170,6 +196,122 @@ function writeAppsList(apps) {
   fs.writeFileSync(APPS_FILE, JSON.stringify(apps, null, 2) + '\n', 'utf8');
 }
 
+function collectReferencedImages(apps) {
+  const used = new Set(PROTECTED_CORE_IMAGES);
+  for (const item of apps) {
+    if (!item || typeof item !== 'object') continue;
+    if (typeof item.iconImage === 'string' && item.iconImage.trim()) {
+      used.add(item.iconImage.trim());
+    }
+    for (const key of ['screenshots', 'desktopScreenshots', 'mobileScreenshots']) {
+      if (Array.isArray(item[key])) {
+        for (const ref of item[key]) {
+          if (typeof ref === 'string' && ref.trim()) {
+            used.add(ref.trim());
+          }
+        }
+      }
+    }
+  }
+  return used;
+}
+
+function isProtectedRepoPath(repoPath, usedImages) {
+  const normalized = String(repoPath || '').replace(/^\/+/, '');
+  if (!normalized || normalized.includes('..')) return true;
+  if (PROTECTED_REPO_FILES.has(normalized)) return true;
+  if (normalized.startsWith('src/') || normalized.startsWith('.github/')) return true;
+  if (usedImages.has(normalized)) return true;
+  return false;
+}
+
+function classifyRepoFile(filePath, usedImages) {
+  const lower = filePath.toLowerCase();
+  const base = path.posix.basename(filePath);
+  const ext = path.posix.extname(lower);
+  const isImage = ALLOWED_IMAGE_EXT.has(ext) || ext === '.gif' || ext === '.svg';
+
+  if (
+    base === '. gitkeep' ||
+    base === '.DS_Store' ||
+    base === 'Thumbs.db' ||
+    lower.endsWith('.bak') ||
+    lower.endsWith('.tmp') ||
+    lower.endsWith('.orig') ||
+    filePath.startsWith('public/assets/aistudio/')
+  ) {
+    return {
+      category: 'junk',
+      reason: filePath.startsWith('public/assets/aistudio/')
+        ? 'Duplicate uploaded attachment folder'
+        : 'Temporary or stray system file',
+      isImage
+    };
+  }
+
+  if (filePath.startsWith('Images/') && isImage && !usedImages.has(filePath)) {
+    return {
+      category: 'unused-image',
+      reason: 'Not referenced in apps.json or core UI',
+      isImage: true
+    };
+  }
+
+  return {
+    category: 'other',
+    reason: 'Other repository file',
+    isImage
+  };
+}
+
+function saveUploadedImagesList(fileList, existingRefs, filesToPush) {
+  const result = [];
+  if (Array.isArray(existingRefs)) {
+    for (const ref of existingRefs) {
+      if (isValidImageRef(ref) && !result.includes(ref.trim())) {
+        result.push(ref.trim());
+      }
+    }
+  }
+  if (Array.isArray(fileList)) {
+    for (const fileItem of fileList.slice(0, 15)) {
+      if (!fileItem || !fileItem.filename || !fileItem.contentBase64) continue;
+      const target = sanitizeImageFilename(fileItem.filename);
+      const buffer = decodeBase64Image(fileItem.contentBase64);
+      if (!target || !buffer) {
+        throw new Error(`Invalid image file: ${fileItem.filename || 'unknown'} (allowed: png, jpg, jpeg, webp up to 5MB).`);
+      }
+      fs.writeFileSync(target.resolvedPath, buffer);
+      const relPath = `Images/${target.filename}`;
+      if (!result.includes(relPath)) {
+        result.push(relPath);
+      }
+      filesToPush.push({ repoPath: relPath, buffer });
+    }
+  }
+  return result;
+}
+
+async function resolveGithubBranch({ token, owner, repo, branch }) {
+  const repoApiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const headers = {
+    'Accept': 'application/vnd.github+json',
+    'Authorization': `Bearer ${token}`,
+    'User-Agent': 'SLM-TECHNOLOGY-Admin'
+  };
+  let targetBranch = branch;
+  if (!process.env.GITHUB_BRANCH) {
+    const repoRes = await fetch(repoApiUrl, { headers });
+    if (repoRes.ok) {
+      const repoInfo = await repoRes.json();
+      if (repoInfo?.default_branch) {
+        targetBranch = repoInfo.default_branch;
+      }
+    }
+  }
+  return targetBranch;
+}
+
 async function upsertGithubFile({ token, owner, repo, branch, repoPath, contentBuffer, message }) {
   if (!/^[a-zA-Z0-9._-]+$/.test(owner) || !/^[a-zA-Z0-9._-]+$/.test(repo)) {
     throw new Error('Invalid GitHub repository configuration.');
@@ -185,16 +327,7 @@ async function upsertGithubFile({ token, owner, repo, branch, repoPath, contentB
     'Content-Type': 'application/json'
   };
 
-  let targetBranch = branch;
-  if (!process.env.GITHUB_BRANCH) {
-    const repoRes = await fetch(repoApiUrl, { headers });
-    if (repoRes.ok) {
-      const repoInfo = await repoRes.json();
-      if (repoInfo?.default_branch) {
-        targetBranch = repoInfo.default_branch;
-      }
-    }
-  }
+  const targetBranch = await resolveGithubBranch({ token, owner, repo, branch });
 
   let existingSha;
   const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(targetBranch)}`, { headers });
@@ -232,6 +365,137 @@ async function upsertGithubFile({ token, owner, repo, branch, repoPath, contentB
 
   const result = await putRes.json();
   return result?.commit?.html_url || '';
+}
+
+async function deleteGithubFile({ token, owner, repo, branch, repoPath, sha, message }) {
+  const encodedPath = repoPath.split('/').map(encodeURIComponent).join('/');
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+  const headers = {
+    'Accept': 'application/vnd.github+json',
+    'Authorization': `Bearer ${token}`,
+    'User-Agent': 'SLM-TECHNOLOGY-Admin',
+    'Content-Type': 'application/json'
+  };
+
+  let fileSha = sha;
+  if (!fileSha) {
+    const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (!checkRes.ok) {
+      throw new Error(`File not found on GitHub: ${repoPath}`);
+    }
+    const existing = await checkRes.json();
+    fileSha = existing.sha;
+  }
+
+  const delRes = await fetch(apiUrl, {
+    method: 'DELETE',
+    headers,
+    body: JSON.stringify({
+      message,
+      sha: fileSha,
+      branch
+    })
+  });
+
+  if (!delRes.ok) {
+    const errText = await delRes.text();
+    if (delRes.status === 403 || errText.includes('Resource not accessible')) {
+      throw new Error('GitHub 403: Ensure your token has "Contents: Read and write" permission.');
+    }
+    throw new Error(`Failed to delete ${repoPath} (${delRes.status})`);
+  }
+
+  const result = await delRes.json();
+  return result?.commit?.html_url || '';
+}
+
+function buildPortfolioItem({ id, body, currentItem = null }) {
+  const appInput = body.app || {};
+  const itemType = appInput.type === 'website' ? 'website' : 'app';
+  const name = String(appInput.name || '').trim();
+  const subtitle = String(appInput.subtitle || '').trim();
+  const category = String(appInput.category || '').trim();
+  const accent = ALLOWED_ACCENTS.has(appInput.accent) ? appInput.accent : (currentItem?.accent || 'indigo');
+  const apkUrl = String(appInput.apkUrl || '').trim();
+  const liveUrl = String(appInput.liveUrl || '').trim();
+  const descBn = String(appInput.description?.bn || '').trim();
+  const descEn = String(appInput.description?.en || '').trim();
+  const featuresBn = Array.isArray(appInput.features?.bn)
+    ? appInput.features.bn.map((s) => String(s).trim()).filter(Boolean)
+    : [];
+  const featuresEn = Array.isArray(appInput.features?.en)
+    ? appInput.features.en.map((s) => String(s).trim()).filter(Boolean)
+    : [];
+  const techStack = Array.isArray(appInput.techStack)
+    ? appInput.techStack.map((s) => String(s).trim()).filter(Boolean).slice(0, 12)
+    : [];
+  const releaseOwner = String(appInput.releaseOwner || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
+  const releaseRepo = String(appInput.releaseRepo || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
+
+  if (!name || !descBn || !descEn) {
+    throw Object.assign(new Error('Name and Bangla/English descriptions are required.'), { statusCode: 400 });
+  }
+  if (itemType === 'app' && !isValidHttpUrl(apkUrl)) {
+    throw Object.assign(new Error('A valid http/https APK URL is required for Android apps.'), { statusCode: 400 });
+  }
+  if (itemType === 'website' && !isValidHttpUrl(liveUrl)) {
+    throw Object.assign(new Error('A valid http/https Live Website URL is required for websites.'), { statusCode: 400 });
+  }
+  if (!featuresBn.length || !featuresEn.length) {
+    throw Object.assign(new Error('At least one feature in both Bangla and English is required.'), { statusCode: 400 });
+  }
+
+  fs.mkdirSync(IMAGES_DIR, { recursive: true });
+  const filesToPush = [];
+
+  let iconType = 'fa';
+  let iconImage = '';
+  const iconClass = String(appInput.iconClass || currentItem?.iconClass || (itemType === 'website' ? 'fa-solid fa-globe' : 'fa-solid fa-mobile-screen-button'))
+    .trim()
+    .replace(/[^a-zA-Z0-9 -]/g, '');
+
+  if (body.iconFile && body.iconFile.filename && body.iconFile.contentBase64) {
+    const target = sanitizeImageFilename(body.iconFile.filename);
+    const buffer = decodeBase64Image(body.iconFile.contentBase64);
+    if (!target || !buffer) {
+      throw Object.assign(new Error('Invalid icon image file (allowed: png, jpg, jpeg, webp up to 5MB).'), { statusCode: 400 });
+    }
+    fs.writeFileSync(target.resolvedPath, buffer);
+    iconType = 'image';
+    iconImage = `Images/${target.filename}`;
+    filesToPush.push({ repoPath: iconImage, buffer });
+  } else if (appInput.iconType === 'image' && isValidImageRef(appInput.iconImage)) {
+    iconType = 'image';
+    iconImage = appInput.iconImage.trim();
+  }
+
+  const screenshots = saveUploadedImagesList(body.screenshotFiles, appInput.screenshots, filesToPush);
+  const desktopScreenshots = saveUploadedImagesList(body.desktopScreenshotFiles, appInput.desktopScreenshots, filesToPush);
+  const mobileScreenshots = saveUploadedImagesList(body.mobileScreenshotFiles, appInput.mobileScreenshots, filesToPush);
+
+  const item = {
+    id,
+    type: itemType,
+    name,
+    accent,
+    subtitle,
+    category,
+    iconType,
+    iconImage,
+    iconClass,
+    releaseOwner,
+    releaseRepo,
+    description: { bn: descBn, en: descEn },
+    features: { bn: featuresBn, en: featuresEn },
+    apkUrl: itemType === 'app' ? apkUrl : (apkUrl && isValidHttpUrl(apkUrl) ? apkUrl : ''),
+    liveUrl: itemType === 'website' ? liveUrl : (liveUrl && isValidHttpUrl(liveUrl) ? liveUrl : ''),
+    techStack,
+    screenshots: itemType === 'website' && !screenshots.length ? desktopScreenshots : screenshots,
+    desktopScreenshots,
+    mobileScreenshots
+  };
+
+  return { item, filesToPush };
 }
 
 // Admin API Routes
@@ -299,7 +563,7 @@ app.post('/api/admin/login', (req, res) => {
 app.get('/api/admin/apps', requireAuth, (req, res) => {
   try {
     return res.json({ apps: readAppsList() });
-  } catch (err) {
+  } catch {
     return res.status(500).json({ error: 'Failed to read apps catalog.' });
   }
 });
@@ -307,79 +571,11 @@ app.get('/api/admin/apps', requireAuth, (req, res) => {
 app.post('/api/admin/apps', requireAuth, async (req, res) => {
   try {
     const body = req.body || {};
-    const appInput = body.app || {};
     const insertPosition = body.insertPosition === 'bottom' ? 'bottom' : 'top';
     const syncGithub = Boolean(body.syncGithub);
 
-    const name = String(appInput.name || '').trim();
-    const subtitle = String(appInput.subtitle || '').trim();
-    const accent = ALLOWED_ACCENTS.has(appInput.accent) ? appInput.accent : 'indigo';
-    const apkUrl = String(appInput.apkUrl || '').trim();
-    const descBn = String(appInput.description?.bn || '').trim();
-    const descEn = String(appInput.description?.en || '').trim();
-    const featuresBn = Array.isArray(appInput.features?.bn)
-      ? appInput.features.bn.map((s) => String(s).trim()).filter(Boolean)
-      : [];
-    const featuresEn = Array.isArray(appInput.features?.en)
-      ? appInput.features.en.map((s) => String(s).trim()).filter(Boolean)
-      : [];
-    const releaseOwner = String(appInput.releaseOwner || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
-    const releaseRepo = String(appInput.releaseRepo || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
-
-    if (!name || !descBn || !descEn || !isValidHttpUrl(apkUrl)) {
-      return res.status(400).json({ error: 'Name, Bangla/English descriptions, and a valid http/https APK URL are required.' });
-    }
-    if (!featuresBn.length || !featuresEn.length) {
-      return res.status(400).json({ error: 'At least one feature in both Bangla and English is required.' });
-    }
-
-    fs.mkdirSync(IMAGES_DIR, { recursive: true });
-    const filesToPush = [];
-
-    let iconType = 'fa';
-    let iconImage = '';
-    let iconClass = String(appInput.iconClass || 'fa-solid fa-mobile-screen-button').trim().replace(/[^a-zA-Z0-9 -]/g, '');
-
-    if (body.iconFile && body.iconFile.filename && body.iconFile.contentBase64) {
-      const target = sanitizeImageFilename(body.iconFile.filename);
-      const buffer = decodeBase64Image(body.iconFile.contentBase64);
-      if (!target || !buffer) {
-        return res.status(400).json({ error: 'Invalid icon image file (allowed: png, jpg, jpeg, webp up to 5MB).' });
-      }
-      fs.writeFileSync(target.resolvedPath, buffer);
-      iconType = 'image';
-      iconImage = `Images/${target.filename}`;
-      filesToPush.push({ repoPath: iconImage, buffer });
-    } else if (appInput.iconType === 'image' && isValidImageRef(appInput.iconImage)) {
-      iconType = 'image';
-      iconImage = appInput.iconImage.trim();
-    }
-
-    const screenshots = [];
-    if (Array.isArray(body.screenshotFiles)) {
-      for (const fileItem of body.screenshotFiles.slice(0, 15)) {
-        if (!fileItem || !fileItem.filename || !fileItem.contentBase64) continue;
-        const target = sanitizeImageFilename(fileItem.filename);
-        const buffer = decodeBase64Image(fileItem.contentBase64);
-        if (!target || !buffer) {
-          return res.status(400).json({ error: `Invalid screenshot file: ${fileItem.filename || 'unknown'}` });
-        }
-        fs.writeFileSync(target.resolvedPath, buffer);
-        const relPath = `Images/${target.filename}`;
-        screenshots.push(relPath);
-        filesToPush.push({ repoPath: relPath, buffer });
-      }
-    }
-
-    if (Array.isArray(appInput.screenshots)) {
-      for (const ref of appInput.screenshots) {
-        if (isValidImageRef(ref) && !screenshots.includes(ref.trim())) {
-          screenshots.push(ref.trim());
-        }
-      }
-    }
-
-    const slugBase = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'app';
+    const rawName = String(body.app?.name || '').trim();
+    const slugBase = rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'project';
     const existingApps = readAppsList();
     let newId = slugBase;
     let suffix = 2;
@@ -387,23 +583,8 @@ app.post('/api/admin/apps', requireAuth, async (req, res) => {
       newId = `${slugBase}-${suffix++}`;
     }
 
-    const newApp = {
-      id: newId,
-      name,
-      accent,
-      subtitle,
-      iconType,
-      iconImage,
-      iconClass,
-      releaseOwner,
-      releaseRepo,
-      description: { bn: descBn, en: descEn },
-      features: { bn: featuresBn, en: featuresEn },
-      apkUrl,
-      screenshots
-    };
-
-    const updatedApps = insertPosition === 'top' ? [newApp, ...existingApps] : [...existingApps, newApp];
+    const { item: newItem, filesToPush } = buildPortfolioItem({ id: newId, body });
+    const updatedApps = insertPosition === 'top' ? [newItem, ...existingApps] : [...existingApps, newItem];
     writeAppsList(updatedApps);
 
     const { owner, repo, branch, token } = getGithubConfig();
@@ -427,7 +608,7 @@ app.post('/api/admin/apps', requireAuth, async (req, res) => {
           branch,
           repoPath: f.repoPath,
           contentBuffer: f.buffer,
-          message: `Add ${name} asset (${f.repoPath})`
+          message: `Add ${newItem.name} asset (${f.repoPath})`
         });
       }
 
@@ -439,20 +620,21 @@ app.post('/api/admin/apps', requireAuth, async (req, res) => {
         branch,
         repoPath: 'apps.json',
         contentBuffer: appsBuffer,
-        message: `Add ${name} to apps.json via Admin`
+        message: `Add ${newItem.name} to apps.json via Admin`
       });
       githubSynced = true;
     }
 
     return res.json({
       ok: true,
-      app: newApp,
+      app: newItem,
       apps: updatedApps,
       githubSynced,
       commitUrl
     });
   } catch (err) {
-    return res.status(500).json({ error: err?.message || 'Failed to publish app.' });
+    const code = err?.statusCode || 500;
+    return res.status(code).json({ error: err?.message || 'Failed to publish project.' });
   }
 });
 
@@ -462,108 +644,23 @@ app.put('/api/admin/apps/:id', requireAuth, async (req, res) => {
     const existingApps = readAppsList();
     const currentIndex = existingApps.findIndex((item) => item.id === id);
     if (currentIndex === -1) {
-      return res.status(404).json({ error: 'App not found.' });
+      return res.status(404).json({ error: 'Project not found.' });
     }
 
     const currentApp = existingApps[currentIndex];
     const body = req.body || {};
-    const appInput = body.app || {};
     const insertPosition = body.insertPosition === 'top' || body.insertPosition === 'bottom' ? body.insertPosition : 'keep';
     const syncGithub = Boolean(body.syncGithub);
 
-    const name = String(appInput.name || '').trim();
-    const subtitle = String(appInput.subtitle || '').trim();
-    const accent = ALLOWED_ACCENTS.has(appInput.accent) ? appInput.accent : (currentApp.accent || 'indigo');
-    const apkUrl = String(appInput.apkUrl || '').trim();
-    const descBn = String(appInput.description?.bn || '').trim();
-    const descEn = String(appInput.description?.en || '').trim();
-    const featuresBn = Array.isArray(appInput.features?.bn)
-      ? appInput.features.bn.map((s) => String(s).trim()).filter(Boolean)
-      : [];
-    const featuresEn = Array.isArray(appInput.features?.en)
-      ? appInput.features.en.map((s) => String(s).trim()).filter(Boolean)
-      : [];
-    const releaseOwner = String(appInput.releaseOwner || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
-    const releaseRepo = String(appInput.releaseRepo || '').trim().replace(/[^a-zA-Z0-9._-]/g, '');
-
-    if (!name || !descBn || !descEn || !isValidHttpUrl(apkUrl)) {
-      return res.status(400).json({ error: 'Name, Bangla/English descriptions, and a valid http/https APK URL are required.' });
-    }
-    if (!featuresBn.length || !featuresEn.length) {
-      return res.status(400).json({ error: 'At least one feature in both Bangla and English is required.' });
-    }
-
-    fs.mkdirSync(IMAGES_DIR, { recursive: true });
-    const filesToPush = [];
-
-    let iconType = 'fa';
-    let iconImage = '';
-    const iconClass = String(appInput.iconClass || currentApp.iconClass || 'fa-solid fa-mobile-screen-button').trim().replace(/[^a-zA-Z0-9 -]/g, '');
-
-    if (body.iconFile && body.iconFile.filename && body.iconFile.contentBase64) {
-      const target = sanitizeImageFilename(body.iconFile.filename);
-      const buffer = decodeBase64Image(body.iconFile.contentBase64);
-      if (!target || !buffer) {
-        return res.status(400).json({ error: 'Invalid icon image file (allowed: png, jpg, jpeg, webp up to 5MB).' });
-      }
-      fs.writeFileSync(target.resolvedPath, buffer);
-      iconType = 'image';
-      iconImage = `Images/${target.filename}`;
-      filesToPush.push({ repoPath: iconImage, buffer });
-    } else if (appInput.iconType === 'image' && isValidImageRef(appInput.iconImage)) {
-      iconType = 'image';
-      iconImage = appInput.iconImage.trim();
-    }
-
-    const screenshots = [];
-    if (Array.isArray(appInput.screenshots)) {
-      for (const ref of appInput.screenshots) {
-        if (isValidImageRef(ref) && !screenshots.includes(ref.trim())) {
-          screenshots.push(ref.trim());
-        }
-      }
-    }
-
-    if (Array.isArray(body.screenshotFiles)) {
-      for (const fileItem of body.screenshotFiles.slice(0, 15)) {
-        if (!fileItem || !fileItem.filename || !fileItem.contentBase64) continue;
-        const target = sanitizeImageFilename(fileItem.filename);
-        const buffer = decodeBase64Image(fileItem.contentBase64);
-        if (!target || !buffer) {
-          return res.status(400).json({ error: `Invalid screenshot file: ${fileItem.filename || 'unknown'}` });
-        }
-        fs.writeFileSync(target.resolvedPath, buffer);
-        const relPath = `Images/${target.filename}`;
-        if (!screenshots.includes(relPath)) {
-          screenshots.push(relPath);
-        }
-        filesToPush.push({ repoPath: relPath, buffer });
-      }
-    }
-
-    const updatedApp = {
-      id,
-      name,
-      accent,
-      subtitle,
-      iconType,
-      iconImage,
-      iconClass,
-      releaseOwner,
-      releaseRepo,
-      description: { bn: descBn, en: descEn },
-      features: { bn: featuresBn, en: featuresEn },
-      apkUrl,
-      screenshots
-    };
+    const { item: updatedItem, filesToPush } = buildPortfolioItem({ id, body, currentItem: currentApp });
 
     let updatedApps;
     if (insertPosition === 'top') {
-      updatedApps = [updatedApp, ...existingApps.filter((item) => item.id !== id)];
+      updatedApps = [updatedItem, ...existingApps.filter((item) => item.id !== id)];
     } else if (insertPosition === 'bottom') {
-      updatedApps = [...existingApps.filter((item) => item.id !== id), updatedApp];
+      updatedApps = [...existingApps.filter((item) => item.id !== id), updatedItem];
     } else {
-      updatedApps = existingApps.map((item) => (item.id === id ? updatedApp : item));
+      updatedApps = existingApps.map((item) => (item.id === id ? updatedItem : item));
     }
 
     writeAppsList(updatedApps);
@@ -589,7 +686,7 @@ app.put('/api/admin/apps/:id', requireAuth, async (req, res) => {
           branch,
           repoPath: f.repoPath,
           contentBuffer: f.buffer,
-          message: `Update ${name} asset (${f.repoPath})`
+          message: `Update ${updatedItem.name} asset (${f.repoPath})`
         });
       }
 
@@ -601,20 +698,21 @@ app.put('/api/admin/apps/:id', requireAuth, async (req, res) => {
         branch,
         repoPath: 'apps.json',
         contentBuffer: appsBuffer,
-        message: `Update ${name} in apps.json via Admin`
+        message: `Update ${updatedItem.name} in apps.json via Admin`
       });
       githubSynced = true;
     }
 
     return res.json({
       ok: true,
-      app: updatedApp,
+      app: updatedItem,
       apps: updatedApps,
       githubSynced,
       commitUrl
     });
   } catch (err) {
-    return res.status(500).json({ error: err?.message || 'Failed to update app.' });
+    const code = err?.statusCode || 500;
+    return res.status(code).json({ error: err?.message || 'Failed to update project.' });
   }
 });
 
@@ -624,7 +722,7 @@ app.delete('/api/admin/apps/:id', requireAuth, async (req, res) => {
     const existingApps = readAppsList();
     const targetApp = existingApps.find((item) => item.id === id);
     if (!targetApp) {
-      return res.status(404).json({ error: 'App not found.' });
+      return res.status(404).json({ error: 'Project not found.' });
     }
 
     const updatedApps = existingApps.filter((item) => item.id !== id);
@@ -650,7 +748,137 @@ app.delete('/api/admin/apps/:id', requireAuth, async (req, res) => {
 
     return res.json({ ok: true, apps: updatedApps, githubSynced, commitUrl });
   } catch (err) {
-    return res.status(500).json({ error: err?.message || 'Failed to remove app.' });
+    return res.status(500).json({ error: err?.message || 'Failed to remove project.' });
+  }
+});
+
+// GitHub Repository Unused File Scanner & Safe Deleter
+app.get('/api/admin/github/scan', requireAuth, async (req, res) => {
+  try {
+    const { owner, repo, branch, token } = getGithubConfig();
+    if (!token) {
+      return res.status(400).json({ error: 'GITHUB_TOKEN is not configured in server Secrets.' });
+    }
+
+    const targetBranch = await resolveGithubBranch({ token, owner, repo, branch });
+    const treeUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(targetBranch)}?recursive=1`;
+    const treeRes = await fetch(treeUrl, {
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token}`,
+        'User-Agent': 'SLM-TECHNOLOGY-Admin'
+      }
+    });
+
+    if (!treeRes.ok) {
+      const errText = await treeRes.text();
+      if (treeRes.status === 403 || errText.includes('Resource not accessible')) {
+        return res.status(403).json({ error: 'GitHub 403: Ensure GITHUB_TOKEN has Contents read/write access.' });
+      }
+      return res.status(treeRes.status).json({ error: `GitHub tree scan failed (${treeRes.status}).` });
+    }
+
+    const treeData = await treeRes.json();
+    const blobs = Array.isArray(treeData.tree) ? treeData.tree.filter((n) => n.type === 'blob') : [];
+    const usedImages = collectReferencedImages(readAppsList());
+
+    const items = [];
+    let protectedCount = 0;
+    let unusedImagesCount = 0;
+    let junkCount = 0;
+
+    for (const node of blobs) {
+      const filePath = String(node.path || '');
+      if (isProtectedRepoPath(filePath, usedImages)) {
+        protectedCount++;
+        continue;
+      }
+      const meta = classifyRepoFile(filePath, usedImages);
+      if (meta.category === 'unused-image') unusedImagesCount++;
+      if (meta.category === 'junk') junkCount++;
+      items.push({
+        path: filePath,
+        size: Number(node.size || 0),
+        sha: String(node.sha || ''),
+        category: meta.category,
+        reason: meta.reason,
+        isImage: meta.isImage
+      });
+    }
+
+    items.sort((a, b) => {
+      const order = { 'junk': 0, 'unused-image': 1, 'other': 2 };
+      return order[a.category] - order[b.category] || a.path.localeCompare(b.path);
+    });
+
+    return res.json({
+      owner,
+      repo,
+      branch: targetBranch,
+      totalFiles: blobs.length,
+      protectedCount,
+      usedImagesCount: usedImages.size,
+      unusedImagesCount,
+      junkCount,
+      items
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err?.message || 'GitHub scan failed.' });
+  }
+});
+
+app.post('/api/admin/github/delete-files', requireAuth, async (req, res) => {
+  try {
+    const { owner, repo, branch, token } = getGithubConfig();
+    if (!token) {
+      return res.status(400).json({ error: 'GITHUB_TOKEN is not configured in server Secrets.' });
+    }
+
+    const files = Array.isArray(req.body?.files) ? req.body.files.slice(0, 50) : [];
+    if (!files.length) {
+      return res.status(400).json({ error: 'No files selected for deletion.' });
+    }
+
+    const usedImages = collectReferencedImages(readAppsList());
+    const targetBranch = await resolveGithubBranch({ token, owner, repo, branch });
+    const deleted = [];
+    const failed = [];
+
+    for (const f of files) {
+      const filePath = String(f?.path || '').trim();
+      const sha = typeof f?.sha === 'string' ? f.sha.trim() : '';
+      if (!filePath || isProtectedRepoPath(filePath, usedImages)) {
+        failed.push({ path: filePath, error: 'Protected file cannot be deleted.' });
+        continue;
+      }
+
+      try {
+        const commitUrl = await deleteGithubFile({
+          token,
+          owner,
+          repo,
+          branch: targetBranch,
+          repoPath: filePath,
+          sha,
+          message: `Remove unused file (${filePath}) via Admin Cleanup`
+        });
+
+        // Remove matching local copy inside Images/ if present
+        if (filePath.startsWith('Images/') && !filePath.includes('..')) {
+          const localResolved = path.resolve(__dirname, filePath);
+          if (localResolved.startsWith(IMAGES_DIR + path.sep) && fs.existsSync(localResolved)) {
+            fs.unlinkSync(localResolved);
+          }
+        }
+        deleted.push({ path: filePath, commitUrl });
+      } catch (err) {
+        failed.push({ path: filePath, error: err?.message || 'Delete failed' });
+      }
+    }
+
+    return res.json({ ok: true, deleted, failed });
+  } catch (err) {
+    return res.status(500).json({ error: err?.message || 'Failed to delete selected files.' });
   }
 });
 
@@ -658,11 +886,31 @@ app.use('/api', (req, res) => {
   res.status(404).json({ error: 'API route not found.' });
 });
 
-app.use(express.static(__dirname));
-
-app.use((req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+// Always serve live Images/ and apps.json from workspace root so Admin edits appear immediately
+app.use('/Images', express.static(IMAGES_DIR));
+app.get('/apps.json', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendFile(APPS_FILE);
 });
+
+// Serve built Vite dist/ if present, otherwise fallback to root static files
+if (fs.existsSync(DIST_DIR)) {
+  app.use(express.static(DIST_DIR));
+  app.get('/admin.html', (req, res) => {
+    res.sendFile(path.join(DIST_DIR, 'admin.html'));
+  });
+  app.get('/admin', (req, res) => {
+    res.sendFile(path.join(DIST_DIR, 'admin.html'));
+  });
+  app.use((req, res) => {
+    res.sendFile(path.join(DIST_DIR, 'index.html'));
+  });
+} else {
+  app.use(express.static(__dirname));
+  app.use((req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+  });
+}
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on http://0.0.0.0:${PORT}`);
