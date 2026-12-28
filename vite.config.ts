@@ -20,6 +20,7 @@ function copyStaticAssetsPlugin() {
       if (fs.existsSync(imagesSrc)) {
         fs.cpSync(imagesSrc, imagesDest, { recursive: true, force: true });
       }
+      fs.writeFileSync(path.resolve(outDir, '.nojekyll'), '');
     }
   };
 }
@@ -28,6 +29,7 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), copyStaticAssetsPlugin()],
   build: {
+    target: 'es2019',
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
