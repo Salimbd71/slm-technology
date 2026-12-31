@@ -1,5 +1,6 @@
 import { AccentColor, Lang, PortfolioItem } from '../types';
-import { getDisplayShortLink } from './share';
+import { getDirectAppUrl } from './share';
+import { drawQrCodeOnCanvas } from './qrCode';
 
 interface AccentPalette {
   primary: string;
@@ -342,11 +343,15 @@ export async function generateSharePoster(params: {
 
   const width = 1200;
   const height = 1500;
+  const scale = 2; // Ultra-HD 2400 x 3000 export for crisp text & social-media-proof QR code
   const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable');
+  ctx.scale(scale, scale);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   // Preload icon & 4-5 screenshots in parallel
   const iconPromise = item.iconImage ? loadImage(item.iconImage) : Promise.resolve(null);
@@ -571,8 +576,8 @@ export async function generateSharePoster(params: {
   }
 
   // ===== 5. KEY FEATURES GLASS PANEL =====
-  const featBoxY = 958;
-  const featBoxH = 318;
+  const featBoxY = 936;
+  const featBoxH = 298;
   roundRectPath(ctx, padX, featBoxY, width - padX * 2, featBoxH, 28);
   ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
   ctx.fill();
@@ -587,21 +592,21 @@ export async function generateSharePoster(params: {
   ctx.fillText(
     lang === 'en' ? 'KEY HIGHLIGHTS' : 'প্রধান বৈশিষ্ট্যসমূহ',
     padX + 34,
-    featBoxY + 26
+    featBoxY + 22
   );
 
   // Subtle right count indicator
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
   ctx.font = '500 17px "JetBrains Mono", monospace';
-  ctx.fillText(`${shots.length} ${shots.length === 1 ? 'SCREEN' : 'SCREENS'}`, width - padX - 34, featBoxY + 28);
+  ctx.fillText(`${shots.length} ${shots.length === 1 ? 'SCREEN' : 'SCREENS'}`, width - padX - 34, featBoxY + 24);
 
   const feats = (lang === 'en' ? item.features.en : item.features.bn).filter(Boolean).slice(0, 6);
   const colGap = 40;
   const innerW = width - padX * 2 - 68;
   const colW = (innerW - colGap) / 2;
-  const rowStartY = featBoxY + 72;
-  const rowH = 74;
+  const rowStartY = featBoxY + 64;
+  const rowH = 71;
 
   feats.forEach((feat, i) => {
     const col = i % 2;
@@ -640,62 +645,92 @@ export async function generateSharePoster(params: {
     });
   });
 
-  // ===== 6. BOTTOM CONVERSION FOOTER =====
-  const ctaY = 1310;
-  const ctaH = 122;
+  // ===== 6. BOTTOM CONVERSION FOOTER WITH LARGE HD SCANNABLE QR CODE =====
+  const ctaY = 1260;
+  const ctaH = 186;
   const ctaGrad = ctx.createLinearGradient(padX, ctaY, width - padX, ctaY + ctaH);
   ctaGrad.addColorStop(0, palette.primary);
-  ctaGrad.addColorStop(1, '#1e1b4b');
-  roundRectPath(ctx, padX, ctaY, width - padX * 2, ctaH, 26);
+  ctaGrad.addColorStop(0.65, '#312e81');
+  ctaGrad.addColorStop(1, '#0f172a');
+  roundRectPath(ctx, padX, ctaY, width - padX * 2, ctaH, 28);
   ctx.fillStyle = ctaGrad;
   ctx.fill();
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+  ctx.stroke();
 
+  // Right-side oversized crisp white QR card (312 x 312 physical px at 2x scale)
+  const qrCardSize = 156;
+  const qrCardX = width - padX - qrCardSize - 15;
+  const qrCardY = ctaY + (ctaH - qrCardSize) / 2;
+  ctx.save();
+  ctx.shadowColor = 'rgba(2, 6, 23, 0.45)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 6;
+  roundRectPath(ctx, qrCardX, qrCardY, qrCardSize, qrCardSize, 18);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+
+  // Direct link encodes straight to this app card on the live portfolio
+  const qrTargetUrl = getDirectAppUrl(item.id);
+  const qrInnerPad = 4;
+  drawQrCodeOnCanvas(
+    ctx,
+    qrTargetUrl,
+    qrCardX + qrInnerPad,
+    qrCardY + qrInnerPad,
+    qrCardSize - qrInnerPad * 2,
+    { fg: '#000000', bg: '#ffffff', quietModules: 3, scale }
+  );
+
+  // Left-side CTA copy (no long URL to type!)
+  const ctaTextMaxW = qrCardX - (padX + 34) - 28;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 32px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
+  ctx.font = '800 34px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
+  const ctaHeading = isWebsite
+    ? lang === 'en'
+      ? 'Explore Live Website & Preview'
+      : 'লাইভ ওয়েবসাইট দেখতে ভিজিট করুন'
+    : lang === 'en'
+      ? 'Download Official App Free'
+      : 'অ্যাপটি ডাউনলোড করতে চাইলে';
+  ctx.fillText(wrapText(ctx, ctaHeading, ctaTextMaxW, 1)[0] || ctaHeading, padX + 34, ctaY + 32);
+
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.96)';
+  ctx.font = '600 23px "DM Sans", "Hind Siliguri", sans-serif';
+  const ctaSub = isWebsite
+    ? lang === 'en'
+      ? 'Visit link is in the comments · Or scan QR code →'
+      : 'ভিজিট লিংক কমেন্টে দেওয়া আছে · অথবা স্ক্যান করুন →'
+    : lang === 'en'
+      ? 'Download link is in the comments · Or scan QR code →'
+      : 'ডাউনলোড লিংক কমেন্টে দেওয়া আছে · অথবা স্ক্যান করুন →';
+  ctx.fillText(wrapText(ctx, ctaSub, ctaTextMaxW, 1)[0] || ctaSub, padX + 34, ctaY + 84);
+
+  // Subtle developer credit line
+  ctx.fillStyle = 'rgba(226, 232, 240, 0.8)';
+  ctx.font = '500 19px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
   ctx.fillText(
-    isWebsite
-      ? lang === 'en'
-        ? 'Explore Live Website & Preview'
-        : 'লাইভ ওয়েবসাইট ও প্রিভিউ দেখুন'
-      : lang === 'en'
-        ? 'Download Free Official APK'
-        : 'বিনামূল্যে অফিসিয়াল APK ডাউনলোড করুন',
+    lang === 'en'
+      ? 'SLM TECHNOLOGY  ·  By Md. Salim Hossain'
+      : 'SLM TECHNOLOGY  ·  মোঃ সেলিম হোসেন',
     padX + 34,
-    ctaY + 24
-  );
-
-  ctx.fillStyle = 'rgba(241, 245, 249, 0.9)';
-  ctx.font = '500 20px "JetBrains Mono", monospace';
-  ctx.fillText(getDisplayShortLink(item.id), padX + 34, ctaY + 72);
-
-  // Right-side credit pill
-  const creditText = lang === 'en' ? 'SLM TECHNOLOGY' : 'মোঃ সেলিম হোসেন';
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-  ctx.font = '700 20px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
-  ctx.fillText(creditText, width - padX - 34, ctaY + ctaH / 2 - 12);
-  ctx.fillStyle = 'rgba(226, 232, 240, 0.78)';
-  ctx.font = '500 16px "DM Sans", "Hind Siliguri", sans-serif';
-  ctx.fillText(
-    lang === 'en' ? 'By Md. Salim Hossain' : 'SLM TECHNOLOGY · Dhaka',
-    width - padX - 34,
-    ctaY + ctaH / 2 + 18
+    ctaY + 128
   );
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (b) => (b ? resolve(b) : reject(new Error('Failed to export poster PNG'))),
-      'image/png',
-      0.95
+      'image/png'
     );
   });
 
   const safeName = String(item.id || 'app').replace(/[^a-zA-Z0-9_-]/g, '-');
-  const file = new File([blob], `${safeName}-poster.png`, { type: 'image/png' });
-  const dataUrl = canvas.toDataURL('image/png', 0.92);
+  const file = new File([blob], `${safeName}-poster-hd.png`, { type: 'image/png' });
+  const dataUrl = canvas.toDataURL('image/png');
 
   return { blob, file, dataUrl, usedCount: shots.length };
 }
