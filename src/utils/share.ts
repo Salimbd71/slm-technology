@@ -5,6 +5,17 @@ export const DEFAULT_SITE_URL = 'https://salimbd71.github.io/slm-technology';
 export function getCanonicalSiteBase(): string {
   if (typeof window === 'undefined') return DEFAULT_SITE_URL;
   try {
+    const host = window.location.hostname.toLowerCase();
+    // Never leak temporary preview/dev URLs into share captions or QR codes
+    if (
+      !host ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.endsWith('.run.app') ||
+      host.endsWith('.local')
+    ) {
+      return DEFAULT_SITE_URL;
+    }
     const url = new URL('./', window.location.href);
     return url.href.replace(/\/$/, '');
   } catch {
