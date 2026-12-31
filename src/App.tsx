@@ -19,6 +19,7 @@ import { Reveal } from './components/Reveal';
 import { ProjectCard } from './components/ProjectCard';
 import { DeveloperSection, InquiryType } from './components/DeveloperSection';
 import { LightboxModal, LightboxSlide } from './components/LightboxModal';
+import { ShareModal } from './components/ShareModal';
 
 type FilterTab = 'all' | 'app' | 'website';
 
@@ -61,6 +62,10 @@ export const App: React.FC = () => {
   const [inquiryType, setInquiryType] = useState<InquiryType>('app');
   const [presetNote, setPresetNote] = useState('');
 
+  // Share modal & deep-link highlight state
+  const [shareTarget, setShareTarget] = useState<{ item: PortfolioItem; latestTag?: string } | null>(null);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
   useEffect(() => {
     document.documentElement.lang = lang;
     try {
@@ -102,6 +107,41 @@ export const App: React.FC = () => {
       active = false;
     };
   }, []);
+
+  // Deep-link support: ?app=<id> or #app-<id> opens portfolio straight to that card and highlights it
+  useEffect(() => {
+    if (loading || !items.length) return;
+    let targetId = '';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      targetId = (params.get('app') || '').trim();
+      if (!targetId && window.location.hash.startsWith('#app-')) {
+        targetId = window.location.hash.slice(5).trim();
+      }
+    } catch {
+      return;
+    }
+    if (!targetId) return;
+    const match = items.find((i) => i.id === targetId);
+    if (!match) return;
+
+    setFilter('all');
+    setHighlightedId(match.id);
+
+    const scrollTimer = window.setTimeout(() => {
+      const el = document.getElementById(`app-${match.id}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 180);
+
+    const clearTimer = window.setTimeout(() => {
+      setHighlightedId((prev) => (prev === match.id ? null : prev));
+    }, 5200);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearTimer);
+    };
+  }, [loading, items]);
 
   const appItems = useMemo(() => items.filter((i) => i.type !== 'website'), [items]);
   const websiteItems = useMemo(() => items.filter((i) => i.type === 'website'), [items]);
@@ -530,13 +570,21 @@ export const App: React.FC = () => {
           ) : (
             <div className="space-y-8">
               {filteredItems.map((item, idx) => (
-                <Reveal key={item.id} delayMs={Math.min(idx * 60, 240)}>
+                <Reveal
+                  key={item.id}
+                  delayMs={highlightedId === item.id ? 0 : Math.min(idx * 60, 240)}
+                  forceVisible={highlightedId === item.id}
+                >
                   <ProjectCard
                     item={item}
                     index={idx}
                     lang={lang}
+                    highlighted={highlightedId === item.id}
                     onOpenLightbox={(title, slides, startIndex) =>
                       setLightbox({ title, slides, index: startIndex })
+                    }
+                    onShare={(targetItem, latestTag) =>
+                      setShareTarget({ item: targetItem, latestTag })
                     }
                     onRequestSimilar={(type, name) =>
                       jumpToInquiry(
@@ -865,6 +913,16 @@ export const App: React.FC = () => {
           lang={lang}
           onClose={() => setLightbox(null)}
           onChangeIndex={(index) => setLightbox((prev) => (prev ? { ...prev, index } : null))}
+        />
+      )}
+
+      {/* Share & Auto-Poster Modal */}
+      {shareTarget && (
+        <ShareModal
+          item={shareTarget.item}
+          initialLang={lang}
+          latestTag={shareTarget.latestTag}
+          onClose={() => setShareTarget(null)}
         />
       )}
     </div>

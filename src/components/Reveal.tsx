@@ -4,13 +4,23 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  forceVisible?: boolean;
 }
 
-export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayMs = 0 }) => {
+export const Reveal: React.FC<RevealProps> = ({
+  children,
+  className = '',
+  delayMs = 0,
+  forceVisible = false
+}) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(forceVisible);
 
   useEffect(() => {
+    if (forceVisible) {
+      setVisible(true);
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === 'undefined') {
@@ -30,12 +40,12 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayM
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [forceVisible]);
 
   return (
     <div
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
+      className={`reveal ${visible || forceVisible ? 'is-visible' : ''} ${className}`}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {children}

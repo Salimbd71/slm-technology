@@ -8,6 +8,7 @@ import {
   Globe,
   Monitor,
   Pill,
+  Share2,
   Smartphone,
   Sparkles,
   Tv
@@ -21,8 +22,10 @@ interface ProjectCardProps {
   item: PortfolioItem;
   index: number;
   lang: Lang;
+  highlighted?: boolean;
   onOpenLightbox: (title: string, slides: LightboxSlide[], startIndex: number) => void;
   onRequestSimilar: (projectType: 'app' | 'website', projectName: string) => void;
+  onShare: (item: PortfolioItem, latestTag?: string) => void;
 }
 
 function renderFallbackIcon(iconClass?: string, isWebsite?: boolean) {
@@ -40,8 +43,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   item,
   index,
   lang,
+  highlighted = false,
   onOpenLightbox,
-  onRequestSimilar
+  onRequestSimilar,
+  onShare
 }) => {
   const isWebsite = item.type === 'website';
   const reversed = index % 2 === 1;
@@ -74,7 +79,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     primaryHref && isSafeUrl(primaryHref) ? primaryHref : '#contact';
 
   return (
-    <article className="rounded-3xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#111827]/90 p-5 sm:p-7 lg:p-9 transition-colors">
+    <article
+      id={`app-${item.id}`}
+      className={`scroll-mt-24 rounded-3xl border bg-white dark:bg-[#111827]/90 p-5 sm:p-7 lg:p-9 transition-all duration-500 ${
+        highlighted
+          ? `${accent.border} ring-4 ${accent.ring} shadow-2xl shadow-indigo-500/15`
+          : 'border-slate-200 dark:border-slate-800/90'
+      }`}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         {/* Content Column */}
         <div
@@ -132,10 +144,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 </div>
               )}
 
-              <div className="min-w-0">
-                <h3 className="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-                  {item.name}
-                </h3>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2.5">
+                  <h3 className="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight min-w-0">
+                    {item.name}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => onShare(item, latestTag || undefined)}
+                    title={lang === 'en' ? `Share ${item.name}` : `${item.name} শেয়ার করুন`}
+                    aria-label={lang === 'en' ? `Share ${item.name}` : `${item.name} শেয়ার করুন`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold shrink-0 transition cursor-pointer ${accent.border} ${accent.softBg} hover:opacity-90`}
+                  >
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">{lang === 'en' ? 'Share' : 'শেয়ার'}</span>
+                  </button>
+                </div>
                 {item.subtitle && (
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                     {item.subtitle}
